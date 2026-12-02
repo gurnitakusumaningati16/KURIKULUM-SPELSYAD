@@ -1136,10 +1136,20 @@
         return;
       }
 
-      fetch(GAS_API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ action: action, nipa: creds.nipa, password: creds.password, ...safeParams })
+      const queryParams = new URLSearchParams({
+        api: '1',
+        action: action,
+        nipa: creds.nipa,
+        password: creds.password,
+        forceRefresh: safeParams.forceRefresh ? '1' : '',
+        periodId: safeParams.periodId || '',
+        filters: safeParams.filters ? JSON.stringify(safeParams.filters) : '',
+        payload: safeParams.payload ? JSON.stringify(safeParams.payload) : ''
+      });
+
+      fetch(GAS_API_URL + '?' + queryParams.toString(), {
+        method: 'GET',
+        redirect: 'follow'
       })
         .then(res => {
           if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -1149,7 +1159,7 @@
           if (json && json.ok) onSuccess(json.data);
           else errHandler(new Error((json && json.error) || 'Gagal memproses permintaan server.'));
         })
-        .catch(err => errHandler(new Error('Koneksi ke server terhambat (' + err.message + '). Pastikan Web App di-deploy dengan akses Anyone.')));
+        .catch(err => errHandler(new Error('Koneksi terhambat (' + err.message + '). Coba buka di tab Incognito atau periksa izin Workspace.')));
     }
 
     /* ================= UTILITAS UMUM ================= */
