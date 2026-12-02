@@ -943,8 +943,31 @@
       document.getElementById('loadingScreen').classList.remove('hidden');
       document.getElementById('authErrorScreen').classList.add('hidden');
 
+      // Cek apakah halaman dijalankan di dalam Google Apps Script
+      if (!(window.google && google.script && google.script.run)) {
+        document.getElementById('loadingScreen').classList.add('hidden');
+        document.getElementById('authErrorMsg').textContent =
+          'Halaman ini dibuka di luar server Google Apps Script (' + window.location.hostname + '). Silakan buka melalui URL Web App resmi (/exec).';
+        document.getElementById('authErrorScreen').classList.remove('hidden');
+        return;
+      }
+
+      // Batas waktu tunggu maksimal 20 detik agar tidak loading selamanya
+      let finished = false;
+      const timeoutId = setTimeout(() => {
+        if (finished) return;
+        finished = true;
+        document.getElementById('loadingScreen').classList.add('hidden');
+        document.getElementById('authErrorMsg').textContent =
+          'Koneksi ke server membutuhkan waktu terlalu lama. Periksa akun Google aktif Anda lalu klik Coba Verifikasi Ulang.';
+        document.getElementById('authErrorScreen').classList.remove('hidden');
+      }, 20000);
+
       google.script.run
         .withSuccessHandler(data => {
+          if (finished) return;
+          finished = true;
+          clearTimeout(timeoutId);
           STATE.dashboard = data;
           renderDashboard();
           document.getElementById('loadingScreen').classList.add('hidden');
@@ -952,6 +975,9 @@
           if (forceRefresh) showToast('✓ Data portal berhasil diperbarui');
         })
         .withFailureHandler(err => {
+          if (finished) return;
+          finished = true;
+          clearTimeout(timeoutId);
           document.getElementById('loadingScreen').classList.add('hidden');
           document.getElementById('portalApp').classList.add('hidden');
           document.getElementById('authErrorMsg').textContent = err && err.message ? err.message : String(err);
