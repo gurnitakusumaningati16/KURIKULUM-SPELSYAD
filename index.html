@@ -3,18 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portal Kurikulum & Penilaian | SMP Al-Irsyad Surabaya</title>
+  <title>Portal Kurikulum | SMP Al-Irsyad Surabaya</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --primary: #064e3b;
+      --primary-dark: #043927;
       --primary-light: #0f766e;
       --primary-soft: #ecfdf5;
       --accent: #d97706;
       --accent-soft: #fef3c7;
-      --bg: #f4f7f6;
+      --bg: #f1f5f4;
       --surface: #ffffff;
       --text: #0f172a;
       --muted: #64748b;
@@ -22,79 +23,90 @@
       --danger: #dc2626;
       --danger-soft: #fef2f2;
       --radius: 16px;
-      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
-      --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.07);
+      --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 12px 30px rgba(15, 23, 42, 0.08);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
       background-color: var(--bg);
-      background-image: radial-gradient(#cbd5e1 0.75px, transparent 0.75px);
-      background-size: 20px 20px;
       color: var(--text);
       line-height: 1.5;
       min-height: 100vh;
     }
 
-    /* ================= LOGIN SCREEN ================= */
+    /* ================= LANDING PAGE LOGIN (SENADA ATSAR & SIAP TKA) ================= */
     #loginScreen {
       min-height: 100vh;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 20px;
-      background: linear-gradient(145deg, #043927 0%, #065f46 55%, #0f766e 100%);
+      padding: 24px 16px;
+      background: radial-gradient(circle at top, #0f766e 0%, #064e3b 48%, #032b1e 100%);
     }
     .login-card {
       width: 100%;
-      max-width: 430px;
+      max-width: 420px;
       background: #ffffff;
-      border-radius: 24px;
-      padding: 36px 32px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
-      border-top: 5px solid var(--accent);
-      text-align: center;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
     }
-    .login-logo-wrap {
-      width: 78px;
-      height: 78px;
+    .login-card-header {
+      background: linear-gradient(160deg, #064e3b 0%, #043927 100%);
+      padding: 30px 24px 26px;
+      text-align: center;
+      color: #ffffff;
+      border-bottom: 4px solid var(--accent);
+    }
+    .login-logo-box {
+      width: 74px;
+      height: 74px;
       margin: 0 auto 14px;
-      border-radius: 20px;
-      background: #f8fafc;
-      border: 1px solid var(--border);
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 8px;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 8px;
-      box-shadow: var(--shadow-sm);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
     }
-    .login-logo-wrap img {
+    .login-logo-box img {
       width: 100%;
       height: 100%;
       object-fit: contain;
     }
-    .badge-pill {
-      display: inline-block;
-      background: var(--accent-soft);
-      color: #92400e;
+    .login-card-header h1 {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      margin-bottom: 4px;
+    }
+    .login-card-header p {
       font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      padding: 5px 12px;
-      border-radius: 999px;
-      margin-bottom: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #a7f3d0;
+      text-transform: uppercase;
     }
-    .login-card h1 {
-      font-size: 24px;
-      font-weight: 800;
-      color: var(--text);
-      margin-bottom: 6px;
+    .login-card-body {
+      padding: 26px 28px 28px;
     }
-    .login-card p.sub {
-      font-size: 13.5px;
-      color: var(--muted);
-      margin-bottom: 22px;
+    .role-indicator {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 18px;
     }
     .alert-error {
       background: var(--danger-soft);
@@ -102,19 +114,21 @@
       border: 1px solid #fecaca;
       border-radius: 12px;
       padding: 11px 14px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       margin-bottom: 16px;
       display: none;
+      text-align: center;
     }
     .form-group { text-align: left; margin-bottom: 16px; }
     .form-group label {
       display: block;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 800;
-      letter-spacing: 0.04em;
-      color: #334155;
+      letter-spacing: 0.05em;
+      color: #475569;
       margin-bottom: 6px;
+      text-transform: uppercase;
     }
     .input-wrap { position: relative; }
     .form-control {
@@ -123,11 +137,11 @@
       border: 1.5px solid var(--border);
       border-radius: 12px;
       font-family: inherit;
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 600;
       color: var(--text);
+      background: #f1f5f9;
       transition: all 0.2s;
-      background: #f8fafc;
     }
     .form-control:focus {
       outline: none;
@@ -143,32 +157,38 @@
       background: none;
       border: none;
       color: var(--muted);
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
+    }
+    .helper-hint {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: -8px;
+      margin-bottom: 18px;
     }
     .btn-primary {
       width: 100%;
       padding: 13px 18px;
-      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      background: linear-gradient(135deg, #065f46 0%, #043927 100%);
       color: #ffffff;
       border: none;
       border-radius: 12px;
       font-family: inherit;
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 700;
       cursor: pointer;
       transition: transform 0.15s, box-shadow 0.2s;
-      box-shadow: 0 6px 18px rgba(6, 78, 59, 0.25);
+      box-shadow: 0 8px 20px rgba(4, 57, 39, 0.28);
     }
-    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 8px 22px rgba(6, 78, 59, 0.32); }
+    .btn-primary:hover { transform: translateY(-1px); }
     .btn-primary:disabled { opacity: 0.65; cursor: not-allowed; transform: none; }
-    .login-footer {
-      margin-top: 22px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
-      font-size: 11.5px;
-      color: var(--muted);
+    .login-bottom-caption {
+      margin-top: 18px;
+      font-size: 12px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.85);
+      text-align: center;
     }
 
     /* ================= HEADER & DRAWER MENU (GARIS 3) ================= */
@@ -192,7 +212,7 @@
       height: 42px;
       border-radius: 12px;
       background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       color: #ffffff;
       display: flex;
       flex-direction: column;
@@ -200,17 +220,10 @@
       justify-content: center;
       gap: 5px;
       cursor: pointer;
-      transition: background 0.2s;
       flex-shrink: 0;
     }
     .hamburger-btn:hover { background: rgba(255, 255, 255, 0.22); }
-    .hamburger-btn span {
-      display: block;
-      width: 20px;
-      height: 2.2px;
-      background: #ffffff;
-      border-radius: 2px;
-    }
+    .hamburger-btn span { display: block; width: 20px; height: 2.2px; background: #ffffff; border-radius: 2px; }
     .header-logo {
       width: 42px;
       height: 42px;
@@ -223,7 +236,7 @@
       flex-shrink: 0;
     }
     .header-logo img { width: 100%; height: 100%; object-fit: contain; }
-    .brand-title h2 { font-size: 15.5px; font-weight: 800; letter-spacing: 0.01em; line-height: 1.2; }
+    .brand-title h2 { font-size: 15.5px; font-weight: 800; line-height: 1.2; }
     .brand-title p { font-size: 12px; color: #a7f3d0; font-weight: 500; }
 
     .active-page-pill {
@@ -242,7 +255,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      background: rgba(0, 0, 0, 0.22);
+      background: rgba(0, 0, 0, 0.24);
       border: 1px solid rgba(255, 255, 255, 0.16);
       padding: 6px 8px 6px 12px;
       border-radius: 999px;
@@ -280,7 +293,7 @@
     }
     .btn-logout:hover { background: #dc2626; }
 
-    /* Drawer Overlay */
+    /* Drawer Menu */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
@@ -300,7 +313,7 @@
       background: #ffffff;
       z-index: 60;
       transform: translateX(-105%);
-      transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
       display: flex;
       flex-direction: column;
       box-shadow: 12px 0 40px rgba(0, 0, 0, 0.18);
@@ -313,71 +326,36 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
     }
     .drawer-brand { display: flex; align-items: center; gap: 11px; }
-    .drawer-brand img {
-      width: 40px;
-      height: 40px;
-      background: #ffffff;
-      border-radius: 10px;
-      padding: 4px;
-      object-fit: contain;
-    }
-    .drawer-close {
-      background: rgba(255,255,255,0.15);
-      border: none;
-      color: #ffffff;
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      font-size: 18px;
-      cursor: pointer;
-    }
-    .drawer-menu {
-      padding: 16px 12px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      overflow-y: auto;
-    }
+    .drawer-brand img { width: 40px; height: 40px; background: #ffffff; border-radius: 10px; padding: 4px; object-fit: contain; }
+    .drawer-close { background: rgba(255,255,255,0.16); border: none; color: #ffffff; width: 32px; height: 32px; border-radius: 8px; font-size: 18px; cursor: pointer; }
+    .drawer-menu { padding: 14px 12px; flex: 1; display: flex; flex-direction: column; gap: 5px; overflow-y: auto; }
     .drawer-item {
       display: flex;
       align-items: center;
       gap: 12px;
       width: 100%;
-      padding: 12px 14px;
+      padding: 11px 14px;
       border: none;
       background: transparent;
       border-radius: 12px;
       font-family: inherit;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
       color: #334155;
       text-align: left;
       cursor: pointer;
-      transition: all 0.15s;
     }
     .drawer-item:hover { background: #f1f5f9; color: var(--primary); }
-    .drawer-item.active {
-      background: var(--primary-soft);
-      color: var(--primary);
-      box-shadow: inset 3px 0 0 var(--primary);
-    }
-    .drawer-item .icon { font-size: 18px; width: 24px; text-align: center; }
+    .drawer-item.active { background: var(--primary-soft); color: var(--primary); box-shadow: inset 3px 0 0 var(--primary); }
+    .drawer-item .icon { font-size: 17px; width: 24px; text-align: center; }
     .drawer-divider { height: 1px; background: var(--border); margin: 8px 10px; }
-    .drawer-footer {
-      padding: 14px 18px;
-      background: #f8fafc;
-      border-top: 1px solid var(--border);
-      font-size: 11.5px;
-      color: var(--muted);
-    }
+    .drawer-footer { padding: 14px 18px; background: #f8fafc; border-top: 1px solid var(--border); font-size: 11.5px; color: var(--muted); }
 
-    /* ================= MAIN CONTAINER & CARDS ================= */
+    /* ================= CONTAINER & CARDS ================= */
     .container { max-width: 1240px; margin: 0 auto; padding: 24px 20px 60px; }
-    .view-section { display: none; animation: fadeIn 0.22s ease; }
+    .view-section { display: none; animation: fadeIn 0.2s ease; }
     .view-section.active { display: block; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
@@ -394,9 +372,70 @@
       gap: 16px;
       box-shadow: var(--shadow-sm);
     }
-    .hero-banner h1 { font-size: 21px; font-weight: 800; color: var(--primary); }
+    .hero-banner h1 { font-size: 20px; font-weight: 800; color: var(--primary); }
     .hero-banner p { font-size: 13.5px; color: var(--muted); margin-top: 3px; }
     .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    /* Kartu Portal Terintegrasi (ATSAR & SIAP TKA) */
+    .sso-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+    .sso-card {
+      background: linear-gradient(135deg, #064e3b 0%, #0f766e 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 20px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: var(--shadow-md);
+      cursor: pointer;
+      transition: transform 0.18s, box-shadow 0.18s;
+      border: 1px solid rgba(255,255,255,0.15);
+      text-align: left;
+    }
+    .sso-card.atsar { background: linear-gradient(135deg, #043927 0%, #115e59 100%); }
+    .sso-card:hover { transform: translateY(-3px); box-shadow: 0 16px 34px rgba(6, 78, 59, 0.25); }
+    .sso-left { display: flex; align-items: center; gap: 14px; }
+    .sso-logo {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      background: #ffffff;
+      padding: 6px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .sso-logo img { width: 100%; height: 100%; object-fit: contain; }
+    .sso-badge {
+      display: inline-block;
+      background: rgba(254, 243, 199, 0.2);
+      color: #fde68a;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+      letter-spacing: 0.05em;
+    }
+    .sso-title { font-size: 17px; font-weight: 800; line-height: 1.25; }
+    .sso-desc { font-size: 12px; color: #d1fae5; margin-top: 3px; }
+    .sso-arrow {
+      background: #ffffff;
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 12.5px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
 
     .btn-outline {
       background: #ffffff;
@@ -411,13 +450,12 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: all 0.15s;
     }
     .btn-outline:hover { border-color: var(--primary); background: var(--primary-soft); }
 
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
       gap: 16px;
       margin-bottom: 22px;
     }
@@ -430,7 +468,7 @@
       box-shadow: var(--shadow-sm);
     }
     .kpi-card.accent { border-top-color: var(--accent); }
-    .kpi-label { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+    .kpi-label { font-size: 11.5px; font-weight: 800; color: var(--muted); text-transform: uppercase; }
     .kpi-value { font-size: 26px; font-weight: 800; color: var(--text); margin: 6px 0 2px; }
     .kpi-sub { font-size: 12px; color: var(--primary-light); font-weight: 600; }
 
@@ -454,11 +492,7 @@
     }
     .card-header h3 { font-size: 16px; font-weight: 800; color: var(--text); }
 
-    .two-col {
-      display: grid;
-      grid-template-columns: 1.25fr 1fr;
-      gap: 20px;
-    }
+    .two-col { display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px; }
     @media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } }
 
     .list-item {
@@ -472,17 +506,43 @@
       gap: 12px;
       background: #ffffff;
     }
-    .list-item:last-child { margin-bottom: 0; }
-    .badge {
-      display: inline-block;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 800;
-    }
+    .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; }
     .badge-run { background: #dcfce7; color: #166534; }
     .badge-wait { background: #fef3c7; color: #92400e; }
     .badge-delay { background: #fee2e2; color: #991b1b; }
+
+    /* Grafik Batang CSS Modern (Bebas Library Eksternal) */
+    .chart-bars {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      align-items: end;
+      height: 210px;
+      padding: 20px 16px 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-top: 14px;
+    }
+    .bar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100%;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+    .bar-score { font-size: 14px; font-weight: 800; color: var(--primary); }
+    .bar-fill {
+      width: 100%;
+      max-width: 68px;
+      background: linear-gradient(180deg, #0f766e 0%, #064e3b 100%);
+      border-radius: 10px 10px 4px 4px;
+      transition: height 0.4s ease;
+      min-height: 8px;
+    }
+    .bar-label { font-size: 12.5px; font-weight: 800; color: var(--text); }
+    .bar-sub { font-size: 11px; color: var(--muted); }
 
     /* Table */
     .table-wrap { overflow-x: auto; }
@@ -500,20 +560,8 @@
     td { padding: 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
     tr:hover td { background: #f8fafc; }
 
-    /* Filter Bar */
-    .filter-bar {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 14px;
-      align-items: end;
-    }
-    .loader-box {
-      text-align: center;
-      padding: 38px 20px;
-      color: var(--muted);
-      font-weight: 600;
-      font-size: 14px;
-    }
+    .filter-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; align-items: end; }
+    .loader-box { text-align: center; padding: 38px 20px; color: var(--muted); font-weight: 600; font-size: 14px; }
     .spinner {
       width: 30px;
       height: 30px;
@@ -525,11 +573,7 @@
     }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    .link-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-      gap: 14px;
-    }
+    .link-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 14px; }
     .doc-card {
       border: 1px solid var(--border);
       border-radius: 14px;
@@ -539,61 +583,78 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 12px;
-      transition: transform 0.15s, box-shadow 0.15s;
     }
-    .doc-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: #a7f3d0; }
+
+    /* Toast Notifikasi */
+    #toastBanner {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+      z-index: 99;
+      display: none;
+    }
   </style>
 </head>
 <body>
 
-  <!-- ================= HALAMAN LOGIN ================= -->
+  <!-- ================= LANDING PAGE LOGIN (SENADA ATSAR & SIAP TKA) ================= -->
   <div id="loginScreen">
     <div class="login-card">
-      <div class="login-logo-wrap">
-        <img src="logo-spelsyad.png" onerror="this.onerror=null;this.src='logo-spelsyad.jpg';" alt="Logo SMP Al-Irsyad Surabaya">
+      <div class="login-card-header">
+        <div class="login-logo-box">
+          <img src="logo-spelsyad.png" onerror="this.onerror=null;this.src='logo-spelsyad.jpg';" alt="Logo SMP Al-Irsyad Surabaya">
+        </div>
+        <h1>PORTAL KURIKULUM</h1>
+        <p>Integrated Academic &amp; Curriculum System</p>
       </div>
-      <div class="badge-pill">SISTEM INFORMASI KURIKULUM</div>
-      <h1>Masuk Portal Kurikulum</h1>
-      <p class="sub">Gunakan <strong>NIPA</strong> dan <strong>Password Sekolah</strong> yang telah ditentukan.</p>
 
-      <div id="loginError" class="alert-error"></div>
-
-      <form id="loginForm" onsubmit="handleLogin(event)">
-        <div class="form-group">
-          <label for="inputNipa">NOMOR INDUK PEGAWAI AL-IRSYAD (NIPA)</label>
-          <input type="text" id="inputNipa" class="form-control" placeholder="Contoh: 2011392" required autocomplete="username">
+      <div class="login-card-body">
+        <div class="role-indicator">
+          <span>🛡️ Akses Guru · Wali Kelas · Pimpinan</span>
         </div>
-        <div class="form-group">
-          <label for="inputPassword">PASSWORD SEKOLAH</label>
-          <div class="input-wrap">
-            <input type="password" id="inputPassword" class="form-control" placeholder="Masukkan password sekolah" required autocomplete="current-password">
-            <button type="button" class="toggle-pass" onclick="togglePassVisibility()">Lihat</button>
+
+        <div id="loginError" class="alert-error"></div>
+
+        <form id="loginForm" onsubmit="handleLogin(event)">
+          <div class="form-group">
+            <label for="inputNipa">Nomor Induk Pegawai Al-Irsyad (NIPA)</label>
+            <input type="text" id="inputNipa" class="form-control" placeholder="Masukkan NIPA Anda" required autocomplete="username">
           </div>
-        </div>
-        <button type="submit" id="btnLogin" class="btn-primary">Masuk ke Portal →</button>
-      </form>
-
-      <div class="login-footer">
-        SMP Al-Irsyad Surabaya · Layanan Kurikulum &amp; Penilaian
+          <div class="form-group">
+            <label for="inputPassword">Password Sekolah</label>
+            <div class="input-wrap">
+              <input type="password" id="inputPassword" class="form-control" placeholder="••••••••••••" required autocomplete="current-password">
+              <button type="button" class="toggle-pass" onclick="togglePassVisibility()">Lihat</button>
+            </div>
+          </div>
+          <div class="helper-hint">Gunakan NIPA terdaftar dan password resmi kurikulum sekolah.</div>
+          <button type="submit" id="btnLogin" class="btn-primary">Masuk ke Portal Kurikulum →</button>
+        </form>
       </div>
     </div>
+    <div class="login-bottom-caption">SMP AL-IRSYAD SURABAYA – Berintegritas dan Berprestasi</div>
   </div>
 
   <!-- ================= APLIKASI UTAMA ================= -->
   <div id="appShell">
     <header class="topbar">
       <div class="brand-area">
-        <button type="button" class="hamburger-btn" onclick="toggleDrawer(true)" aria-label="Buka Menu Navigasi" title="Menu Navigasi">
-          <span></span>
-          <span></span>
-          <span></span>
+        <button type="button" class="hamburger-btn" onclick="toggleDrawer(true)" aria-label="Buka Menu">
+          <span></span><span></span><span></span>
         </button>
         <div class="header-logo">
           <img src="logo-spelsyad.png" onerror="this.onerror=null;this.src='logo-spelsyad.jpg';" alt="Logo Spelsyad">
         </div>
         <div class="brand-title">
           <h2 id="headerSchoolName">SMP AL-IRSYAD SURABAYA</h2>
-          <p id="headerYear">Portal Kurikulum &amp; Penilaian</p>
+          <p id="headerYear">Portal Kurikulum · TP 2026/2027</p>
         </div>
       </div>
 
@@ -627,8 +688,8 @@
         <button type="button" class="drawer-item" data-view="monitoring" onclick="switchView('monitoring', '✅ Monitoring Administrasi')">
           <span class="icon">✅</span> Monitoring Administrasi
         </button>
-        <button type="button" class="drawer-item" data-view="tryout" onclick="switchView('tryout', '📊 Analisis Try Out IX')">
-          <span class="icon">📊</span> Analisis Try Out IX
+        <button type="button" class="drawer-item" data-view="tryout" onclick="switchView('tryout', '📊 Ringkasan & Grafik TO IX')">
+          <span class="icon">📊</span> Ringkasan &amp; Grafik TO IX
         </button>
         <button type="button" class="drawer-item" data-view="docs" onclick="switchView('docs', '📁 Jadwal & Dokumen')">
           <span class="icon">📁</span> Jadwal &amp; Dokumen
@@ -636,6 +697,15 @@
         <div id="adminMenuDivider" class="drawer-divider" style="display:none;"></div>
         <button type="button" id="menuAdminBtn" class="drawer-item" style="display:none;" data-view="admin" onclick="switchView('admin', '⚙️ Pengaturan Admin')">
           <span class="icon">⚙️</span> Pengaturan Admin
+        </button>
+
+        <div class="drawer-divider"></div>
+        <div style="padding:4px 14px;font-size:10.5px;font-weight:800;color:var(--muted);text-transform:uppercase;">Layanan Terintegrasi</div>
+        <button type="button" class="drawer-item" onclick="openIntegratedApp('siaptka')">
+          <span class="icon">🎯</span> Portal SIAP TKA ↗
+        </button>
+        <button type="button" class="drawer-item" onclick="openIntegratedApp('atsar')">
+          <span class="icon">🌙</span> Portal ATSAR ↗
         </button>
       </nav>
 
@@ -651,12 +721,43 @@
         <div class="hero-banner">
           <div>
             <h1 id="welcomeHeading">Assalamu'alaikum, Selamat Datang</h1>
-            <p id="welcomeSub">Ringkasan agenda kurikulum aktif, pengumuman, dan akses cepat layanan sekolah.</p>
+            <p id="welcomeSub">Akses terpadu kurikulum, monitoring kelengkapan berkas, dan aplikasi evaluasi sekolah.</p>
           </div>
           <div class="hero-actions">
             <button type="button" class="btn-outline" onclick="refreshDashboard()">🔄 Segarkan Data</button>
-            <button type="button" class="btn-outline" onclick="switchView('monitoring', '✅ Monitoring Administrasi')">✅ Cek Kelengkapan Berkas</button>
+            <button type="button" class="btn-outline" onclick="switchView('monitoring', '✅ Monitoring Administrasi')">✅ Monitoring Berkas</button>
           </div>
+        </div>
+
+        <!-- Tombol Kartu Langsung ke SIAP TKA & ATSAR dengan Logo & Identitas Guru -->
+        <div class="sso-grid">
+          <button type="button" class="sso-card" onclick="openIntegratedApp('siaptka')">
+            <div class="sso-left">
+              <div class="sso-logo">
+                <img src="logo-spelsyad.png" onerror="this.onerror=null;this.src='logo-spelsyad.jpg';" alt="Logo SIAP TKA">
+              </div>
+              <div>
+                <span class="sso-badge">AKSES GURU TERDETEKSI</span>
+                <div class="sso-title">SIAP TKA SPELSYAD</div>
+                <div class="sso-desc">Analisis Hasil Try Out, Rapor PDF Siswa &amp; Rombel Kelas IX</div>
+              </div>
+            </div>
+            <span class="sso-arrow">Buka App ↗</span>
+          </button>
+
+          <button type="button" class="sso-card atsar" onclick="openIntegratedApp('atsar')">
+            <div class="sso-left">
+              <div class="sso-logo">
+                <img src="logo-spelsyad.png" onerror="this.onerror=null;this.src='logo-spelsyad.jpg';" alt="Logo ATSAR">
+              </div>
+              <div>
+                <span class="sso-badge">AKSES GURU / MUSYRIF</span>
+                <div class="sso-title">PORTAL ATSAR</div>
+                <div class="sso-desc">Integrated Student Progress System · Karakter &amp; Ibadah</div>
+              </div>
+            </div>
+            <span class="sso-arrow">Buka App ↗</span>
+          </button>
         </div>
 
         <div class="kpi-grid">
@@ -700,13 +801,19 @@
       <section id="view-monitoring" class="view-section">
         <div class="card">
           <div class="card-header">
-            <h3>✅ Monitoring Kelengkapan Administrasi &amp; ATSAR</h3>
-            <button type="button" class="btn-outline" onclick="loadMonitoring(true)">🔄 Pindai Ulang Drive</button>
+            <div>
+              <h3>✅ Monitoring Kelengkapan Administrasi &amp; ATSAR</h3>
+              <p id="monCacheStatus" style="font-size:12px;color:var(--muted);margin-top:2px;">Memeriksa cache lokal...</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn-outline" onclick="openIntegratedApp('siaptka')">🎯 Rapor PDF Siswa (SIAP TKA) ↗</button>
+              <button type="button" class="btn-outline" onclick="loadMonitoring(true)">🔄 Pindai Ulang Drive</button>
+            </div>
           </div>
           <div class="filter-bar">
             <div class="form-group" style="margin:0;">
               <label for="monPeriodSelect">PERIODE / JENIS LAPORAN</label>
-              <select id="monPeriodSelect" class="form-control" onchange="onSelectMonitoringPeriod()"></select>
+              <select id="monPeriodSelect" class="form-control" onchange="onSelectMonitoringPeriod(false)"></select>
             </div>
             <div class="form-group" style="margin:0;">
               <label style="display:flex;align-items:center;gap:8px;cursor:pointer;padding:11px 14px;border:1.5px solid var(--border);border-radius:12px;background:#f8fafc;">
@@ -722,48 +829,48 @@
         </div>
       </section>
 
-      <!-- 3. ANALISIS TRY OUT IX -->
+      <!-- 3. RINGKASAN & GRAFIK TRY OUT IX (TANPA DAFTAR PDF SISWA YANG BERAT) -->
       <section id="view-tryout" class="view-section">
-        <!-- Panel Khusus Kepala Sekolah / Pimpinan: Laporan TO Satu Angkatan -->
+        <!-- Banner Akses Cepat ke SIAP TKA untuk Detail Siswa -->
+        <div class="sso-grid" style="grid-template-columns:1fr;">
+          <button type="button" class="sso-card" onclick="openIntegratedApp('siaptka')">
+            <div class="sso-left">
+              <div class="sso-logo">
+                <img src="logo-spelsyad.png" onerror="this.onerror=null;this.src='logo-spelsyad.jpg';" alt="Logo SIAP TKA">
+              </div>
+              <div>
+                <span class="sso-badge">PORTAL LENGKAP TRY OUT</span>
+                <div class="sso-title">Buka SIAP TKA SPELSYAD untuk Laporan Individual Siswa &amp; Analisis Butir</div>
+                <div class="sso-desc">Otomatis masuk menggunakan identitas guru Anda tanpa mengetik ulang NIPA</div>
+              </div>
+            </div>
+            <span class="sso-arrow">Buka SIAP TKA ↗</span>
+          </button>
+        </div>
+
+        <!-- Ringkasan Eksekutif TO Satu Angkatan untuk Kepala Sekolah / Pimpinan -->
         <div id="principalCohortCard" class="card" style="display:none;border-top:4px solid var(--accent);">
           <div class="card-header">
             <div>
               <h3>🎓 Ringkasan Eksekutif TO Satu Angkatan (Kelas IX-A s.d. IX-D)</h3>
-              <p style="font-size:12.5px;color:var(--muted);margin-top:2px;">Rekapitulasi menyeluruh capaian nilai angkatan kelas IX per mata pelajaran untuk Kepala Sekolah &amp; Tim Kurikulum.</p>
+              <p style="font-size:12.5px;color:var(--muted);margin-top:2px;">Rekapitulasi capaian nilai angkatan kelas IX per mata pelajaran untuk Kepala Sekolah &amp; Tim Kurikulum.</p>
             </div>
             <button type="button" class="btn-outline" onclick="window.print()">🖨️ Cetak Laporan Angkatan</button>
           </div>
           <div id="cohortSummaryTableWrap" class="table-wrap"></div>
         </div>
 
+        <!-- Grafik Batang Perbandingan Rombel -->
         <div class="card">
           <div class="card-header">
-            <h3>📊 Analisis Hasil Try Out Kelas IX</h3>
+            <h3>📊 Grafik Rata-Rata Nilai Try Out Per Rombel</h3>
             <div style="display:flex;gap:10px;flex-wrap:wrap;">
               <select id="toPeriodSelect" class="form-control" style="width:auto;padding:8px 12px;font-size:13px;" onchange="loadTryoutAnalytics()"></select>
               <select id="toSubjectSelect" class="form-control" style="width:auto;padding:8px 12px;font-size:13px;" onchange="loadTryoutAnalytics()"></select>
             </div>
           </div>
           <div id="toAnalyticsBody">
-            <div class="loader-box"><div class="spinner"></div>Memuat data analisis Try Out...</div>
-          </div>
-        </div>
-
-        <div class="two-col">
-          <div class="card">
-            <div class="card-header">
-              <h3>📄 Laporan PDF Analisis Per Rombel</h3>
-            </div>
-            <div id="toClassReportsBody">Memuat daftar PDF rombel...</div>
-          </div>
-          <div class="card">
-            <div class="card-header">
-              <h3>👤 Laporan PDF Individual Siswa Kelas IX</h3>
-            </div>
-            <div style="margin-bottom:12px;">
-              <input type="text" id="searchStudentTo" class="form-control" placeholder="Cari nama siswa atau rombel (mis. IX-A)..." oninput="renderStudentReports()">
-            </div>
-            <div id="toStudentReportsBody" style="max-height:380px;overflow-y:auto;">Memuat daftar siswa...</div>
+            <div class="loader-box"><div class="spinner"></div>Memuat grafik analisis Try Out...</div>
           </div>
         </div>
       </section>
@@ -833,18 +940,14 @@
     </main>
   </div>
 
+  <div id="toastBanner"></div>
+
   <script>
-    /* =================================================================
-       KONFIGURASI URL WEB APP APPS SCRIPT
-       Pastikan URL di bawah ini adalah URL Deployment Aktif (/exec)
-    ================================================================= */
-    const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbxuG1-TVgCd_cskeVnJDhgWy37V9nvh4y0lx1v2nsrfkGcMIbwVEcLxdQMt_dFc-Diq/exec';
+    const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbxLozZ6bLBhbqtJB7X9PbaJ48AvB55axeM93pWoJQRZX9CGynF9xQWxul6eh2tldUmw/exec';
 
     let SESSION_CREDS = null;
     let DASHBOARD_DATA = null;
-    let MONITORING_CACHE = {};
     let CURRENT_MON_DATA = null;
-    let TO_STUDENTS_LIST = [];
     let TO_INITIALIZED = false;
 
     window.addEventListener('DOMContentLoaded', () => {
@@ -857,28 +960,24 @@
       } catch (e) {}
     });
 
+    function showToast(msg) {
+      const el = document.getElementById('toastBanner');
+      el.textContent = msg;
+      el.style.display = 'block';
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { el.style.display = 'none'; }, 4000);
+    }
+
     function togglePassVisibility() {
       const inp = document.getElementById('inputPassword');
       const btn = document.querySelector('.toggle-pass');
-      if (inp.type === 'password') {
-        inp.type = 'text';
-        btn.textContent = 'Tutup';
-      } else {
-        inp.type = 'password';
-        btn.textContent = 'Lihat';
-      }
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+      btn.textContent = inp.type === 'password' ? 'Lihat' : 'Tutup';
     }
 
     function toggleDrawer(open) {
-      const drawer = document.getElementById('navDrawer');
-      const backdrop = document.getElementById('drawerBackdrop');
-      if (open) {
-        drawer.classList.add('open');
-        backdrop.classList.add('open');
-      } else {
-        drawer.classList.remove('open');
-        backdrop.classList.remove('open');
-      }
+      document.getElementById('navDrawer').classList.toggle('open', open);
+      document.getElementById('drawerBackdrop').classList.toggle('open', open);
     }
 
     function switchView(viewId, labelText) {
@@ -890,20 +989,52 @@
       document.querySelectorAll('.drawer-item').forEach(btn => {
         btn.classList.toggle('active', btn.getAttribute('data-view') === viewId);
       });
-      if (labelText) {
-        document.getElementById('activePageBadge').textContent = labelText;
-      }
+      if (labelText) document.getElementById('activePageBadge').textContent = labelText;
 
       if (viewId === 'monitoring') loadMonitoring(false);
-      if (viewId === 'tryout' && !TO_INITIALIZED) initTryoutTab();
+      if (viewId === 'tryout' && !TO_INITIALIZED) {
+        TO_INITIALIZED = true;
+        loadTryoutAnalytics();
+      }
       if (viewId === 'admin') loadAdminTab();
     }
 
-    /* ================= KOMUNIKASI BACKEND (JSONP BEBAS CORS) ================= */
-    function callBackend(action, params, onSuccess, onError) {
+    /* ================= BUKA APLIKASI TERINTEGRASI (SIAP TKA & ATSAR) ================= */
+    function openIntegratedApp(targetApp) {
+      const user = (DASHBOARD_DATA && DASHBOARD_DATA.user) || {};
+      const creds = SESSION_CREDS || {};
+      const nipa = user.nipa || creds.nipa || '';
+      const nama = user.name || '';
+      const role = user.role || 'GURU';
+
+      // Salin NIPA ke clipboard otomatis sebagai bantuan instan
+      if (nipa && navigator.clipboard) {
+        navigator.clipboard.writeText(nipa).catch(() => {});
+      }
+
+      const baseUrl = targetApp === 'siaptka'
+        ? 'https://siaptkaspelsyad.ypas.web.id/'
+        : 'https://atsar-smpalirsyad.ypas.web.id/';
+
+      const params = new URLSearchParams({
+        mode: 'guru',
+        role: role,
+        nipa: nipa,
+        nama: nama,
+        from: 'kurikulum',
+        auto: '1'
+      });
+
+      showToast('Membuka ' + (targetApp === 'siaptka' ? 'SIAP TKA' : 'ATSAR') + ' sebagai Guru (NIPA: ' + nipa + ' disalin)...');
+      window.open(baseUrl + '?' + params.toString(), '_blank', 'noopener');
+    }
+
+    /* ================= KOMUNIKASI BACKEND (JSONP DENGAN TIMEOUT 60 DETIK) ================= */
+    function callBackend(action, params, onSuccess, onError, timeoutMs) {
       const creds = SESSION_CREDS || {};
       const safeParams = params || {};
       const errHandler = onError || (err => alert(err.message || err));
+      const limit = timeoutMs || 45000;
 
       const cbName = '_gasCb_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
       const queryParams = new URLSearchParams({
@@ -921,8 +1052,8 @@
       const script = document.createElement('script');
       const timer = setTimeout(() => {
         cleanup();
-        errHandler(new Error('Waktu koneksi habis (Timeout). Periksa jaringan internet Anda.'));
-      }, 25000);
+        errHandler(new Error('Pemindaian Drive membutuhkan waktu lebih lama dari batas tunggu. Klik "Coba Muat Ulang" untuk melanjutkan hasil cache server.'));
+      }, limit);
 
       function cleanup() {
         clearTimeout(timer);
@@ -945,7 +1076,7 @@
       document.body.appendChild(script);
     }
 
-    /* ================= LOGIN & LOGOUT ================= */
+    /* ================= LOGIN & DASHBOARD ================= */
     function handleLogin(e) {
       e.preventDefault();
       const nipa = document.getElementById('inputNipa').value.trim();
@@ -960,11 +1091,11 @@
       SESSION_CREDS = { nipa: nipa, password: password };
       loadDashboard(false, () => {
         btn.disabled = false;
-        btn.textContent = 'Masuk ke Portal →';
+        btn.textContent = 'Masuk ke Portal Kurikulum →';
       }, (err) => {
         SESSION_CREDS = null;
         btn.disabled = false;
-        btn.textContent = 'Masuk ke Portal →';
+        btn.textContent = 'Masuk ke Portal Kurikulum →';
         errBox.textContent = err.message || 'Gagal masuk ke portal.';
         errBox.style.display = 'block';
       });
@@ -973,7 +1104,6 @@
     function handleLogout() {
       SESSION_CREDS = null;
       DASHBOARD_DATA = null;
-      MONITORING_CACHE = {};
       TO_INITIALIZED = false;
       sessionStorage.removeItem('SPELSYAD_KURIKULUM_AUTH');
       document.getElementById('appShell').style.display = 'none';
@@ -981,7 +1111,7 @@
     }
 
     function refreshDashboard() {
-      MONITORING_CACHE = {};
+      clearLocalMonCache_();
       TO_INITIALIZED = false;
       loadDashboard(true);
     }
@@ -1018,15 +1148,11 @@
       const roleText = Array.isArray(user.roles) ? user.roles.join(' · ') : (user.role || 'GURU');
       document.getElementById('drawerRoleLabel').textContent = roleText;
 
-      // Tampilkan tombol Pengaturan Admin jika canAdmin === true
       const isAdmin = Boolean(data.canAdmin);
       document.getElementById('menuAdminBtn').style.display = isAdmin ? 'flex' : 'none';
       document.getElementById('adminMenuDivider').style.display = isAdmin ? 'block' : 'none';
-
-      // Tampilkan Laporan TO Satu Angkatan untuk Kepala Sekolah / Pimpinan
       document.getElementById('principalCohortCard').style.display = data.canSeePrincipalReport ? 'block' : 'none';
 
-      // Filter agenda aktif (pastikan SELESAI tidak tampil)
       const activeEvents = (data.events || []).filter(ev => String(ev.completion_status || '').toUpperCase() !== 'SELESAI');
       const links = data.links || [];
       const schedules = data.schedules || [];
@@ -1036,10 +1162,9 @@
       document.getElementById('kpiLinkCount').textContent = links.length;
       document.getElementById('kpiScheduleCount').textContent = schedules.length;
 
-      // Render Agenda Aktif
       const evContainer = document.getElementById('eventsListContainer');
       if (!activeEvents.length) {
-        evContainer.innerHTML = '<p style="color:var(--muted);font-size:13.5px;">Tidak ada agenda aktif yang sedang berjalan atau tertunda saat ini.</p>';
+        evContainer.innerHTML = '<p style="color:var(--muted);font-size:13.5px;">Tidak ada agenda aktif saat ini.</p>';
       } else {
         evContainer.innerHTML = activeEvents.map(ev => {
           const st = String(ev.completion_status || '');
@@ -1059,17 +1184,14 @@
         }).join('');
       }
 
-      // Render Pengumuman & Tautan Cepat
-      const annBox = document.getElementById('announcementsContainer');
-      annBox.innerHTML = announcements.map(a => `
+      document.getElementById('announcementsContainer').innerHTML = announcements.map(a => `
         <div style="background:#fef3c7;border:1px solid #fde68a;border-radius:12px;padding:12px 14px;margin-bottom:10px;">
           <div style="font-weight:800;font-size:13px;color:#92400e;">📣 ${escapeHtml(a.title || 'Informasi')}</div>
           <div style="font-size:12.5px;color:#78350f;margin-top:3px;">${escapeHtml(a.content || a.message || '')}</div>
         </div>
       `).join('');
 
-      const qLinks = document.getElementById('quickLinksContainer');
-      qLinks.innerHTML = links.slice(0, 5).map(l => `
+      document.getElementById('quickLinksContainer').innerHTML = links.slice(0, 5).map(l => `
         <div class="list-item">
           <div>
             <div style="font-weight:700;font-size:13.5px;">${escapeHtml(l.title)}</div>
@@ -1079,7 +1201,6 @@
         </div>
       `).join('');
 
-      // Render Tab Jadwal & Dokumen
       document.getElementById('schedulesGrid').innerHTML = schedules.length
         ? schedules.map(s => `
             <div class="doc-card">
@@ -1107,52 +1228,97 @@
         : '<p style="color:var(--muted);">Belum ada tautan dokumen.</p>';
     }
 
-    /* ================= MONITORING ADMINISTRASI (INSTAN DENGAN CACHE) ================= */
+    /* ================= MONITORING ADMINISTRASI (CACHE PERSISTEN 30 MENIT) ================= */
+    function getLocalMonCache_(key) {
+      try {
+        const raw = localStorage.getItem('SPELSYAD_MON_' + key);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (Date.now() - parsed.ts > 30 * 60 * 1000) return null; // Kadaluarsa 30 menit
+        return parsed;
+      } catch (e) { return null; }
+    }
+
+    function setLocalMonCache_(key, data) {
+      try {
+        localStorage.setItem('SPELSYAD_MON_' + key, JSON.stringify({ ts: Date.now(), data: data }));
+      } catch (e) {}
+    }
+
+    function clearLocalMonCache_() {
+      try {
+        Object.keys(localStorage).forEach(k => {
+          if (k.startsWith('SPELSYAD_MON_')) localStorage.removeItem(k);
+        });
+      } catch (e) {}
+    }
+
     function loadMonitoring(forceRefresh) {
       const sel = document.getElementById('monPeriodSelect');
-      if (forceRefresh) MONITORING_CACHE = {};
+      if (forceRefresh) clearLocalMonCache_();
 
-      if (sel.options.length > 0 && !forceRefresh) {
-        onSelectMonitoringPeriod();
+      const cachedPeriods = !forceRefresh ? getLocalMonCache_('PERIODS') : null;
+      if (cachedPeriods) {
+        populatePeriodDropdown(cachedPeriods.data, forceRefresh);
         return;
       }
 
       document.getElementById('monitoringBody').innerHTML = '<div class="card loader-box"><div class="spinner"></div>Memuat daftar periode monitoring...</div>';
       callBackend('getMonitoringPeriods', { forceRefresh: forceRefresh }, (res) => {
         const periods = (res && res.periods) || res || [];
-        if (!periods.length) {
-          document.getElementById('monitoringBody').innerHTML = '<div class="card">Belum ada periode monitoring yang dikonfigurasi.</div>';
-          return;
-        }
-        sel.innerHTML = periods.map(p => {
-          const id = p.period_id || p.id;
-          const label = p.title || p.period_name || id;
-          return `<option value="${escapeHtml(id)}">${escapeHtml(label)}</option>`;
-        }).join('');
-        onSelectMonitoringPeriod(forceRefresh);
+        setLocalMonCache_('PERIODS', periods);
+        populatePeriodDropdown(periods, forceRefresh);
       }, (err) => {
-        document.getElementById('monitoringBody').innerHTML = `<div class="card" style="color:var(--danger);">${escapeHtml(err.message)}</div>`;
-      });
+        document.getElementById('monitoringBody').innerHTML = `
+          <div class="card" style="text-align:center;">
+            <p style="color:var(--danger);margin-bottom:12px;">${escapeHtml(err.message)}</p>
+            <button type="button" class="btn-outline" onclick="loadMonitoring(false)">🔄 Coba Muat Ulang</button>
+          </div>`;
+      }, 45000);
+    }
+
+    function populatePeriodDropdown(periods, forceRefresh) {
+      const sel = document.getElementById('monPeriodSelect');
+      if (!periods.length) {
+        document.getElementById('monitoringBody').innerHTML = '<div class="card">Belum ada periode monitoring.</div>';
+        return;
+      }
+      sel.innerHTML = periods.map(p => {
+        const id = p.period_id || p.id;
+        const label = p.title || p.period_name || id;
+        return `<option value="${escapeHtml(id)}">${escapeHtml(label)}</option>`;
+      }).join('');
+      onSelectMonitoringPeriod(forceRefresh);
     }
 
     function onSelectMonitoringPeriod(forceRefresh) {
       const periodId = document.getElementById('monPeriodSelect').value;
       if (!periodId) return;
 
-      if (!forceRefresh && MONITORING_CACHE[periodId]) {
-        CURRENT_MON_DATA = MONITORING_CACHE[periodId];
+      const cached = !forceRefresh ? getLocalMonCache_('DATA_' + periodId) : null;
+      if (cached) {
+        CURRENT_MON_DATA = cached.data;
+        const mins = Math.max(1, Math.round((Date.now() - cached.ts) / 60000));
+        document.getElementById('monCacheStatus').textContent = 'Menampilkan hasil cache instan (' + mins + ' menit lalu). Klik "Pindai Ulang Drive" jika baru ada unggahan file baru.';
         renderMonitoringTable();
         return;
       }
 
-      document.getElementById('monitoringBody').innerHTML = '<div class="card loader-box"><div class="spinner"></div>Memindai kelengkapan berkas (hasil akan disimpan di cache agar berikutnya instan)...</div>';
+      document.getElementById('monCacheStatus').textContent = 'Sedang memindai folder Google Drive (hanya dilakukan 1x per 30 menit)...';
+      document.getElementById('monitoringBody').innerHTML = '<div class="card loader-box"><div class="spinner"></div>Sedang memindai kelengkapan file di Google Drive...<br><span style="font-size:12px;font-weight:400;">Mohon tunggu ±15–30 detik untuk pemindaian pertama.</span></div>';
+
       callBackend('getMonitoringData', { periodId: periodId, forceRefresh: Boolean(forceRefresh) }, (data) => {
-        MONITORING_CACHE[periodId] = data;
+        setLocalMonCache_('DATA_' + periodId, data);
         CURRENT_MON_DATA = data;
+        document.getElementById('monCacheStatus').textContent = 'Data terbaru berhasil dipindai dan disimpan di cache browser.';
         renderMonitoringTable();
       }, (err) => {
-        document.getElementById('monitoringBody').innerHTML = `<div class="card" style="color:var(--danger);">${escapeHtml(err.message)}</div>`;
-      });
+        document.getElementById('monitoringBody').innerHTML = `
+          <div class="card" style="text-align:center;">
+            <p style="color:var(--danger);margin-bottom:12px;">${escapeHtml(err.message)}</p>
+            <button type="button" class="btn-outline" onclick="onSelectMonitoringPeriod(false)">🔄 Coba Muat Ulang</button>
+          </div>`;
+      }, 65000);
     }
 
     function renderMonitoringTable() {
@@ -1222,36 +1388,7 @@
       document.getElementById('monitoringBody').innerHTML = html;
     }
 
-    /* ================= ANALISIS TRY OUT IX & LAPORAN SATU ANGKATAN ================= */
-    function initTryoutTab() {
-      TO_INITIALIZED = true;
-      loadTryoutAnalytics();
-
-      callBackend('getTryoutClassReports', {}, (res) => {
-        const list = (res && res.reports) || [];
-        document.getElementById('toClassReportsBody').innerHTML = list.length
-          ? list.map(f => `
-              <div class="list-item">
-                <div>
-                  <div style="font-weight:700;font-size:13.5px;">${escapeHtml(f.name)}</div>
-                  <div style="font-size:11.5px;color:var(--muted);">Rombel ${escapeHtml(f.rombel)} · Diperbarui ${escapeHtml(f.updatedAt)}</div>
-                </div>
-                <a href="${escapeHtml(f.url)}" target="_blank" rel="noopener" class="btn-outline" style="padding:6px 12px;font-size:12px;text-decoration:none;">Buka PDF ↗</a>
-              </div>
-            `).join('')
-          : '<p style="color:var(--muted);font-size:13px;">Belum ada file PDF laporan per rombel.</p>';
-      }, (err) => {
-        document.getElementById('toClassReportsBody').innerHTML = `<p style="color:var(--danger);font-size:13px;">${escapeHtml(err.message)}</p>`;
-      });
-
-      callBackend('getTryoutIndividualReports', {}, (res) => {
-        TO_STUDENTS_LIST = (res && res.students) || [];
-        renderStudentReports();
-      }, (err) => {
-        document.getElementById('toStudentReportsBody').innerHTML = `<p style="color:var(--danger);font-size:13px;">${escapeHtml(err.message)}</p>`;
-      });
-    }
-
+    /* ================= GRAFIK & RINGKASAN TRY OUT IX ================= */
     function loadTryoutAnalytics() {
       const idTo = document.getElementById('toPeriodSelect').value || '';
       const idMapel = document.getElementById('toSubjectSelect').value || '';
@@ -1266,19 +1403,26 @@
           subSel.innerHTML = data.subjects.map(s => `<option value="${escapeHtml(s.id)}" ${s.id === data.selectedSubject ? 'selected' : ''}>${escapeHtml(s.name)}</option>`).join('');
         }
 
-        // Render Tabel Nilai Rombel Terpilih
         const avgs = data.averages || [];
-        let html = `<p style="font-size:13px;color:var(--muted);margin-bottom:14px;">Periode: <strong>${escapeHtml(data.testName || '-')}</strong> · Mata Pelajaran: <strong>${escapeHtml(data.subjectName || '-')}</strong></p>`;
-        html += `<div class="kpi-grid">` + avgs.map(a => `
-          <div class="kpi-card">
-            <div class="kpi-label">Kelas ${escapeHtml(a.rombel)}</div>
-            <div class="kpi-value">${a.average !== null ? a.average : '-'}</div>
-            <div class="kpi-sub">${a.studentCount} siswa peserta</div>
-          </div>
-        `).join('') + `</div>`;
+        let html = `<p style="font-size:13px;color:var(--muted);">Periode: <strong>${escapeHtml(data.testName || '-')}</strong> · Mata Pelajaran: <strong>${escapeHtml(data.subjectName || '-')}</strong></p>`;
+
+        // Grafik Batang Komparasi Nilai Rombel
+        html += `<div class="chart-bars">` + avgs.map(a => {
+          const val = a.average !== null ? Number(a.average) : 0;
+          const heightPct = Math.min(100, Math.max(6, Math.round(val)));
+          return `
+            <div class="bar-col">
+              <div class="bar-score">${a.average !== null ? a.average : '-'}</div>
+              <div class="bar-fill" style="height:${heightPct}%;"></div>
+              <div class="bar-label">${escapeHtml(a.rombel)}</div>
+              <div class="bar-sub">${a.studentCount} siswa</div>
+            </div>
+          `;
+        }).join('') + `</div>`;
+
         document.getElementById('toAnalyticsBody').innerHTML = html;
 
-        // Render Laporan TO Satu Angkatan untuk Kepala Sekolah
+        // Ringkasan TO Satu Angkatan untuk Kepala Sekolah
         const cohort = data.cohortSubjects || [];
         if (cohort.length) {
           document.getElementById('cohortSummaryTableWrap').innerHTML = `
@@ -1313,28 +1457,6 @@
       }, (err) => {
         document.getElementById('toAnalyticsBody').innerHTML = `<p style="color:var(--danger);">${escapeHtml(err.message)}</p>`;
       });
-    }
-
-    function renderStudentReports() {
-      const q = (document.getElementById('searchStudentTo').value || '').toLowerCase().trim();
-      const filtered = TO_STUDENTS_LIST.filter(s => !q || s.name.toLowerCase().includes(q) || s.rombel.toLowerCase().includes(q));
-      const box = document.getElementById('toStudentReportsBody');
-      if (!filtered.length) {
-        box.innerHTML = '<p style="color:var(--muted);font-size:13px;">Siswa tidak ditemukan.</p>';
-        return;
-      }
-      box.innerHTML = filtered.map(s => `
-        <div class="list-item">
-          <div>
-            <div style="font-weight:700;font-size:13.5px;">${escapeHtml(s.name)}</div>
-            <div style="font-size:11.5px;color:var(--muted);">${escapeHtml(s.rombel)} · ID: ${escapeHtml(s.id)}</div>
-          </div>
-          ${s.hasPdf
-            ? `<a href="${escapeHtml(s.url)}" target="_blank" rel="noopener" class="btn-outline" style="padding:5px 10px;font-size:12px;text-decoration:none;">Unduh Rapor TO ↗</a>`
-            : `<span class="badge badge-wait">PDF Belum Tersedia</span>`
-          }
-        </div>
-      `).join('');
     }
 
     /* ================= PENGATURAN ADMIN ================= */
@@ -1390,7 +1512,7 @@
         btn.textContent = '💾 Simpan Tautan';
         document.getElementById('adminLinkForm').reset();
         document.getElementById('admYear').value = '2026/2027';
-        alert('Tautan berhasil disimpan ke database!');
+        showToast('Tautan berhasil disimpan ke database!');
         loadAdminTab();
         refreshDashboard();
       }, (err) => {
@@ -1402,7 +1524,7 @@
 
     function adminSyncEvents() {
       callBackend('syncEvents', {}, () => {
-        alert('Status seluruh agenda berhasil disinkronkan!');
+        showToast('Status seluruh agenda berhasil disinkronkan!');
         refreshDashboard();
       });
     }
