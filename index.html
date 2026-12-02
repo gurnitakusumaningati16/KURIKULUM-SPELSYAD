@@ -1030,70 +1030,47 @@
     }
 
     /* ================= KOMUNIKASI BACKEND (JSONP DENGAN TIMEOUT 60 DETIK) ================= */
-    function callBackend(action, params, onSuccess, onError, timeoutMs) {
-  const creds = SESSION_CREDS || {};
-  const safeParams = params || {};
-  const errHandler = onError || (err => alert(err.message || err));
-  const limit = timeoutMs || 45000;
-
-  const queryParams = new URLSearchParams({
-    api: '1',
-    action: action,
-    nipa: creds.nipa || '',
-    password: creds.password || '',
-    forceRefresh: safeParams.forceRefresh ? '1' : '',
-    periodId: safeParams.periodId || '',
-    filters: safeParams.filters ? JSON.stringify(safeParams.filters) : '',
-    payload: safeParams.payload ? JSON.stringify(safeParams.payload) : ''
-  });
-
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), limit);
-
-  fetch(GAS_API_URL + '?' + queryParams.toString(), {
-    method: 'GET',
-    mode: 'cors',
-    credentials: 'omit',
-    redirect: 'follow',
-    signal: controller.signal
-  })
-    .then(res => res.text())
-    .then(text => {
-      clearTimeout(timer);
-      const json = JSON.parse(text);
-      if (json && json.ok) onSuccess(json.data);
-      else errHandler(new Error((json && json.error) || 'Gagal memproses permintaan server.'));
-    })
-    .catch(err => {
-      clearTimeout(timer);
-      if (err && err.name === 'AbortError') {
-        errHandler(new Error('Pemindaian Drive membutuhkan waktu lebih lama. Klik "Coba Muat Ulang".'));
-      } else {
-        errHandler(new Error('Koneksi ke server Google Apps Script terhambat. Pastikan tidak ada ekstensi pemblokir aktif.'));
-      }
+    function callBackendJsonp_(action, safeParams, onSuccess, errHandler, limit) {
+    const creds = SESSION_CREDS || {};
+    const cbName = '_gasCb_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
+    const queryParams = new URLSearchParams({
+      api: '1',
+      callback: cbName,
+      action: action,
+      nipa: creds.nipa || '',
+      password: creds.password || '',
+      forceRefresh: safeParams.forceRefresh ? '1' : '',
+      periodId: safeParams.periodId || '',
+      filters: safeParams.filters ? JSON.stringify(safeParams.filters) : '',
+      payload: safeParams.payload ? JSON.stringify(safeParams.payload) : ''
     });
-}
-      function cleanup() {
-        clearTimeout(timer);
-        delete window[cbName];
-        if (script.parentNode) script.parentNode.removeChild(script);
-      }
 
-      window[cbName] = function(json) {
-        cleanup();
-        if (json && json.ok) onSuccess(json.data);
-        else errHandler(new Error((json && json.error) || 'Gagal memproses permintaan server.'));
-      };
+    const script = document.createElement('script');
+    const timer = setTimeout(() => {
+      cleanup();
+      errHandler(new Error('Batas waktu koneksi habis. Silakan coba lagi.'));
+    }, limit);
 
-      script.onerror = function() {
-        cleanup();
-        errHandler(new Error('Koneksi ke server Google Apps Script terhambat.'));
-      };
-
-      script.src = GAS_API_URL + '?' + queryParams.toString();
-      document.body.appendChild(script);
+    function cleanup() {
+      clearTimeout(timer);
+      delete window[cbName];
+      if (script.parentNode) script.parentNode.removeChild(script);
     }
 
+    window[cbName] = function(json) {
+      cleanup();
+      if (json && json.ok) onSuccess(json.data);
+      else errHandler(new Error((json && json.error) || 'Gagal memproses permintaan server.'));
+    };
+
+    script.onerror = function() {
+      cleanup();
+      errHandler(new Error('Koneksi ke server Google Apps Script terhambat.'));
+    };
+
+    script.src = GAS_API_URL + '?' + queryParams.toString();
+    document.body.appendChild(script);
+  }
     /* ================= LOGIN & DASHBOARD ================= */
     function handleLogin(e) {
       e.preventDefault();
