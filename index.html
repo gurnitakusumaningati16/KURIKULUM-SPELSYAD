@@ -140,7 +140,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      padding: 5px 12px 5px 6px;
+      padding: 5px 10px 5px 6px;
       background: rgba(255, 255, 255, 0.1);
       border: 1px solid rgba(183, 221, 209, 0.22);
       border-radius: 99px;
@@ -160,6 +160,19 @@
       font-size: 11px;
       font-weight: 800;
     }
+    .logout-btn {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: var(--white);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 99px;
+      cursor: pointer;
+      margin-left: 2px;
+      transition: background 0.15s;
+    }
+    .logout-btn:hover { background: rgba(225, 29, 72, 0.75); }
 
     /* ================= BUTTONS ================= */
     .btn {
@@ -340,17 +353,6 @@
       margin-bottom: 10px;
     }
     .agenda-item:last-child { margin-bottom: 0; }
-
-    .countdown-pill {
-      background: var(--primary-dark);
-      border: 1px solid var(--primary-border);
-      color: var(--white);
-      padding: 7px 12px;
-      border-radius: 10px;
-      font-size: 12px;
-      font-weight: 700;
-      white-space: nowrap;
-    }
 
     /* ================= FILTER & FORMS ================= */
     .filter-bar {
@@ -558,22 +560,31 @@
       <div class="brand-logo" style="width:56px;height:56px;font-size:20px;margin:0 auto 16px;border-radius:15px;">AI</div>
       <div class="spinner"></div>
       <h2 style="font-size:19px;color:var(--primary);margin-bottom:6px;">Memuat Portal Kurikulum</h2>
-      <p style="font-size:13px;color:var(--slate-500);">Memverifikasi akun Google SMP Al-Irsyad Surabaya...</p>
+      <p style="font-size:13px;color:var(--slate-500);">Menghubungkan ke server SMP Al-Irsyad Surabaya...</p>
     </div>
   </div>
 
-  <!-- ================= STATE 2: AKSES DITOLAK / PILIH AKUN ================= -->
+  <!-- ================= STATE 2: HALAMAN MASUK (SEPERTI ATSAR) ================= -->
   <div id="authErrorScreen" class="auth-screen hidden">
     <div class="auth-card">
       <div class="brand-logo" style="width:56px;height:56px;font-size:20px;margin:0 auto 14px;border-radius:15px;">AI</div>
       <span class="badge badge-primary" style="margin-bottom:12px;">PORTAL KURIKULUM SMP AL-IRSYAD</span>
-      <h2 style="font-size:21px;color:var(--primary);margin-bottom:8px;">Verifikasi Akun Google</h2>
-      <p id="authErrorMsg" style="font-size:13px;color:var(--slate-600);margin-bottom:18px;background:var(--rose-100);color:var(--rose-600);padding:12px;border-radius:12px;font-weight:600;"></p>
-      <div style="text-align:left;background:var(--primary-light);border:1px solid var(--primary-border);padding:14px;border-radius:12px;font-size:12px;color:var(--slate-700);margin-bottom:18px;">
-        <strong>Panduan Masuk:</strong><br>
-        Pastikan Anda masuk ke browser menggunakan akun resmi <code>@guru.smp.belajar.id</code> atau email yang terdaftar aktif di database kurikulum sekolah.
+      <h2 style="font-size:21px;color:var(--primary);margin-bottom:6px;">Masuk ke Portal Kurikulum</h2>
+      <p style="font-size:13px;color:var(--slate-500);margin-bottom:16px;">Masukkan alamat email guru yang terdaftar pada database kurikulum sekolah.</p>
+
+      <p id="authErrorMsg" class="hidden" style="font-size:12px;margin-bottom:14px;background:var(--rose-100);color:var(--rose-600);padding:10px 12px;border-radius:10px;font-weight:600;"></p>
+
+      <form onsubmit="handleExternalLogin(event)" style="text-align:left;">
+        <div class="form-group" style="margin-bottom:14px;">
+          <label>Email Akun Guru</label>
+          <input type="email" id="loginEmailInput" class="form-control" required placeholder="nama@guru.smp.belajar.id">
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;height:44px;">Masuk ke Dashboard</button>
+      </form>
+
+      <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--slate-100);font-size:11px;color:var(--slate-500);">
+        Gunakan akun <code>@guru.smp.belajar.id</code> atau email aktif yang terdaftar di sistem kurikulum.
       </div>
-      <button type="button" class="btn btn-primary" style="width:100%;" onclick="bootstrapApp(true)">↻ Coba Verifikasi Ulang</button>
     </div>
   </div>
 
@@ -600,6 +611,7 @@
         <div class="user-chip" id="userChip">
           <div class="user-avatar" id="userInitials">AI</div>
           <span id="userNameLabel">Guru</span>
+          <button type="button" id="logoutBtn" class="logout-btn" onclick="logoutUser()" title="Ganti Akun">Keluar</button>
         </div>
       </header>
     </div>
@@ -629,10 +641,8 @@
           </div>
         </div>
 
-        <!-- PENGUMUMAN PENTING (JIKA ADA) -->
         <div id="announcementsBox" class="hidden" style="margin-bottom:20px;"></div>
 
-        <!-- SPLIT CONTENT: AGENDA & AKSES CEPAT -->
         <div class="dash-split">
           <div class="card">
             <div class="section-head">
@@ -672,7 +682,6 @@
           </div>
         </div>
 
-        <!-- FILTER BAR -->
         <div class="filter-bar">
           <div class="form-group">
             <label>Jenis Laporan</label>
@@ -703,13 +712,10 @@
           </div>
         </div>
 
-        <!-- KPI SUMMARY MONITORING -->
         <div id="monSummaryGrid" class="kpi-grid tabular"></div>
 
-        <!-- PERINGATAN ROMBEL BELUM ADA FILE -->
         <div id="monMissingClassesAlert" class="hidden" style="padding:12px 16px;border-radius:12px;background:var(--amber-100);color:var(--amber-600);font-size:13px;font-weight:600;margin-bottom:16px;"></div>
 
-        <!-- MODE TAMPILAN: PER KELAS VS PER GURU -->
         <div id="monViewSwitchBar" class="hidden" style="margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;">
           <div class="toggle-pill-group">
             <button type="button" class="toggle-pill-btn active" id="modeTeacherBtn" onclick="setMonTableMode('TEACHER')">Rekap per Guru</button>
@@ -773,7 +779,6 @@
           </div>
         </div>
 
-        <!-- LAPORAN PDF ROMBEL & INDIVIDUAL -->
         <div class="dash-split">
           <div class="card">
             <div class="section-head">
@@ -885,16 +890,76 @@
   <div id="toastBox" class="toast hidden"></div>
 
   <script>
+    // URL Web App Apps Script (/exec) standar
+    const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbxLozZ6bLBhbqtJB7X9PbaJ48AvB55axeM93pWoJQRZX9CGynF9xQWxul6eh2tldUmw/exec';
+
     const STATE = {
       dashboard: null,
       periods: [],
       monData: null,
-      monScope: 'ALL',     // 'ALL' | 'MINE'
+      monScope: 'ALL',       // 'ALL' | 'MINE'
       monTableMode: 'CLASS', // 'TEACHER' | 'CLASS'
       toChart: null,
       toClassReports: [],
       toStudents: []
     };
+
+    /* ================= JEMBATAN KOMUNIKASI UNIVERSAL ================= */
+    function isGasEnvironment() {
+      return Boolean(window.google && google.script && google.script.run);
+    }
+
+    function getSavedEmail() {
+      return localStorage.getItem('kurikulum_user_email') || '';
+    }
+
+    function setSavedEmail(email) {
+      localStorage.setItem('kurikulum_user_email', String(email || '').trim().toLowerCase());
+    }
+
+    function logoutUser() {
+      localStorage.removeItem('kurikulum_user_email');
+      location.reload();
+    }
+
+    function callBackend(action, params, onSuccess, onError) {
+      const safeParams = params || {};
+      const errHandler = onError || (err => showToast('Terjadi kesalahan: ' + (err && err.message ? err.message : err)));
+
+      // Jika dibuka di dalam Google Apps Script, gunakan google.script.run
+      if (isGasEnvironment()) {
+        const runner = google.script.run.withSuccessHandler(onSuccess).withFailureHandler(errHandler);
+        if (action === 'getDashboardData') runner.getDashboardData(safeParams.forceRefresh);
+        else if (action === 'getMonitoringPeriods') runner.getMonitoringPeriods();
+        else if (action === 'getMonitoringData') runner.getMonitoringData(safeParams.periodId, safeParams.forceRefresh);
+        else if (action === 'getTryoutClassReports') runner.getTryoutClassReports();
+        else if (action === 'getTryoutIndividualReports') runner.getTryoutIndividualReports();
+        else if (action === 'getTryoutChartData') runner.getTryoutChartData(safeParams.filters);
+        else if (action === 'getAdminData') runner.getAdminData();
+        else if (action === 'saveLink') runner.saveLink(safeParams.payload);
+        else if (action === 'syncEvents') runner.testSyncEventStatuses();
+        return;
+      }
+
+      // Jika dibuka dari GitHub Pages / Domain Sekolah, gunakan fetch() JSON
+      const email = getSavedEmail();
+      if (!email) {
+        errHandler(new Error('NEED_LOGIN'));
+        return;
+      }
+
+      fetch(GAS_API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: action, email: email, ...safeParams })
+      })
+        .then(res => res.json())
+        .then(json => {
+          if (json && json.ok) onSuccess(json.data);
+          else errHandler(new Error((json && json.error) || 'Gagal memproses permintaan server.'));
+        })
+        .catch(err => errHandler(new Error('Gagal terhubung ke server Kurikulum: ' + err.message)));
+    }
 
     /* ================= UTILITAS UMUM ================= */
     function escapeHtml(str) {
@@ -905,7 +970,7 @@
 
     function withAuthUser(url) {
       if (!url) return '';
-      const email = STATE.dashboard && STATE.dashboard.user && STATE.dashboard.user.email;
+      const email = (STATE.dashboard && STATE.dashboard.user && STATE.dashboard.user.email) || getSavedEmail();
       if (!email || !/^https:\/\/(docs|drive)\.google\.com\//i.test(url)) return url;
       try {
         const u = new URL(url);
@@ -938,52 +1003,43 @@
       }
     }
 
-    /* ================= BOOTSTRAP APLIKASI ================= */
+    /* ================= LOGIN & BOOTSTRAP APLIKASI ================= */
+    function handleExternalLogin(ev) {
+      ev.preventDefault();
+      const input = document.getElementById('loginEmailInput');
+      const email = input ? input.value.trim() : '';
+      if (!email) return;
+      setSavedEmail(email);
+      bootstrapApp(false);
+    }
+
     function bootstrapApp(forceRefresh) {
       document.getElementById('loadingScreen').classList.remove('hidden');
       document.getElementById('authErrorScreen').classList.add('hidden');
 
-      // Cek apakah halaman dijalankan di dalam Google Apps Script
-      if (!(window.google && google.script && google.script.run)) {
-        document.getElementById('loadingScreen').classList.add('hidden');
-        document.getElementById('authErrorMsg').textContent =
-          'Halaman ini dibuka di luar server Google Apps Script (' + window.location.hostname + '). Silakan buka melalui URL Web App resmi (/exec).';
-        document.getElementById('authErrorScreen').classList.remove('hidden');
-        return;
-      }
-
-      // Batas waktu tunggu maksimal 20 detik agar tidak loading selamanya
-      let finished = false;
-      const timeoutId = setTimeout(() => {
-        if (finished) return;
-        finished = true;
-        document.getElementById('loadingScreen').classList.add('hidden');
-        document.getElementById('authErrorMsg').textContent =
-          'Koneksi ke server membutuhkan waktu terlalu lama. Periksa akun Google aktif Anda lalu klik Coba Verifikasi Ulang.';
-        document.getElementById('authErrorScreen').classList.remove('hidden');
-      }, 20000);
-
-      google.script.run
-        .withSuccessHandler(data => {
-          if (finished) return;
-          finished = true;
-          clearTimeout(timeoutId);
+      callBackend('getDashboardData', { forceRefresh: Boolean(forceRefresh) },
+        data => {
           STATE.dashboard = data;
           renderDashboard();
           document.getElementById('loadingScreen').classList.add('hidden');
           document.getElementById('portalApp').classList.remove('hidden');
           if (forceRefresh) showToast('✓ Data portal berhasil diperbarui');
-        })
-        .withFailureHandler(err => {
-          if (finished) return;
-          finished = true;
-          clearTimeout(timeoutId);
+        },
+        err => {
           document.getElementById('loadingScreen').classList.add('hidden');
           document.getElementById('portalApp').classList.add('hidden');
-          document.getElementById('authErrorMsg').textContent = err && err.message ? err.message : String(err);
+          const msgEl = document.getElementById('authErrorMsg');
+          if (err && err.message === 'NEED_LOGIN') {
+            msgEl.classList.add('hidden');
+          } else {
+            msgEl.textContent = err && err.message ? err.message : String(err);
+            msgEl.classList.remove('hidden');
+          }
+          const emailInput = document.getElementById('loginEmailInput');
+          if (emailInput) emailInput.value = getSavedEmail();
           document.getElementById('authErrorScreen').classList.remove('hidden');
-        })
-        .getDashboardData(Boolean(forceRefresh));
+        }
+      );
     }
 
     function renderDashboard() {
@@ -994,6 +1050,11 @@
       document.getElementById('heroYear').textContent = d.settings.academicYear || '2026/2027';
       document.getElementById('heroGreeting').textContent = 'Assalamu’alaikum, ' + (d.user.name || 'Ustadz/Ustadzah');
       document.getElementById('userNameLabel').textContent = d.user.name || d.user.email;
+
+      // Sembunyikan tombol keluar jika login otomatis via server Google Apps Script
+      if (isGasEnvironment()) {
+        document.getElementById('logoutBtn').classList.add('hidden');
+      }
 
       const initials = String(d.user.name || 'AI').split(' ').slice(0, 2).map(w => w[0]).join('').toUpperCase();
       document.getElementById('userInitials').textContent = initials || 'AI';
@@ -1010,7 +1071,6 @@
         document.getElementById('navAdminBtn').classList.remove('hidden');
       }
 
-      // Pengumuman
       const annBox = document.getElementById('announcementsBox');
       if (d.announcements && d.announcements.length) {
         annBox.classList.remove('hidden');
@@ -1026,7 +1086,6 @@
         annBox.classList.add('hidden');
       }
 
-      // Agenda & Tenggat
       const evBox = document.getElementById('eventsListContainer');
       if (!d.events || !d.events.length) {
         evBox.innerHTML = '<p style="font-size:13px;color:var(--slate-500);">Belum ada agenda aktif pada semester ini.</p>';
@@ -1050,7 +1109,6 @@
         }).join('');
       }
 
-      // Ringkasan Penugasan Guru
       const qaBox = document.getElementById('quickAssignmentsBox');
       const clsTxt = (d.user.assignedClasses && d.user.assignedClasses.length) ? d.user.assignedClasses.join(', ') : 'Seluruh Rombel Sesuai Jadwal';
       const subTxt = (d.user.assignedSubjects && d.user.assignedSubjects.length) ? d.user.assignedSubjects.join(', ') : 'Terintegrasi Akun Belajar.id';
@@ -1063,7 +1121,6 @@
         </div>
       `;
 
-      // Render Tab Dokumen
       renderSchedulesAndLinks();
     }
 
@@ -1078,19 +1135,18 @@
       if (tabName === 'admin') loadAdminPanel();
     }
 
-    /* ================= TAB 2: MONITORING & 4 FITUR URGENT ================= */
+    /* ================= TAB 2: MONITORING ADMINISTRASI ================= */
     function initMonitoringTab() {
-      google.script.run
-        .withSuccessHandler(res => {
+      callBackend('getMonitoringPeriods', {},
+        res => {
           STATE.periods = res.periods || [];
-          // Jika guru biasa (bukan pimpinan), otomatis aktifkan filter "Milik Saya" bila punya tugas personal
           const isLead = STATE.dashboard && STATE.dashboard.user && STATE.dashboard.user.isLeadership;
           STATE.monScope = isLead ? 'ALL' : 'MINE';
           updateScopeButtons();
           onMonCategoryChange();
-        })
-        .withFailureHandler(err => showToast('Gagal memuat periode: ' + err.message))
-        .getMonitoringPeriods();
+        },
+        err => showToast('Gagal memuat periode: ' + err.message)
+      );
     }
 
     function onMonCategoryChange() {
@@ -1105,8 +1161,6 @@
       }
 
       sel.innerHTML = filtered.map(p => `<option value="${escapeHtml(p.period_id)}">${escapeHtml(p.label)} (${escapeHtml(p.status)})</option>`).join('');
-
-      // Mode default: per guru untuk Akademik/Soal, per kelas untuk ATSAR/STEAM-Q
       STATE.monTableMode = ['AKADEMIK', 'RAPOR_ONLINE', 'ADMINISTRASI_SOAL'].includes(cat) ? 'TEACHER' : 'CLASS';
       updateTableModeButtons();
       loadMonitoringPeriod(false);
@@ -1120,15 +1174,14 @@
       document.getElementById('monTableWrap').classList.add('hidden');
       document.getElementById('monRefreshBtn').disabled = true;
 
-      google.script.run
-        .withSuccessHandler(data => {
+      callBackend('getMonitoringData', { periodId: periodId, forceRefresh: Boolean(forceRefresh) },
+        data => {
           STATE.monData = data;
           document.getElementById('monLoader').classList.add('hidden');
           document.getElementById('monTableWrap').classList.remove('hidden');
           document.getElementById('monRefreshBtn').disabled = false;
           document.getElementById('monLastSynced').textContent = (data.lastSyncedAt || '-') + (data.fromCache ? ' (Cache)' : ' (Baru dipindai)');
 
-          // Jika guru tidak punya item dengan isMine=true, kembalikan ke ALL agar tidak kosong
           if (STATE.monScope === 'MINE' && data.actorContext && !data.actorContext.hasPersonalTasks) {
             STATE.monScope = 'ALL';
             updateScopeButtons();
@@ -1136,13 +1189,13 @@
 
           renderMonitoringView();
           if (forceRefresh) showToast('✓ Pemindaian ulang selesai');
-        })
-        .withFailureHandler(err => {
+        },
+        err => {
           document.getElementById('monLoader').classList.add('hidden');
           document.getElementById('monRefreshBtn').disabled = false;
           showToast('Error monitoring: ' + err.message);
-        })
-        .getMonitoringData(periodId, Boolean(forceRefresh));
+        }
+      );
     }
 
     function setMonScope(scope) {
@@ -1207,7 +1260,6 @@
         </div>
       `;
 
-      // Alert rombel belum ada file
       const missingBox = document.getElementById('monMissingClassesAlert');
       if (data.period.category === 'ATSAR' && s.missingClasses && s.missingClasses.length) {
         missingBox.classList.remove('hidden');
@@ -1216,7 +1268,6 @@
         missingBox.classList.add('hidden');
       }
 
-      // Tampilkan switch mode tabel jika ada teacherSummary
       const hasTeachers = data.teacherSummary && data.teacherSummary.length > 0;
       const switchBar = document.getElementById('monViewSwitchBar');
       switchBar.classList.toggle('hidden', !hasTeachers);
@@ -1239,7 +1290,7 @@
           return;
         }
 
-        tbody.innerHTML = rows.map((t, idx) => {
+        tbody.innerHTML = rows.map(t => {
           const pct = t.totalItems ? Math.round((t.completeItems / t.totalItems) * 100) : 0;
           const isOk = t.status === 'LENGKAP';
           const realIdx = data.teacherSummary.indexOf(t);
@@ -1305,7 +1356,6 @@
       }
     }
 
-    /* ================= DRAWER RINCIAN & WHATSAPP REMINDER ================= */
     function openClassDrawer(idx) {
       const item = STATE.monData && STATE.monData.items[idx];
       if (!item) return;
@@ -1414,7 +1464,8 @@
     /* ================= TAB 3: ANALISIS TRY OUT IX ================= */
     function loadTryoutAll(force) {
       loadTryoutChart();
-      google.script.run.withSuccessHandler(res => {
+
+      callBackend('getTryoutClassReports', {}, res => {
         STATE.toClassReports = res.reports || [];
         document.getElementById('toClassFolderLink').href = withAuthUser(res.folderUrl);
         const box = document.getElementById('toClassReportsList');
@@ -1431,18 +1482,19 @@
             </div>
           `).join('');
         }
-      }).getTryoutClassReports();
+      });
 
-      google.script.run.withSuccessHandler(res => {
+      callBackend('getTryoutIndividualReports', {}, res => {
         STATE.toStudents = res.students || [];
         renderTryoutStudents();
-      }).getTryoutIndividualReports();
+      });
     }
 
     function loadTryoutChart() {
       const idTo = document.getElementById('toTestSelect').value;
       const idMapel = document.getElementById('toSubjectSelect').value;
-      google.script.run.withSuccessHandler(res => {
+
+      callBackend('getTryoutChartData', { filters: { idTo: idTo, idMapel: idMapel } }, res => {
         STATE.toChart = res;
         const testSel = document.getElementById('toTestSelect');
         if (!testSel.options.length && res.tests.length) {
@@ -1481,7 +1533,7 @@
             <span class="badge badge-success" style="font-size:13px;">${tr.average != null ? tr.average.toFixed(2) : '-'}</span>
           </div>
         `).join('');
-      }).getTryoutChartData({ idTo, idMapel });
+      });
     }
 
     function renderTryoutStudents() {
@@ -1543,7 +1595,7 @@
 
     /* ================= TAB 5: PANEL ADMIN ================= */
     function loadAdminPanel() {
-      google.script.run.withSuccessHandler(res => {
+      callBackend('getAdminData', {}, res => {
         const box = document.getElementById('adminLinksList');
         box.innerHTML = (res.links || []).map(l => `
           <div class="agenda-item" style="background:var(--white);padding:10px 14px;margin-bottom:8px;">
@@ -1554,7 +1606,7 @@
             <button type="button" class="btn btn-soft btn-sm" onclick='fillAdminLink(${JSON.stringify(l)})'>Edit</button>
           </div>
         `).join('');
-      }).getAdminData();
+      });
     }
 
     function fillAdminLink(l) {
@@ -1570,20 +1622,9 @@
       ev.preventDefault();
       const btn = document.getElementById('admSaveBtn');
       btn.disabled = true;
-      google.script.run
-        .withSuccessHandler(() => {
-          btn.disabled = false;
-          document.getElementById('adminLinkForm').reset();
-          document.getElementById('admLinkId').value = '';
-          showToast('✓ Tautan berhasil disimpan');
-          loadAdminPanel();
-          bootstrapApp(true);
-        })
-        .withFailureHandler(err => {
-          btn.disabled = false;
-          showToast('Gagal menyimpan: ' + err.message);
-        })
-        .saveLink({
+
+      callBackend('saveLink', {
+        payload: {
           link_id: document.getElementById('admLinkId').value,
           title: document.getElementById('admTitle').value,
           category: document.getElementById('admCategory').value,
@@ -1591,14 +1632,27 @@
           url: document.getElementById('admUrl').value,
           target_roles: document.getElementById('admRoles').value,
           status: 'AKTIF'
-        });
+        }
+      },
+      () => {
+        btn.disabled = false;
+        document.getElementById('adminLinkForm').reset();
+        document.getElementById('admLinkId').value = '';
+        showToast('✓ Tautan berhasil disimpan');
+        loadAdminPanel();
+        bootstrapApp(true);
+      },
+      err => {
+        btn.disabled = false;
+        showToast('Gagal menyimpan: ' + err.message);
+      });
     }
 
     function runAdminSyncEvents() {
-      google.script.run.withSuccessHandler(() => {
+      callBackend('syncEvents', {}, () => {
         showToast('✓ Status agenda berhasil disinkronkan');
         bootstrapApp(true);
-      }).testSyncEventStatuses();
+      });
     }
 
     // Jalankan saat halaman dibuka
