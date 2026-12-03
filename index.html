@@ -982,18 +982,6 @@
             <span class="sso-arrow">Buka App ↗</span>
           </button>
 
-          <button type="button" class="sso-card" onclick="switchView('steam', '🧪 Rapor STEAM Qur\'ani')">
-            <div class="sso-left">
-              <div class="sso-logo" style="font-size:24px;">🧪</div>
-              <div>
-                <span class="sso-badge">ARSIP &amp; CETAK PDF</span>
-                <div class="sso-title">RAPOR STEAM QUR'ANI</div>
-                <div class="sso-desc">Cetak &amp; Unduh File PDF Rapor STEAM Per Nama Siswa</div>
-              </div>
-            </div>
-            <span class="sso-arrow">Buka Menu →</span>
-          </button>
-
           <button type="button" class="sso-card dispendik" onclick="openIntegratedApp('dispendik')">
             <div class="sso-left">
               <div class="sso-logo" style="font-size:24px;">🏛️</div>
@@ -1558,7 +1546,7 @@
         alert('Gagal membuat PDF Rapor STEAM: ' + (err.message || err));
       }, 60000);
     }
-    
+
     function closePdfModal() {
       document.getElementById('pdfPreviewModal').classList.remove('open');
       document.getElementById('pdfModalFrame').src = 'about:blank';
