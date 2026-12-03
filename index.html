@@ -36,7 +36,7 @@
       min-height: 100vh;
     }
 
-    /* ================= LANDING PAGE LOGIN (SENADA ATSAR & SIAP TKA) ================= */
+    /* ================= LANDING PAGE LOGIN ================= */
     #loginScreen {
       min-height: 100vh;
       display: flex;
@@ -73,27 +73,10 @@
       justify-content: center;
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
     }
-    .login-logo-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-    }
-    .login-card-header h1 {
-      font-size: 22px;
-      font-weight: 800;
-      letter-spacing: 0.03em;
-      margin-bottom: 4px;
-    }
-    .login-card-header p {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      color: #a7f3d0;
-      text-transform: uppercase;
-    }
-    .login-card-body {
-      padding: 26px 28px 28px;
-    }
+    .login-logo-box img { width: 100%; height: 100%; object-fit: contain; }
+    .login-card-header h1 { font-size: 22px; font-weight: 800; letter-spacing: 0.03em; margin-bottom: 4px; }
+    .login-card-header p { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: #a7f3d0; text-transform: uppercase; }
+    .login-card-body { padding: 26px 28px 28px; }
     .role-indicator {
       display: flex;
       align-items: center;
@@ -161,12 +144,7 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .helper-hint {
-      font-size: 11.5px;
-      color: var(--muted);
-      margin-top: -8px;
-      margin-bottom: 18px;
-    }
+    .helper-hint { font-size: 11.5px; color: var(--muted); margin-top: -8px; margin-bottom: 18px; }
     .btn-primary {
       width: 100%;
       padding: 13px 18px;
@@ -183,15 +161,9 @@
     }
     .btn-primary:hover { transform: translateY(-1px); }
     .btn-primary:disabled { opacity: 0.65; cursor: not-allowed; transform: none; }
-    .login-bottom-caption {
-      margin-top: 18px;
-      font-size: 12px;
-      font-weight: 600;
-      color: rgba(255, 255, 255, 0.85);
-      text-align: center;
-    }
+    .login-bottom-caption { margin-top: 18px; font-size: 12px; font-weight: 600; color: rgba(255, 255, 255, 0.85); text-align: center; }
 
-    /* ================= HEADER & DRAWER MENU (GARIS 3) ================= */
+    /* ================= HEADER & DRAWER MENU ================= */
     #appShell { display: none; }
     .topbar {
       position: sticky;
@@ -376,10 +348,10 @@
     .hero-banner p { font-size: 13.5px; color: var(--muted); margin-top: 3px; }
     .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
 
-    /* Kartu Portal Terintegrasi (ATSAR & SIAP TKA) */
+    /* Kartu Portal Terintegrasi (SIAP TKA, ATSAR & RAPOR DISPENDIK) */
     .sso-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       gap: 18px;
       margin-bottom: 22px;
     }
@@ -391,7 +363,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
       box-shadow: var(--shadow-md);
       cursor: pointer;
       transition: transform 0.18s, box-shadow 0.18s;
@@ -400,27 +372,11 @@
     }
     .sso-card.atsar { background: linear-gradient(135deg, #043927 0%, #115e59 100%); }
     .sso-card.dispendik { background: linear-gradient(135deg, #1e3a8a 0%, #0369a1 100%); }
-.countdown-pill {
-  display: inline-block;
-  margin-top: 5px;
-  padding: 3px 9px;
-  border-radius: 999px;
-  font-size: 11px;
-  font-weight: 700;
-  background: #fef3c7;
-  color: #92400e;
-  border: 1px solid #fde68a;
-}
-.countdown-pill.live {
-  background: #dcfce7;
-  color: #166534;
-  border-color: #bbf7d0;
-}
     .sso-card:hover { transform: translateY(-3px); box-shadow: 0 16px 34px rgba(6, 78, 59, 0.25); }
     .sso-left { display: flex; align-items: center; gap: 14px; }
     .sso-logo {
-      width: 56px;
-      height: 56px;
+      width: 54px;
+      height: 54px;
       border-radius: 14px;
       background: #ffffff;
       padding: 6px;
@@ -441,8 +397,8 @@
       margin-bottom: 4px;
       letter-spacing: 0.05em;
     }
-    .sso-title { font-size: 17px; font-weight: 800; line-height: 1.25; }
-    .sso-desc { font-size: 12px; color: #d1fae5; margin-top: 3px; }
+    .sso-title { font-size: 16.5px; font-weight: 800; line-height: 1.25; }
+    .sso-desc { font-size: 12px; color: #e2e8f0; margin-top: 3px; }
     .sso-arrow {
       background: #ffffff;
       color: var(--primary);
@@ -452,6 +408,24 @@
       border-radius: 999px;
       white-space: nowrap;
       flex-shrink: 0;
+    }
+
+    /* Badge Countdown Agenda */
+    .countdown-pill {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fde68a;
+    }
+    .countdown-pill.live {
+      background: #dcfce7;
+      color: #166534;
+      border-color: #bbf7d0;
     }
 
     .btn-outline {
@@ -528,7 +502,7 @@
     .badge-wait { background: #fef3c7; color: #92400e; }
     .badge-delay { background: #fee2e2; color: #991b1b; }
 
-    /* Grafik Batang CSS Modern (Bebas Library Eksternal) */
+    /* Grafik Batang CSS Modern */
     .chart-bars {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -621,7 +595,7 @@
 </head>
 <body>
 
-  <!-- ================= LANDING PAGE LOGIN (SENADA ATSAR & SIAP TKA) ================= -->
+  <!-- ================= LANDING PAGE LOGIN ================= -->
   <div id="loginScreen">
     <div class="login-card">
       <div class="login-card-header">
@@ -724,6 +698,9 @@
         <button type="button" class="drawer-item" onclick="openIntegratedApp('atsar')">
           <span class="icon">🌙</span> Portal ATSAR ↗
         </button>
+        <button type="button" class="drawer-item" onclick="openIntegratedApp('dispendik')">
+          <span class="icon">🏛️</span> Rapor Dispendik Surabaya ↗
+        </button>
       </nav>
 
       <div class="drawer-footer">
@@ -746,7 +723,7 @@
           </div>
         </div>
 
-        <!-- Tombol Kartu Langsung ke SIAP TKA & ATSAR dengan Logo & Identitas Guru -->
+        <!-- Tombol Kartu Langsung ke SIAP TKA, ATSAR & RAPOR DISPENDIK -->
         <div class="sso-grid">
           <button type="button" class="sso-card" onclick="openIntegratedApp('siaptka')">
             <div class="sso-left">
@@ -777,16 +754,16 @@
           </button>
 
           <button type="button" class="sso-card dispendik" onclick="openIntegratedApp('dispendik')">
-        <div class="sso-left">
-          <div class="sso-logo" style="font-size:26px;">🏛️</div>
-          <div>
-            <span class="sso-badge">DINAS PENDIDIKAN SURABAYA</span>
-            <div class="sso-title">RAPOR DISPENDIK</div>
-            <div class="sso-desc">Login Langsung Portal E-Rapor Dispendik Kota Surabaya</div>
-          </div>
-        </div>
-        <span class="sso-arrow">Login ↗</span>
-      </button>
+            <div class="sso-left">
+              <div class="sso-logo" style="font-size:26px;">🏛️</div>
+              <div>
+                <span class="sso-badge">DINAS PENDIDIKAN SURABAYA</span>
+                <div class="sso-title">RAPOR DISPENDIK</div>
+                <div class="sso-desc">Login Langsung Portal E-Rapor Dispendik Kota Surabaya</div>
+              </div>
+            </div>
+            <span class="sso-arrow">Login ↗</span>
+          </button>
         </div>
 
         <div class="kpi-grid">
@@ -858,9 +835,8 @@
         </div>
       </section>
 
-      <!-- 3. RINGKASAN & GRAFIK TRY OUT IX (TANPA DAFTAR PDF SISWA YANG BERAT) -->
+      <!-- 3. RINGKASAN & GRAFIK TRY OUT IX -->
       <section id="view-tryout" class="view-section">
-        <!-- Banner Akses Cepat ke SIAP TKA untuk Detail Siswa -->
         <div class="sso-grid" style="grid-template-columns:1fr;">
           <button type="button" class="sso-card" onclick="openIntegratedApp('siaptka')">
             <div class="sso-left">
@@ -877,7 +853,6 @@
           </button>
         </div>
 
-        <!-- Ringkasan Eksekutif TO Satu Angkatan untuk Kepala Sekolah / Pimpinan -->
         <div id="principalCohortCard" class="card" style="display:none;border-top:4px solid var(--accent);">
           <div class="card-header">
             <div>
@@ -889,7 +864,6 @@
           <div id="cohortSummaryTableWrap" class="table-wrap"></div>
         </div>
 
-        <!-- Grafik Batang Perbandingan Rombel -->
         <div class="card">
           <div class="card-header">
             <h3>📊 Grafik Rata-Rata Nilai Try Out Per Rombel</h3>
@@ -978,15 +952,34 @@
     let DASHBOARD_DATA = null;
     let CURRENT_MON_DATA = null;
     let TO_INITIALIZED = false;
+    let EV_COUNTDOWN_TIMER = null;
 
-    window.addEventListener('DOMContentLoaded', () => {
+    function getStoredCreds_() {
+      if (SESSION_CREDS && SESSION_CREDS.nipa) return SESSION_CREDS;
       try {
-        const saved = sessionStorage.getItem('SPELSYAD_KURIKULUM_AUTH');
-        if (saved) {
-          SESSION_CREDS = JSON.parse(saved);
-          loadDashboard(false);
+        const raw = sessionStorage.getItem('SPELSYAD_KURIKULUM_AUTH') || localStorage.getItem('SPELSYAD_KURIKULUM_AUTH');
+        if (raw) {
+          SESSION_CREDS = JSON.parse(raw);
+          return SESSION_CREDS;
         }
       } catch (e) {}
+      return {};
+    }
+
+    function saveStoredCreds_(creds) {
+      SESSION_CREDS = creds;
+      try {
+        const json = JSON.stringify(creds);
+        sessionStorage.setItem('SPELSYAD_KURIKULUM_AUTH', json);
+        localStorage.setItem('SPELSYAD_KURIKULUM_AUTH', json);
+      } catch (e) {}
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const saved = getStoredCreds_();
+      if (saved && saved.nipa && saved.password) {
+        loadDashboard(false);
+      }
     });
 
     function showToast(msg) {
@@ -1028,20 +1021,61 @@
       if (viewId === 'admin') loadAdminTab();
     }
 
-    /* ================= BUKA APLIKASI TERINTEGRASI (SIAP TKA & ATSAR) ================= */
-    function openIntegratedApp(targetApp) 
-    {if (targetApp === 'dispendik') {
-    showToast('Membuka Portal Rapor Dispendik Kota Surabaya...');
-    window.open('https://rapordispendik.surabaya.go.id/login', '_blank', 'noopener');
-    return;
-  }
+    /* ================= COUNTDOWN AGENDA AKTIF ================= */
+    function startEventCountdowns_() {
+      if (EV_COUNTDOWN_TIMER) clearInterval(EV_COUNTDOWN_TIMER);
+      const updateAll = () => {
+        const now = Date.now();
+        document.querySelectorAll('[id^="ev-cd-"]').forEach(el => {
+          const startMs = Date.parse(el.getAttribute('data-start'));
+          const endMs = Date.parse(el.getAttribute('data-end'));
+          let target = NaN;
+          let prefix = '';
+          let isLive = false;
+
+          if (!isNaN(startMs) && now < startMs) {
+            target = startMs;
+            prefix = '⏳ Mulai dalam: ';
+          } else if (!isNaN(endMs) && now <= endMs) {
+            target = endMs;
+            prefix = '🔥 Berakhir dalam: ';
+            isLive = true;
+          } else if (!isNaN(endMs) && now > endMs) {
+            el.textContent = '✅ Waktu agenda telah berakhir';
+            el.className = 'countdown-pill live';
+            return;
+          } else {
+            el.style.display = 'none';
+            return;
+          }
+
+          const diff = Math.max(0, target - now);
+          const d = Math.floor(diff / 86400000);
+          const h = Math.floor((diff % 86400000) / 3600000);
+          const m = Math.floor((diff % 3600000) / 60000);
+          const s = Math.floor((diff % 60000) / 1000);
+          el.textContent = `${prefix}${d} hari ${h} jam ${m} mnt ${s} dtk`;
+          el.className = isLive ? 'countdown-pill live' : 'countdown-pill';
+        });
+      };
+      updateAll();
+      EV_COUNTDOWN_TIMER = setInterval(updateAll, 1000);
+    }
+
+    /* ================= BUKA APLIKASI TERINTEGRASI ================= */
+    function openIntegratedApp(targetApp) {
+      if (targetApp === 'dispendik') {
+        showToast('Membuka Portal Rapor Dispendik Kota Surabaya...');
+        window.open('https://rapordispendik.surabaya.go.id/login', '_blank', 'noopener');
+        return;
+      }
+
       const user = (DASHBOARD_DATA && DASHBOARD_DATA.user) || {};
-      const creds = SESSION_CREDS || {};
+      const creds = getStoredCreds_();
       const nipa = user.nipa || creds.nipa || '';
       const nama = user.name || '';
       const role = user.role || 'GURU';
 
-      // Salin NIPA ke clipboard otomatis sebagai bantuan instan
       if (nipa && navigator.clipboard) {
         navigator.clipboard.writeText(nipa).catch(() => {});
       }
@@ -1063,91 +1097,93 @@
       window.open(baseUrl + '?' + params.toString(), '_blank', 'noopener');
     }
 
-    /* ================= KOMUNIKASI BACKEND (JSONP DENGAN TIMEOUT 60 DETIK) ================= */
+    /* ================= KOMUNIKASI BACKEND ================= */
     function callBackend(action, params, onSuccess, onError, timeoutMs) {
-  const creds = SESSION_CREDS || {};
-  const safeParams = params || {};
-  const errHandler = onError || (err => alert(err.message || err));
-  const limit = timeoutMs || 45000;
+      const creds = getStoredCreds_();
+      const safeParams = params || {};
+      const errHandler = onError || (err => alert(err.message || err));
+      const limit = timeoutMs || 45000;
 
-  const queryParams = new URLSearchParams({
-    api: '1',
-    action: action,
-    nipa: creds.nipa || '',
-    password: creds.password || '',
-    forceRefresh: safeParams.forceRefresh ? '1' : '',
-    periodId: safeParams.periodId || '',
-    filters: safeParams.filters ? JSON.stringify(safeParams.filters) : '',
-    payload: safeParams.payload ? JSON.stringify(safeParams.payload) : ''
-  });
+      const queryParams = new URLSearchParams({
+        api: '1',
+        action: action,
+        nipa: creds.nipa || '',
+        password: creds.password || '',
+        forceRefresh: safeParams.forceRefresh ? '1' : '',
+        periodId: safeParams.periodId || '',
+        filters: safeParams.filters ? JSON.stringify(safeParams.filters) : '',
+        payload: safeParams.payload ? JSON.stringify(safeParams.payload) : ''
+      });
 
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), limit);
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), limit);
 
-  fetch(GAS_API_URL + '?' + queryParams.toString(), {
-    method: 'GET',
-    mode: 'cors',
-    credentials: 'omit',
-    redirect: 'follow',
-    signal: controller.signal
-  })
-    .then(res => res.text())
-    .then(text => {
-      clearTimeout(timer);
-      const json = JSON.parse(text);
-      if (json && json.ok) onSuccess(json.data);
-      else errHandler(new Error((json && json.error) || 'Gagal memproses permintaan server.'));
-    })
-    .catch(err => {
-      clearTimeout(timer);
-      if (err && err.name === 'AbortError') {
-        errHandler(new Error('Pemindaian Drive membutuhkan waktu lebih lama. Klik "Coba Muat Ulang".'));
-      } else {
-        callBackendJsonp_(action, safeParams, onSuccess, errHandler, limit);
-      }
-    });
-}
-    function callBackendJsonp_(action, safeParams, onSuccess, errHandler, limit) {
-    const creds = SESSION_CREDS || {};
-    const cbName = '_gasCb_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
-    const queryParams = new URLSearchParams({
-      api: '1',
-      callback: cbName,
-      action: action,
-      nipa: creds.nipa || '',
-      password: creds.password || '',
-      forceRefresh: safeParams.forceRefresh ? '1' : '',
-      periodId: safeParams.periodId || '',
-      filters: safeParams.filters ? JSON.stringify(safeParams.filters) : '',
-      payload: safeParams.payload ? JSON.stringify(safeParams.payload) : ''
-    });
-
-    const script = document.createElement('script');
-    const timer = setTimeout(() => {
-      cleanup();
-      errHandler(new Error('Batas waktu koneksi habis. Silakan coba lagi.'));
-    }, limit);
-
-    function cleanup() {
-      clearTimeout(timer);
-      delete window[cbName];
-      if (script.parentNode) script.parentNode.removeChild(script);
+      fetch(GAS_API_URL + '?' + queryParams.toString(), {
+        method: 'GET',
+        mode: 'cors',
+        credentials: 'omit',
+        redirect: 'follow',
+        signal: controller.signal
+      })
+        .then(res => res.text())
+        .then(text => {
+          clearTimeout(timer);
+          const json = JSON.parse(text);
+          if (json && json.ok) onSuccess(json.data);
+          else errHandler(new Error((json && json.error) || 'Gagal memproses permintaan server.'));
+        })
+        .catch(err => {
+          clearTimeout(timer);
+          if (err && err.name === 'AbortError') {
+            errHandler(new Error('Pemindaian Drive membutuhkan waktu lebih lama. Klik "Coba Muat Ulang".'));
+          } else {
+            callBackendJsonp_(action, safeParams, onSuccess, errHandler, limit);
+          }
+        });
     }
 
-    window[cbName] = function(json) {
-      cleanup();
-      if (json && json.ok) onSuccess(json.data);
-      else errHandler(new Error((json && json.error) || 'Gagal memproses permintaan server.'));
-    };
+    function callBackendJsonp_(action, safeParams, onSuccess, errHandler, limit) {
+      const creds = getStoredCreds_();
+      const cbName = '_gasCb_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
+      const queryParams = new URLSearchParams({
+        api: '1',
+        callback: cbName,
+        action: action,
+        nipa: creds.nipa || '',
+        password: creds.password || '',
+        forceRefresh: safeParams.forceRefresh ? '1' : '',
+        periodId: safeParams.periodId || '',
+        filters: safeParams.filters ? JSON.stringify(safeParams.filters) : '',
+        payload: safeParams.payload ? JSON.stringify(safeParams.payload) : ''
+      });
 
-    script.onerror = function() {
-      cleanup();
-      errHandler(new Error('Koneksi ke server Google Apps Script terhambat.'));
-    };
+      const script = document.createElement('script');
+      const timer = setTimeout(() => {
+        cleanup();
+        errHandler(new Error('Batas waktu koneksi habis. Silakan coba lagi.'));
+      }, limit);
 
-    script.src = GAS_API_URL + '?' + queryParams.toString();
-    document.body.appendChild(script);
-  }
+      function cleanup() {
+        clearTimeout(timer);
+        delete window[cbName];
+        if (script.parentNode) script.parentNode.removeChild(script);
+      }
+
+      window[cbName] = function(json) {
+        cleanup();
+        if (json && json.ok) onSuccess(json.data);
+        else errHandler(new Error((json && json.error) || 'Gagal memproses permintaan server.'));
+      };
+
+      script.onerror = function() {
+        cleanup();
+        errHandler(new Error('Koneksi ke server Google Apps Script terhambat.'));
+      };
+
+      script.src = GAS_API_URL + '?' + queryParams.toString();
+      document.body.appendChild(script);
+    }
+
     /* ================= LOGIN & DASHBOARD ================= */
     function handleLogin(e) {
       e.preventDefault();
@@ -1177,7 +1213,10 @@
       SESSION_CREDS = null;
       DASHBOARD_DATA = null;
       TO_INITIALIZED = false;
-      sessionStorage.removeItem('SPELSYAD_KURIKULUM_AUTH');
+      try {
+        sessionStorage.removeItem('SPELSYAD_KURIKULUM_AUTH');
+        localStorage.removeItem('SPELSYAD_KURIKULUM_AUTH');
+      } catch (e) {}
       document.getElementById('appShell').style.display = 'none';
       document.getElementById('loginScreen').style.display = 'flex';
     }
@@ -1191,7 +1230,7 @@
     function loadDashboard(forceRefresh, onDone, onFail) {
       callBackend('getDashboardData', { forceRefresh: forceRefresh }, (data) => {
         DASHBOARD_DATA = data;
-        sessionStorage.setItem('SPELSYAD_KURIKULUM_AUTH', JSON.stringify(SESSION_CREDS));
+        saveStoredCreds_(SESSION_CREDS);
 
         document.getElementById('loginScreen').style.display = 'none';
         document.getElementById('appShell').style.display = 'block';
@@ -1200,7 +1239,7 @@
         if (onDone) onDone();
       }, (err) => {
         if (onFail) onFail(err);
-        else alert(err.message);
+        else showToast(err.message);
       });
     }
 
@@ -1236,29 +1275,29 @@
 
       const evContainer = document.getElementById('eventsListContainer');
       if (!activeEvents.length) {
-    evContainer.innerHTML = '<p style="color:var(--muted);font-size:13.5px;">Tidak ada agenda aktif saat ini.</p>';
-  } else {
-    evContainer.innerHTML = activeEvents.map((ev, idx) => {
-      const st = String(ev.completion_status || '');
-      const badgeClass = st === 'SEDANG_BERJALAN' ? 'badge-run' : (st === 'TERTUNDA' ? 'badge-delay' : 'badge-wait');
-      const startStr = String(ev.start_date || '').replace('T', ' ').slice(0, 16);
-      const endStr = String(ev.end_date || '').replace('T', ' ').slice(0, 16);
-      return `
-        <div class="list-item">
-          <div>
-            <div style="font-weight:700;font-size:14px;">${escapeHtml(ev.title || ev.event_name || 'Agenda Kurikulum')}</div>
-            <div style="font-size:12px;color:var(--muted);margin-top:2px;">
-              📅 ${escapeHtml(startStr || '-')} s.d. ${escapeHtml(endStr || '-')}
-              ${ev.responsible_person ? ' · PJ: ' + escapeHtml(ev.responsible_person) : ''}
+        evContainer.innerHTML = '<p style="color:var(--muted);font-size:13.5px;">Tidak ada agenda aktif saat ini.</p>';
+      } else {
+        evContainer.innerHTML = activeEvents.map((ev, idx) => {
+          const st = String(ev.completion_status || '');
+          const badgeClass = st === 'SEDANG_BERJALAN' ? 'badge-run' : (st === 'TERTUNDA' ? 'badge-delay' : 'badge-wait');
+          const startStr = String(ev.start_date || '').replace('T', ' ').slice(0, 16);
+          const endStr = String(ev.end_date || '').replace('T', ' ').slice(0, 16);
+          return `
+            <div class="list-item">
+              <div>
+                <div style="font-weight:700;font-size:14px;">${escapeHtml(ev.title || ev.event_name || 'Agenda Kurikulum')}</div>
+                <div style="font-size:12px;color:var(--muted);margin-top:2px;">
+                  📅 ${escapeHtml(startStr || '-')} s.d. ${escapeHtml(endStr || '-')}
+                  ${ev.responsible_person ? ' · PJ: ' + escapeHtml(ev.responsible_person) : ''}
+                </div>
+                <div id="ev-cd-${idx}" class="countdown-pill" data-start="${escapeHtml(ev.start_date || '')}" data-end="${escapeHtml(ev.end_date || '')}">⏳ Menghitung waktu...</div>
+              </div>
+              <span class="badge ${badgeClass}">${escapeHtml(st.replace('_', ' '))}</span>
             </div>
-            <div id="ev-cd-${idx}" class="countdown-pill" data-start="${escapeHtml(ev.start_date || '')}" data-end="${escapeHtml(ev.end_date || '')}">⏳ Menghitung waktu...</div>
-          </div>
-          <span class="badge ${badgeClass}">${escapeHtml(st.replace('_', ' '))}</span>
-        </div>
-      `;
-    }).join('');
-    startEventCountdowns_();
-  }
+          `;
+        }).join('');
+        startEventCountdowns_();
+      }
 
       document.getElementById('announcementsContainer').innerHTML = announcements.map(a => `
         <div style="background:#fef3c7;border:1px solid #fde68a;border-radius:12px;padding:12px 14px;margin-bottom:10px;">
@@ -1304,13 +1343,13 @@
         : '<p style="color:var(--muted);">Belum ada tautan dokumen.</p>';
     }
 
-    /* ================= MONITORING ADMINISTRASI (CACHE PERSISTEN 30 MENIT) ================= */
+    /* ================= MONITORING ADMINISTRASI ================= */
     function getLocalMonCache_(key) {
       try {
         const raw = localStorage.getItem('SPELSYAD_MON_' + key);
         if (!raw) return null;
         const parsed = JSON.parse(raw);
-        if (Date.now() - parsed.ts > 30 * 60 * 1000) return null; // Kadaluarsa 30 menit
+        if (Date.now() - parsed.ts > 30 * 60 * 1000) return null;
         return parsed;
       } catch (e) { return null; }
     }
@@ -1330,7 +1369,6 @@
     }
 
     function loadMonitoring(forceRefresh) {
-      const sel = document.getElementById('monPeriodSelect');
       if (forceRefresh) clearLocalMonCache_();
 
       const cachedPeriods = !forceRefresh ? getLocalMonCache_('PERIODS') : null;
@@ -1482,7 +1520,6 @@
         const avgs = data.averages || [];
         let html = `<p style="font-size:13px;color:var(--muted);">Periode: <strong>${escapeHtml(data.testName || '-')}</strong> · Mata Pelajaran: <strong>${escapeHtml(data.subjectName || '-')}</strong></p>`;
 
-        // Grafik Batang Komparasi Nilai Rombel
         html += `<div class="chart-bars">` + avgs.map(a => {
           const val = a.average !== null ? Number(a.average) : 0;
           const heightPct = Math.min(100, Math.max(6, Math.round(val)));
@@ -1498,7 +1535,6 @@
 
         document.getElementById('toAnalyticsBody').innerHTML = html;
 
-        // Ringkasan TO Satu Angkatan untuk Kepala Sekolah
         const cohort = data.cohortSubjects || [];
         if (cohort.length) {
           document.getElementById('cohortSummaryTableWrap').innerHTML = `
