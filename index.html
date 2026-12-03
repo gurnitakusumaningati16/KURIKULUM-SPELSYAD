@@ -1029,7 +1029,12 @@
     }
 
     /* ================= BUKA APLIKASI TERINTEGRASI (SIAP TKA & ATSAR) ================= */
-    function openIntegratedApp(targetApp) {
+    function openIntegratedApp(targetApp) 
+    {if (targetApp === 'dispendik') {
+    showToast('Membuka Portal Rapor Dispendik Kota Surabaya...');
+    window.open('https://rapordispendik.surabaya.go.id/login', '_blank', 'noopener');
+    return;
+  }
       const user = (DASHBOARD_DATA && DASHBOARD_DATA.user) || {};
       const creds = SESSION_CREDS || {};
       const nipa = user.nipa || creds.nipa || '';
