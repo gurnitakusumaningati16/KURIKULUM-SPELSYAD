@@ -502,6 +502,64 @@
     .badge-wait { background: #fef3c7; color: #92400e; }
     .badge-delay { background: #fee2e2; color: #991b1b; }
 
+    /* Kartu Unduhan Laporan Drive & Grafik Tren Garis */
+    .drive-report-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .drive-report-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--primary);
+      border-radius: 16px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    .drive-report-card.ks { border-left-color: var(--accent); }
+    .trend-card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .trend-pill {
+      background: #dcfce7;
+      color: #166534;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .trend-legend {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+    .trend-legend-line {
+      display: inline-block;
+      width: 18px;
+      height: 3px;
+      background: #064e3b;
+      border-radius: 2px;
+    }
+    .svg-trend-wrap {
+      width: 100%;
+      overflow-x: auto;
+      padding-bottom: 6px;
+    }
+
     /* Diagram Baris Horizontal Try Out */
     .h-chart-list {
       display: flex;
@@ -535,85 +593,6 @@
       transition: width 0.45s ease;
     }
     .h-bar-val { font-size: 14.5px; font-weight: 800; color: var(--primary); text-align: right; }
-
-    /* Kartu Unduhan Laporan Drive & Grafik Tren Garis */
-.drive-report-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-  gap: 16px;
-  margin-bottom: 20px;
-}
-.drive-report-card {
-  background: #ffffff;
-  border: 1px solid var(--border);
-  border-left: 5px solid var(--primary);
-  border-radius: 16px;
-  padding: 18px 20px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  box-shadow: var(--shadow-sm);
-}
-.drive-report-card.ks { border-left-color: var(--accent); }
-.trend-card-header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 12px;
-}
-.trend-pill {
-  background: #dcfce7;
-  color: #166534;
-  font-size: 12px;
-  font-weight: 800;
-  padding: 5px 14px;
-  border-radius: 999px;
-  white-space: nowrap;
-}
-.trend-legend {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 12.5px;
-  font-weight: 700;
-  color: var(--text);
-  margin-bottom: 14px;
-}
-.trend-legend-line {
-  display: inline-block;
-  width: 18px;
-  height: 3px;
-  background: #064e3b;
-  border-radius: 2px;
-}
-.svg-trend-wrap {
-  width: 100%;
-  overflow-x: auto;
-  padding-bottom: 6px;
-}
-.h-chart-list {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  margin-top: 14px;
-  background: #f8fafc;
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 18px 20px;
-}
-.h-bar-row {
-  display: grid;
-  grid-template-columns: 105px 1fr 70px;
-  align-items: center;
-  gap: 14px;
-}
-.h-bar-label { font-size: 13.5px; font-weight: 800; color: var(--text); }
-.h-bar-sub { font-size: 11px; color: var(--muted); font-weight: 600; }
-.h-bar-track { width: 100%; height: 22px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
-.h-bar-fill { height: 100%; background: linear-gradient(90deg, #064e3b 0%, #0f766e 100%); border-radius: 999px; transition: width 0.45s ease; }
-.h-bar-val { font-size: 14.5px; font-weight: 800; color: var(--primary); text-align: right; }
 
     /* Table */
     .table-wrap { overflow-x: auto; }
@@ -916,89 +895,115 @@
       </section>
 
       <!-- 3. RINGKASAN & GRAFIK TRY OUT IX -->
-<section id="view-tryout" class="view-section">
-  <!-- Kartu Akses Cepat SIAP TKA -->
-  <div class="sso-grid" style="grid-template-columns:1fr;">
-    <button type="button" class="sso-card" onclick="openIntegratedApp('siaptka')">
-      <div class="sso-left">
-        <div class="sso-logo">
-          <img src="logo-spelsyad.png" onerror="this.onerror=null;this.src='logo-spelsyad.jpg';" alt="Logo SIAP TKA">
+      <section id="view-tryout" class="view-section">
+        <!-- Kartu Akses Cepat SIAP TKA -->
+        <div class="sso-grid" style="grid-template-columns:1fr;">
+          <button type="button" class="sso-card" onclick="openIntegratedApp('siaptka')">
+            <div class="sso-left">
+              <div class="sso-logo">
+                <img src="logo-spelsyad.png" onerror="this.onerror=null;this.src='logo-spelsyad.jpg';" alt="Logo SIAP TKA">
+              </div>
+              <div>
+                <span class="sso-badge">PORTAL LENGKAP TRY OUT</span>
+                <div class="sso-title">Buka SIAP TKA SPELSYAD untuk Laporan Individual Siswa &amp; Analisis Butir</div>
+                <div class="sso-desc">Akses analisis butir soal, peringkat siswa, dan rapor PDF per individu</div>
+              </div>
+            </div>
+            <span class="sso-arrow">Buka SIAP TKA ↗</span>
+          </button>
         </div>
-        <div>
-          <span class="sso-badge">PORTAL LENGKAP TRY OUT</span>
-          <div class="sso-title">Buka SIAP TKA SPELSYAD untuk Laporan Individual Siswa &amp; Analisis Butir</div>
-          <div class="sso-desc">Akses analisis butir soal, peringkat siswa, dan rapor PDF per individu</div>
+
+        <!-- Tombol Review Per Rombel (Wali Kelas) & Unduh Laporan Angkatan (KS) -->
+        <div class="drive-report-grid">
+          <div class="drive-report-card" style="flex-direction:column;align-items:stretch;">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;">
+              <div>
+                <span class="badge badge-run">LAPORAN WALI KELAS</span>
+                <h4 style="font-size:15.5px;font-weight:800;margin-top:6px;">📂 Review &amp; Unduh Laporan Try Out Per Rombel</h4>
+                <p style="font-size:12.5px;color:var(--muted);margin-top:3px;">Pilih tombol rombel di bawah untuk me-review rekap nilai kelas, atau buka folder Google Drive.</p>
+              </div>
+              <a href="https://drive.google.com/drive/folders/1D78LL3lIFDMi5F9HsWwiRB9h0SYbm4_9?usp=drive_link" target="_blank" rel="noopener" class="btn-outline" style="white-space:nowrap;text-decoration:none;padding:8px 13px;font-size:12.5px;">Folder Drive ↗</a>
+            </div>
+            <div id="rombelReviewBtns" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;">
+              <button type="button" class="btn-primary" data-rombel="ALL" onclick="selectRombelReview('ALL')" style="width:auto;padding:8px 14px;font-size:12.5px;">Semua Rombel</button>
+              <button type="button" class="btn-outline" data-rombel="IX-A" onclick="selectRombelReview('IX-A')" style="padding:8px 14px;font-size:12.5px;">👁️ Review IX-A</button>
+              <button type="button" class="btn-outline" data-rombel="IX-B" onclick="selectRombelReview('IX-B')" style="padding:8px 14px;font-size:12.5px;">👁️ Review IX-B</button>
+              <button type="button" class="btn-outline" data-rombel="IX-C" onclick="selectRombelReview('IX-C')" style="padding:8px 14px;font-size:12.5px;">👁️ Review IX-C</button>
+              <button type="button" class="btn-outline" data-rombel="IX-D" onclick="selectRombelReview('IX-D')" style="padding:8px 14px;font-size:12.5px;">👁️ Review IX-D</button>
+            </div>
+          </div>
+
+          <div id="principalDriveCard" class="drive-report-card ks">
+            <div>
+              <span class="badge badge-wait">LAPORAN PIMPINAN / ANGKATAN</span>
+              <h4 style="font-size:15.5px;font-weight:800;margin-top:6px;">🎓 Laporan TO Kepala Sekolah (Satu Angkatan)</h4>
+              <p style="font-size:12.5px;color:var(--muted);margin-top:3px;">Unduh dokumen rekapitulasi capaian Try Out gabungan satu angkatan kelas IX.</p>
+            </div>
+            <a href="https://drive.google.com/file/d/11-xojRA8UvfSQCq4LIIyCLQtS8cG39qX/view?usp=drive_link" target="_blank" rel="noopener" class="btn-outline" style="white-space:nowrap;text-decoration:none;border-color:var(--accent);color:#92400e;">Unduh Laporan ↗</a>
+          </div>
         </div>
-      </div>
-      <span class="sso-arrow">Buka SIAP TKA ↗</span>
-    </button>
-  </div>
 
-  <!-- Tombol Unduh Laporan Resmi Google Drive (Wali Kelas & Kepala Sekolah / Angkatan) -->
-  <div class="drive-report-grid">
-    <div class="drive-report-card">
-      <div>
-        <span class="badge badge-run">FOLDER GOOGLE DRIVE</span>
-        <h4 style="font-size:15.5px;font-weight:800;margin-top:6px;">📂 Laporan Try Out Wali Kelas</h4>
-        <p style="font-size:12.5px;color:var(--muted);margin-top:3px;">Unduh file laporan hasil Try Out per rombel (IX-A s.d. IX-D) untuk wali kelas.</p>
-      </div>
-      <a href="https://drive.google.com/drive/folders/1D78LL3lIFDMi5F9HsWwiRB9h0SYbm4_9?usp=drive_link" target="_blank" rel="noopener" class="btn-primary" style="width:auto;white-space:nowrap;text-decoration:none;padding:10px 16px;font-size:13px;">Buka Folder ↗</a>
-    </div>
+        <!-- Panel Review Rombel Wali Kelas -->
+        <div id="rombelReviewCard" class="card" style="border-top:4px solid var(--primary);">
+          <div class="card-header">
+            <div>
+              <h3 id="rombelReviewTitle">📋 Review Laporan Wali Kelas — Semua Rombel (IX-A s.d. IX-D)</h3>
+              <p id="rombelReviewSub" style="font-size:12.5px;color:var(--muted);margin-top:2px;">Klik tombol Review IX-A, IX-B, IX-C, atau IX-D di atas untuk fokus melihat laporan satu rombel.</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <a href="https://drive.google.com/drive/folders/1D78LL3lIFDMi5F9HsWwiRB9h0SYbm4_9?usp=drive_link" target="_blank" rel="noopener" class="btn-outline" style="text-decoration:none;">📥 Unduh File Rombel (Drive) ↗</a>
+              <button type="button" class="btn-outline" onclick="window.print()">🖨️ Cetak Review</button>
+            </div>
+          </div>
+          <div id="rombelReviewTableWrap" class="table-wrap">
+            <div class="loader-box"><div class="spinner"></div>Memuat data laporan wali kelas...</div>
+          </div>
+        </div>
 
-    <div id="principalDriveCard" class="drive-report-card ks">
-      <div>
-        <span class="badge badge-wait">LAPORAN PIMPINAN / ANGKATAN</span>
-        <h4 style="font-size:15.5px;font-weight:800;margin-top:6px;">🎓 Laporan TO Kepala Sekolah (Satu Angkatan)</h4>
-        <p style="font-size:12.5px;color:var(--muted);margin-top:3px;">Unduh dokumen rekapitulasi capaian Try Out gabungan satu angkatan kelas IX.</p>
-      </div>
-      <a href="https://drive.google.com/file/d/11-xojRA8UvfSQCq4LIIyCLQtS8cG39qX/view?usp=drive_link" target="_blank" rel="noopener" class="btn-outline" style="white-space:nowrap;text-decoration:none;border-color:var(--accent);color:#92400e;">Unduh Laporan ↗</a>
-    </div>
-  </div>
+        <!-- Grafik Tren Hasil Seluruh Periode TO (Diagram Garis) -->
+        <div class="card">
+          <div class="trend-card-header">
+            <div>
+              <h3 style="font-size:17px;font-weight:800;color:var(--text);">Tren Hasil Seluruh Periode TO</h3>
+              <p style="font-size:12.5px;color:var(--muted);margin-top:2px;">Pergerakan rata-rata nilai seluruh siswa kelas IX dari satu periode TO ke periode berikutnya.</p>
+            </div>
+            <span class="trend-pill" id="trendBadgeLabel">Gabungan</span>
+          </div>
+          <div class="trend-legend">
+            <span class="trend-legend-line"></span>
+            <span>Rata-rata seluruh siswa kelas IX (Gabungan)</span>
+          </div>
+          <div id="toTrendChartWrap" class="svg-trend-wrap">
+            <div class="loader-box"><div class="spinner"></div>Menghitung tren seluruh periode TO...</div>
+          </div>
+        </div>
 
-  <!-- Grafik Tren Hasil Seluruh Periode TO (Diagram Garis seperti Contoh) -->
-  <div class="card">
-    <div class="trend-card-header">
-      <div>
-        <h3 style="font-size:17px;font-weight:800;color:var(--text);">Tren Hasil Seluruh Periode TO</h3>
-        <p style="font-size:12.5px;color:var(--muted);margin-top:2px;">Pergerakan rata-rata nilai seluruh siswa kelas IX dari satu periode TO ke periode berikutnya.</p>
-      </div>
-      <span class="trend-pill" id="trendBadgeLabel">Gabungan</span>
-    </div>
-    <div class="trend-legend">
-      <span class="trend-legend-line"></span>
-      <span>Rata-rata seluruh siswa kelas IX (Gabungan)</span>
-    </div>
-    <div id="toTrendChartWrap" class="svg-trend-wrap">
-      <div class="loader-box"><div class="spinner"></div>Memuat grafik tren periode TO...</div>
-    </div>
-  </div>
+        <!-- Diagram Baris Rata-Rata Per Rombel & Filter Periode/Mapel -->
+        <div class="card">
+          <div class="card-header">
+            <h3>📊 Perbandingan Nilai Rata-Rata Per Rombel</h3>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <select id="toPeriodSelect" class="form-control" style="width:auto;padding:8px 12px;font-size:13px;" onchange="loadTryoutAnalytics()"></select>
+              <select id="toSubjectSelect" class="form-control" style="width:auto;padding:8px 12px;font-size:13px;" onchange="loadTryoutAnalytics()"></select>
+            </div>
+          </div>
+          <div id="toAnalyticsBody">
+            <div class="loader-box"><div class="spinner"></div>Memuat data Try Out per rombel...</div>
+          </div>
+        </div>
 
-  <!-- Diagram Baris Rata-Rata Per Rombel & Filter Periode/Mapel -->
-  <div class="card">
-    <div class="card-header">
-      <h3>📊 Perbandingan Nilai Rata-Rata Per Rombel</h3>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;">
-        <select id="toPeriodSelect" class="form-control" style="width:auto;padding:8px 12px;font-size:13px;" onchange="loadTryoutAnalytics()"></select>
-        <select id="toSubjectSelect" class="form-control" style="width:auto;padding:8px 12px;font-size:13px;" onchange="loadTryoutAnalytics()"></select>
-      </div>
-    </div>
-    <div id="toAnalyticsBody">
-      <div class="loader-box"><div class="spinner"></div>Memuat data Try Out per rombel...</div>
-    </div>
-  </div>
-
-  <!-- Tabel Rekap Per Rombel & Satu Angkatan -->
-  <div id="principalCohortCard" class="card" style="border-top:4px solid var(--accent);">
-    <div class="card-header">
-      <div>
-        <h3>📋 Rekapitulasi Nilai Per Mata Pelajaran (Rombel &amp; Angkatan)</h3>
-        <p style="font-size:12.5px;color:var(--muted);margin-top:2px;">Rincian nilai rata-rata setiap mata pelajaran per rombel dan gabungan angkatan.</p>
-      </div>
-      <button type="button" class="btn-outline" onclick="window.print()">🖨️ Cetak Rekap</button>
-    </div>
-    <div id="cohortSummaryTableWrap" class="table-wrap"></div>
-  </div>
-</section>
+        <!-- Tabel Rekap Satu Angkatan -->
+        <div id="principalCohortCard" class="card" style="border-top:4px solid var(--accent);">
+          <div class="card-header">
+            <div>
+              <h3>🎓 Ringkasan Eksekutif TO Satu Angkatan (Kelas IX-A s.d. IX-D)</h3>
+              <p style="font-size:12.5px;color:var(--muted);margin-top:2px;">Rincian nilai rata-rata setiap mata pelajaran gabungan satu angkatan.</p>
+            </div>
+            <button type="button" class="btn-outline" onclick="window.print()">🖨️ Cetak Rekap Angkatan</button>
+          </div>
+          <div id="cohortSummaryTableWrap" class="table-wrap"></div>
+        </div>
+      </section>
 
       <!-- 4. JADWAL & DOKUMEN -->
       <section id="view-docs" class="view-section">
@@ -1075,6 +1080,9 @@
     let CURRENT_MON_DATA = null;
     let TO_INITIALIZED = false;
     let EV_COUNTDOWN_TIMER = null;
+    let LAST_TO_DATA = null;
+    let SELECTED_ROMBEL_REVIEW = 'ALL';
+    let TREND_SERIES_CACHE = null;
 
     function getStoredCreds_() {
       if (SESSION_CREDS && SESSION_CREDS.nipa) return SESSION_CREDS;
@@ -1338,6 +1346,8 @@
       SESSION_CREDS = null;
       DASHBOARD_DATA = null;
       TO_INITIALIZED = false;
+      LAST_TO_DATA = null;
+      TREND_SERIES_CACHE = null;
       try {
         sessionStorage.removeItem('SPELSYAD_KURIKULUM_AUTH');
         localStorage.removeItem('SPELSYAD_KURIKULUM_AUTH');
@@ -1349,6 +1359,7 @@
     function refreshDashboard() {
       clearLocalMonCache_();
       TO_INITIALIZED = false;
+      TREND_SERIES_CACHE = null;
       loadDashboard(true);
     }
 
@@ -1630,142 +1641,276 @@
     }
 
     /* ================= GRAFIK & RINGKASAN TRY OUT IX ================= */
-    function renderTrendLineChart_(series) {
-  const wrap = document.getElementById('toTrendChartWrap');
-  if (!series || !series.length) {
-    wrap.innerHTML = '<p style="color:var(--muted);font-size:13px;">Data tren seluruh periode belum tersedia.</p>';
-    return;
-  }
-
-  const w = Math.max(760, series.length * 105);
-  const h = 250;
-  const padL = 44;
-  const padR = 36;
-  const padT = 32;
-  const padB = 54;
-  const plotW = w - padL - padR;
-  const plotH = h - padT - padB;
-
-  const yTicks = [0, 25, 50, 75, 100];
-  let svg = `<svg viewBox="0 0 ${w} ${h}" style="width:100%;min-width:680px;height:auto;display:block;font-family:'Plus Jakarta Sans',sans-serif;">`;
-
-  // Garis grid horizontal 0, 25, 50, 75, 100
-  yTicks.forEach(val => {
-    const y = padT + plotH - (val / 100) * plotH;
-    svg += `<line x1="${padL}" y1="${y}" x2="${w - padR}" y2="${y}" stroke="#e2e8f0" stroke-width="1" />`;
-    svg += `<text x="${padL - 10}" y="${y + 4}" text-anchor="end" font-size="11" font-weight="600" fill="#64748b">${val}</text>`;
-  });
-
-  const stepX = series.length > 1 ? plotW / (series.length - 1) : plotW / 2;
-  const pts = series.map((item, idx) => {
-    const x = series.length > 1 ? padL + idx * stepX : padL + plotW / 2;
-    const score = Math.max(0, Math.min(100, Number(item.average || 0)));
-    const y = padT + plotH - (score / 100) * plotH;
-    return { x, y, score: Number(item.average || 0).toFixed(2), label: item.label || item.id, count: item.studentCount || 0 };
-  });
-
-  // Garis penghubung tren hijau tua
-  if (pts.length > 1) {
-    const poly = pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
-    svg += `<polyline fill="none" stroke="#064e3b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" points="${poly}" />`;
-  }
-
-  // Titik data, angka nilai di atas titik, dan label periode + jumlah siswa di bawah sumbu X
-  pts.forEach(p => {
-    svg += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.5" fill="#064e3b" stroke="#ffffff" stroke-width="1.5" />`;
-    svg += `<text x="${p.x.toFixed(1)}" y="${(p.y - 11).toFixed(1)}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#064e3b">${p.score}</text>`;
-    svg += `<text x="${p.x.toFixed(1)}" y="${padT + plotH + 20}" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">${escapeHtml(p.label)}</text>`;
-    svg += `<text x="${p.x.toFixed(1)}" y="${padT + plotH + 35}" text-anchor="middle" font-size="10.5" font-weight="500" fill="#64748b">${p.count} siswa</text>`;
-  });
-
-  svg += `</svg>`;
-  wrap.innerHTML = svg;
-}
-
-function loadTryoutAnalytics() {
-  const idTo = document.getElementById('toPeriodSelect').value || '';
-  const idMapel = document.getElementById('toSubjectSelect').value || '';
-
-  callBackend('getTryoutChartData', { filters: { idTo: idTo, idMapel: idMapel } }, (data) => {
-    const toSel = document.getElementById('toPeriodSelect');
-    if (data.tests && data.tests.length) {
-      toSel.innerHTML = data.tests.map(t => `<option value="${escapeHtml(t.id)}" ${t.id === data.selectedTest ? 'selected' : ''}>${escapeHtml(t.name)}</option>`).join('');
-    }
-    const subSel = document.getElementById('toSubjectSelect');
-    if (data.subjects && data.subjects.length) {
-      subSel.innerHTML = data.subjects.map(s => `<option value="${escapeHtml(s.id)}" ${s.id === data.selectedSubject ? 'selected' : ''}>${escapeHtml(s.name)}</option>`).join('');
+    function selectRombelReview(rombel) {
+      SELECTED_ROMBEL_REVIEW = rombel;
+      document.querySelectorAll('#rombelReviewBtns button').forEach(btn => {
+        const isActive = btn.getAttribute('data-rombel') === rombel;
+        btn.className = isActive ? 'btn-primary' : 'btn-outline';
+        btn.style.width = 'auto';
+        btn.style.padding = '8px 14px';
+        btn.style.fontSize = '12.5px';
+      });
+      renderRombelReviewTable_();
     }
 
-    // 1. Render Grafik Tren Seluruh Periode TO (Diagram Garis)
-    const trendData = (data.trendSeries && data.trendSeries.length)
-      ? data.trendSeries
-      : (data.tests || []).map(t => ({
-          label: t.code || t.id || t.name,
-          average: t.cohortAvg ?? t.average ?? 0,
-          studentCount: t.studentCount ?? 0
-        })).filter(x => Number(x.average) > 0);
+    function renderRombelReviewTable_() {
+      const wrap = document.getElementById('rombelReviewTableWrap');
+      const titleEl = document.getElementById('rombelReviewTitle');
+      const subEl = document.getElementById('rombelReviewSub');
+      if (!LAST_TO_DATA) return;
 
-    renderTrendLineChart_(trendData);
+      const cohort = LAST_TO_DATA.cohortSubjects || [];
+      const testLabel = LAST_TO_DATA.testName || 'Periode Aktif';
+      const r = SELECTED_ROMBEL_REVIEW;
 
-    // 2. Render Diagram Baris Horizontal Per Rombel
-    const avgs = data.averages || [];
-    let html = `<p style="font-size:13px;color:var(--muted);">Periode: <strong>${escapeHtml(data.testName || '-')}</strong> · Mata Pelajaran: <strong>${escapeHtml(data.subjectName || '-')}</strong></p>`;
-    html += `<div class="h-chart-list">` + avgs.map(a => {
-      const val = a.average !== null ? Number(a.average) : 0;
-      const widthPct = Math.min(100, Math.max(4, Math.round(val)));
-      return `
-        <div class="h-bar-row">
-          <div>
-            <div class="h-bar-label">${escapeHtml(a.rombel)}</div>
-            <div class="h-bar-sub">${a.studentCount} siswa</div>
-          </div>
-          <div class="h-bar-track">
-            <div class="h-bar-fill" style="width:${widthPct}%;"></div>
-          </div>
-          <div class="h-bar-val">${a.average !== null ? a.average : '-'}</div>
-        </div>
-      `;
-    }).join('') + `</div>`;
-    document.getElementById('toAnalyticsBody').innerHTML = html;
-
-    // 3. Tabel Rekap Per Mata Pelajaran (Rombel & Angkatan)
-    const cohort = data.cohortSubjects || [];
-    if (cohort.length) {
-      document.getElementById('cohortSummaryTableWrap').innerHTML = `
-        <table>
-          <thead>
-            <tr>
-              <th>Mata Pelajaran</th>
-              <th>Rata-rata Angkatan</th>
-              <th>IX-A</th>
-              <th>IX-B</th>
-              <th>IX-C</th>
-              <th>IX-D</th>
-              <th>Tertinggi / Terendah</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${cohort.map(c => `
+      if (r === 'ALL') {
+        titleEl.textContent = '📋 Review Laporan Wali Kelas — Semua Rombel (' + testLabel + ')';
+        subEl.textContent = 'Menampilkan perbandingan nilai seluruh mata pelajaran untuk IX-A, IX-B, IX-C, dan IX-D.';
+        if (!cohort.length) {
+          wrap.innerHTML = '<p style="color:var(--muted);font-size:13px;">Data rekapitulasi per rombel belum tersedia pada periode ini.</p>';
+          return;
+        }
+        wrap.innerHTML = `
+          <table>
+            <thead>
               <tr>
-                <td><strong>${escapeHtml(c.namaMapel)}</strong></td>
-                <td><span class="badge badge-run" style="font-size:12.5px;">${c.cohortAvg}</span></td>
-                <td>${c.rombelAvg['IX-A'] ?? '-'}</td>
-                <td>${c.rombelAvg['IX-B'] ?? '-'}</td>
-                <td>${c.rombelAvg['IX-C'] ?? '-'}</td>
-                <td>${c.rombelAvg['IX-D'] ?? '-'}</td>
-                <td>${c.maxScore} / ${c.minScore}</td>
+                <th>Mata Pelajaran</th>
+                <th>IX-A</th>
+                <th>IX-B</th>
+                <th>IX-C</th>
+                <th>IX-D</th>
+                <th>Rata-rata Angkatan</th>
               </tr>
-            `).join('')}
-          </tbody>
-        </table>
-      `;
-    } else {
-      document.getElementById('cohortSummaryTableWrap').innerHTML = '<p style="color:var(--muted);font-size:13px;">Data rekapitulasi belum tersedia pada periode ini.</p>';
+            </thead>
+            <tbody>
+              ${cohort.map(c => `
+                <tr>
+                  <td><strong>${escapeHtml(c.namaMapel)}</strong></td>
+                  <td>${c.rombelAvg['IX-A'] ?? '-'}</td>
+                  <td>${c.rombelAvg['IX-B'] ?? '-'}</td>
+                  <td>${c.rombelAvg['IX-C'] ?? '-'}</td>
+                  <td>${c.rombelAvg['IX-D'] ?? '-'}</td>
+                  <td><span class="badge badge-run">${c.cohortAvg ?? '-'}</span></td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        `;
+      } else {
+        titleEl.textContent = '📋 Review Laporan Wali Kelas ' + r + ' (' + testLabel + ')';
+        subEl.textContent = 'Menampilkan capaian nilai kelas ' + r + ' dibandingkan dengan rata-rata satu angkatan.';
+        if (!cohort.length) {
+          wrap.innerHTML = '<p style="color:var(--muted);font-size:13px;">Data kelas ' + r + ' belum tersedia pada periode ini.</p>';
+          return;
+        }
+        wrap.innerHTML = `
+          <table>
+            <thead>
+              <tr>
+                <th>Mata Pelajaran</th>
+                <th>Rata-Rata Kelas ${escapeHtml(r)}</th>
+                <th>Rata-Rata Angkatan</th>
+                <th>Selisih vs Angkatan</th>
+                <th>Status Capaian</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${cohort.map(c => {
+                const valR = c.rombelAvg && c.rombelAvg[r] != null ? Number(c.rombelAvg[r]) : null;
+                const valAng = c.cohortAvg != null ? Number(c.cohortAvg) : null;
+                const diff = (valR !== null && valAng !== null) ? (valR - valAng).toFixed(2) : null;
+                const isUp = diff !== null && Number(diff) >= 0;
+                return `
+                  <tr>
+                    <td><strong>${escapeHtml(c.namaMapel)}</strong></td>
+                    <td><strong style="font-size:14px;color:var(--primary);">${valR !== null ? valR.toFixed(2) : '-'}</strong></td>
+                    <td>${valAng !== null ? valAng.toFixed(2) : '-'}</td>
+                    <td>${diff !== null ? (isUp ? '+' + diff : diff) : '-'}</td>
+                    <td>${diff !== null ? `<span class="badge ${isUp ? 'badge-run' : 'badge-wait'}">${isUp ? 'Di Atas / Setara Angkatan' : 'Perlu Penguatan'}</span>` : '-'}</td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        `;
+      }
     }
-  }, (err) => {
-    document.getElementById('toAnalyticsBody').innerHTML = `<p style="color:var(--danger);">${escapeHtml(err.message)}</p>`;
-  });
-}
+
+    function renderTrendLineChart_(series) {
+      const wrap = document.getElementById('toTrendChartWrap');
+      if (!series || !series.length) {
+        wrap.innerHTML = '<p style="color:var(--muted);font-size:13px;">Data tren seluruh periode belum tersedia.</p>';
+        return;
+      }
+
+      const w = Math.max(760, series.length * 105);
+      const h = 250;
+      const padL = 44;
+      const padR = 36;
+      const padT = 32;
+      const padB = 54;
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+
+      const yTicks = [0, 25, 50, 75, 100];
+      let svg = `<svg viewBox="0 0 ${w} ${h}" style="width:100%;min-width:680px;height:auto;display:block;font-family:'Plus Jakarta Sans',sans-serif;">`;
+
+      yTicks.forEach(val => {
+        const y = padT + plotH - (val / 100) * plotH;
+        svg += `<line x1="${padL}" y1="${y}" x2="${w - padR}" y2="${y}" stroke="#e2e8f0" stroke-width="1" />`;
+        svg += `<text x="${padL - 10}" y="${y + 4}" text-anchor="end" font-size="11" font-weight="600" fill="#64748b">${val}</text>`;
+      });
+
+      const stepX = series.length > 1 ? plotW / (series.length - 1) : plotW / 2;
+      const pts = series.map((item, idx) => {
+        const x = series.length > 1 ? padL + idx * stepX : padL + plotW / 2;
+        const score = Math.max(0, Math.min(100, Number(item.average || 0)));
+        const y = padT + plotH - (score / 100) * plotH;
+        return { x, y, score: Number(item.average || 0).toFixed(2), label: item.label || item.id, count: item.studentCount || 0 };
+      });
+
+      if (pts.length > 1) {
+        const poly = pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+        svg += `<polyline fill="none" stroke="#064e3b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" points="${poly}" />`;
+      }
+
+      pts.forEach(p => {
+        svg += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.5" fill="#064e3b" stroke="#ffffff" stroke-width="1.5" />`;
+        svg += `<text x="${p.x.toFixed(1)}" y="${(p.y - 11).toFixed(1)}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#064e3b">${p.score}</text>`;
+        svg += `<text x="${p.x.toFixed(1)}" y="${padT + plotH + 20}" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">${escapeHtml(p.label)}</text>`;
+        svg += `<text x="${p.x.toFixed(1)}" y="${padT + plotH + 35}" text-anchor="middle" font-size="10.5" font-weight="500" fill="#64748b">${p.count} siswa</text>`;
+      });
+
+      svg += `</svg>`;
+      wrap.innerHTML = svg;
+    }
+
+    function buildTrendFromAllTests_(tests, currentData) {
+      if (TREND_SERIES_CACHE && TREND_SERIES_CACHE.length) {
+        renderTrendLineChart_(TREND_SERIES_CACHE);
+        return;
+      }
+      if (!tests || !tests.length) {
+        renderTrendLineChart_([]);
+        return;
+      }
+
+      const promises = tests.map(t => new Promise(resolve => {
+        if (t.id === currentData.selectedTest && currentData.averages && currentData.averages.length) {
+          const valid = currentData.averages.filter(a => a.average !== null && Number(a.studentCount || 0) > 0);
+          const totalSiswa = valid.reduce((s, a) => s + Number(a.studentCount || 0), 0);
+          const totalSkor = valid.reduce((s, a) => s + Number(a.average || 0) * Number(a.studentCount || 0), 0);
+          resolve({
+            label: t.id || t.name,
+            average: totalSiswa > 0 ? (totalSkor / totalSiswa) : 0,
+            studentCount: totalSiswa
+          });
+          return;
+        }
+        callBackend('getTryoutChartData', { filters: { idTo: t.id, idMapel: currentData.selectedSubject || '' } }, (d) => {
+          const valid = (d.averages || []).filter(a => a.average !== null && Number(a.studentCount || 0) > 0);
+          const totalSiswa = valid.reduce((s, a) => s + Number(a.studentCount || 0), 0);
+          const totalSkor = valid.reduce((s, a) => s + Number(a.average || 0) * Number(a.studentCount || 0), 0);
+          resolve({
+            label: t.id || t.name,
+            average: totalSiswa > 0 ? (totalSkor / totalSiswa) : 0,
+            studentCount: totalSiswa
+          });
+        }, () => resolve(null));
+      }));
+
+      Promise.all(promises).then(results => {
+        const clean = results.filter(x => x && x.studentCount > 0);
+        TREND_SERIES_CACHE = clean;
+        renderTrendLineChart_(clean);
+      });
+    }
+
+    function loadTryoutAnalytics() {
+      const idTo = document.getElementById('toPeriodSelect').value || '';
+      const idMapel = document.getElementById('toSubjectSelect').value || '';
+
+      callBackend('getTryoutChartData', { filters: { idTo: idTo, idMapel: idMapel } }, (data) => {
+        LAST_TO_DATA = data;
+
+        const toSel = document.getElementById('toPeriodSelect');
+        if (data.tests && data.tests.length) {
+          toSel.innerHTML = data.tests.map(t => `<option value="${escapeHtml(t.id)}" ${t.id === data.selectedTest ? 'selected' : ''}>${escapeHtml(t.name)}</option>`).join('');
+        }
+        const subSel = document.getElementById('toSubjectSelect');
+        if (data.subjects && data.subjects.length) {
+          subSel.innerHTML = data.subjects.map(s => `<option value="${escapeHtml(s.id)}" ${s.id === data.selectedSubject ? 'selected' : ''}>${escapeHtml(s.name)}</option>`).join('');
+        }
+
+        // 1. Render Review Rombel Wali Kelas
+        renderRombelReviewTable_();
+
+        // 2. Render Grafik Tren Seluruh Periode TO (Diagram Garis)
+        if (data.trendSeries && data.trendSeries.length) {
+          renderTrendLineChart_(data.trendSeries);
+        } else {
+          buildTrendFromAllTests_(data.tests || [], data);
+        }
+
+        // 3. Render Diagram Baris Horizontal Per Rombel
+        const avgs = data.averages || [];
+        let html = `<p style="font-size:13px;color:var(--muted);">Periode: <strong>${escapeHtml(data.testName || '-')}</strong> · Mata Pelajaran: <strong>${escapeHtml(data.subjectName || '-')}</strong></p>`;
+        html += `<div class="h-chart-list">` + avgs.map(a => {
+          const val = a.average !== null ? Number(a.average) : 0;
+          const widthPct = Math.min(100, Math.max(4, Math.round(val)));
+          return `
+            <div class="h-bar-row">
+              <div>
+                <div class="h-bar-label">${escapeHtml(a.rombel)}</div>
+                <div class="h-bar-sub">${a.studentCount} siswa</div>
+              </div>
+              <div class="h-bar-track">
+                <div class="h-bar-fill" style="width:${widthPct}%;"></div>
+              </div>
+              <div class="h-bar-val">${a.average !== null ? a.average : '-'}</div>
+            </div>
+          `;
+        }).join('') + `</div>`;
+        document.getElementById('toAnalyticsBody').innerHTML = html;
+
+        // 4. Tabel Rekap Satu Angkatan
+        const cohort = data.cohortSubjects || [];
+        if (cohort.length) {
+          document.getElementById('cohortSummaryTableWrap').innerHTML = `
+            <table>
+              <thead>
+                <tr>
+                  <th>Mata Pelajaran</th>
+                  <th>Rata-rata Angkatan</th>
+                  <th>IX-A</th>
+                  <th>IX-B</th>
+                  <th>IX-C</th>
+                  <th>IX-D</th>
+                  <th>Tertinggi / Terendah</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${cohort.map(c => `
+                  <tr>
+                    <td><strong>${escapeHtml(c.namaMapel)}</strong></td>
+                    <td><span class="badge badge-run" style="font-size:12.5px;">${c.cohortAvg}</span></td>
+                    <td>${c.rombelAvg['IX-A'] ?? '-'}</td>
+                    <td>${c.rombelAvg['IX-B'] ?? '-'}</td>
+                    <td>${c.rombelAvg['IX-C'] ?? '-'}</td>
+                    <td>${c.rombelAvg['IX-D'] ?? '-'}</td>
+                    <td>${c.maxScore} / ${c.minScore}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          `;
+        } else {
+          document.getElementById('cohortSummaryTableWrap').innerHTML = '<p style="color:var(--muted);font-size:13px;">Data rekapitulasi belum tersedia pada periode ini.</p>';
+        }
+      }, (err) => {
+        document.getElementById('toAnalyticsBody').innerHTML = `<p style="color:var(--danger);">${escapeHtml(err.message)}</p>`;
+      });
+    }
 
     /* ================= PENGATURAN ADMIN ================= */
     function loadAdminTab() {
