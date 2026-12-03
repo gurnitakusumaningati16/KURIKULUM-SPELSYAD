@@ -399,6 +399,23 @@
       text-align: left;
     }
     .sso-card.atsar { background: linear-gradient(135deg, #043927 0%, #115e59 100%); }
+    .sso-card.dispendik { background: linear-gradient(135deg, #1e3a8a 0%, #0369a1 100%); }
+.countdown-pill {
+  display: inline-block;
+  margin-top: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fde68a;
+}
+.countdown-pill.live {
+  background: #dcfce7;
+  color: #166534;
+  border-color: #bbf7d0;
+}
     .sso-card:hover { transform: translateY(-3px); box-shadow: 0 16px 34px rgba(6, 78, 59, 0.25); }
     .sso-left { display: flex; align-items: center; gap: 14px; }
     .sso-logo {
@@ -758,6 +775,18 @@
             </div>
             <span class="sso-arrow">Buka App ↗</span>
           </button>
+
+          <button type="button" class="sso-card dispendik" onclick="openIntegratedApp('dispendik')">
+        <div class="sso-left">
+          <div class="sso-logo" style="font-size:26px;">🏛️</div>
+          <div>
+            <span class="sso-badge">DINAS PENDIDIKAN SURABAYA</span>
+            <div class="sso-title">RAPOR DISPENDIK</div>
+            <div class="sso-desc">Login Langsung Portal E-Rapor Dispendik Kota Surabaya</div>
+          </div>
+        </div>
+        <span class="sso-arrow">Login ↗</span>
+      </button>
         </div>
 
         <div class="kpi-grid">
@@ -1202,25 +1231,29 @@
 
       const evContainer = document.getElementById('eventsListContainer');
       if (!activeEvents.length) {
-        evContainer.innerHTML = '<p style="color:var(--muted);font-size:13.5px;">Tidak ada agenda aktif saat ini.</p>';
-      } else {
-        evContainer.innerHTML = activeEvents.map(ev => {
-          const st = String(ev.completion_status || '');
-          const badgeClass = st === 'SEDANG_BERJALAN' ? 'badge-run' : (st === 'TERTUNDA' ? 'badge-delay' : 'badge-wait');
-          return `
-            <div class="list-item">
-              <div>
-                <div style="font-weight:700;font-size:14px;">${escapeHtml(ev.title || ev.event_name || 'Agenda Kurikulum')}</div>
-                <div style="font-size:12px;color:var(--muted);margin-top:2px;">
-                  📅 ${escapeHtml(ev.start_date || '-')} s.d. ${escapeHtml(ev.end_date || '-')}
-                  ${ev.responsible_person ? ' · PJ: ' + escapeHtml(ev.responsible_person) : ''}
-                </div>
-              </div>
-              <span class="badge ${badgeClass}">${escapeHtml(st.replace('_', ' '))}</span>
+    evContainer.innerHTML = '<p style="color:var(--muted);font-size:13.5px;">Tidak ada agenda aktif saat ini.</p>';
+  } else {
+    evContainer.innerHTML = activeEvents.map((ev, idx) => {
+      const st = String(ev.completion_status || '');
+      const badgeClass = st === 'SEDANG_BERJALAN' ? 'badge-run' : (st === 'TERTUNDA' ? 'badge-delay' : 'badge-wait');
+      const startStr = String(ev.start_date || '').replace('T', ' ').slice(0, 16);
+      const endStr = String(ev.end_date || '').replace('T', ' ').slice(0, 16);
+      return `
+        <div class="list-item">
+          <div>
+            <div style="font-weight:700;font-size:14px;">${escapeHtml(ev.title || ev.event_name || 'Agenda Kurikulum')}</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:2px;">
+              📅 ${escapeHtml(startStr || '-')} s.d. ${escapeHtml(endStr || '-')}
+              ${ev.responsible_person ? ' · PJ: ' + escapeHtml(ev.responsible_person) : ''}
             </div>
-          `;
-        }).join('');
-      }
+            <div id="ev-cd-${idx}" class="countdown-pill" data-start="${escapeHtml(ev.start_date || '')}" data-end="${escapeHtml(ev.end_date || '')}">⏳ Menghitung waktu...</div>
+          </div>
+          <span class="badge ${badgeClass}">${escapeHtml(st.replace('_', ' '))}</span>
+        </div>
+      `;
+    }).join('');
+    startEventCountdowns_();
+  }
 
       document.getElementById('announcementsContainer').innerHTML = announcements.map(a => `
         <div style="background:#fef3c7;border:1px solid #fde68a;border-radius:12px;padding:12px 14px;margin-bottom:10px;">
