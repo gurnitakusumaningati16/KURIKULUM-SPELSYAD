@@ -502,38 +502,39 @@
     .badge-wait { background: #fef3c7; color: #92400e; }
     .badge-delay { background: #fee2e2; color: #991b1b; }
 
-    /* Grafik Batang CSS Modern */
-    .chart-bars {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 18px;
-      align-items: end;
-      height: 210px;
-      padding: 20px 16px 12px;
+    /* Diagram Baris Horizontal Try Out */
+    .h-chart-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 14px;
       background: #f8fafc;
       border: 1px solid var(--border);
       border-radius: 14px;
-      margin-top: 14px;
+      padding: 18px 20px;
     }
-    .bar-col {
-      display: flex;
-      flex-direction: column;
+    .h-bar-row {
+      display: grid;
+      grid-template-columns: 105px 1fr 70px;
       align-items: center;
-      height: 100%;
-      justify-content: flex-end;
-      gap: 6px;
+      gap: 14px;
     }
-    .bar-score { font-size: 14px; font-weight: 800; color: var(--primary); }
-    .bar-fill {
+    .h-bar-label { font-size: 13.5px; font-weight: 800; color: var(--text); }
+    .h-bar-sub { font-size: 11px; color: var(--muted); font-weight: 600; }
+    .h-bar-track {
       width: 100%;
-      max-width: 68px;
-      background: linear-gradient(180deg, #0f766e 0%, #064e3b 100%);
-      border-radius: 10px 10px 4px 4px;
-      transition: height 0.4s ease;
-      min-height: 8px;
+      height: 22px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
     }
-    .bar-label { font-size: 12.5px; font-weight: 800; color: var(--text); }
-    .bar-sub { font-size: 11px; color: var(--muted); }
+    .h-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #064e3b 0%, #0f766e 100%);
+      border-radius: 999px;
+      transition: width 0.45s ease;
+    }
+    .h-bar-val { font-size: 14.5px; font-weight: 800; color: var(--primary); text-align: right; }
 
     /* Table */
     .table-wrap { overflow-x: auto; }
@@ -853,7 +854,34 @@
           </button>
         </div>
 
-        <div id="principalCohortCard" class="card" style="display:none;border-top:4px solid var(--accent);">
+        <!-- Diagram Baris Rata-Rata Nilai Try Out Per Rombel -->
+        <div class="card">
+          <div class="card-header">
+            <h3>📊 Diagram Baris Rata-Rata Nilai Try Out Per Rombel</h3>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <select id="toPeriodSelect" class="form-control" style="width:auto;padding:8px 12px;font-size:13px;" onchange="loadTryoutAnalytics()"></select>
+              <select id="toSubjectSelect" class="form-control" style="width:auto;padding:8px 12px;font-size:13px;" onchange="loadTryoutAnalytics()"></select>
+            </div>
+          </div>
+          <div id="toAnalyticsBody">
+            <div class="loader-box"><div class="spinner"></div>Memuat diagram baris analisis Try Out...</div>
+          </div>
+        </div>
+
+        <!-- Laporan Per Rombel untuk Wali Kelas / Guru -->
+        <div id="rombelReportCard" class="card" style="border-top:4px solid var(--primary-light);">
+          <div class="card-header">
+            <div>
+              <h3>📋 Laporan Hasil Try Out Per Rombel (Wali Kelas)</h3>
+              <p id="rombelReportSub" style="font-size:12.5px;color:var(--muted);margin-top:2px;">Rekapitulasi nilai seluruh mata pelajaran berdasarkan kelas binaan Anda.</p>
+            </div>
+            <button type="button" class="btn-outline" onclick="window.print()">🖨️ Cetak Laporan Rombel</button>
+          </div>
+          <div id="rombelSummaryTableWrap" class="table-wrap"></div>
+        </div>
+
+        <!-- Ringkasan Eksekutif TO Satu Angkatan untuk Kepala Sekolah / Pimpinan -->
+        <div id="principalCohortCard" class="card" style="border-top:4px solid var(--accent);">
           <div class="card-header">
             <div>
               <h3>🎓 Ringkasan Eksekutif TO Satu Angkatan (Kelas IX-A s.d. IX-D)</h3>
@@ -862,19 +890,6 @@
             <button type="button" class="btn-outline" onclick="window.print()">🖨️ Cetak Laporan Angkatan</button>
           </div>
           <div id="cohortSummaryTableWrap" class="table-wrap"></div>
-        </div>
-
-        <div class="card">
-          <div class="card-header">
-            <h3>📊 Grafik Rata-Rata Nilai Try Out Per Rombel</h3>
-            <div style="display:flex;gap:10px;flex-wrap:wrap;">
-              <select id="toPeriodSelect" class="form-control" style="width:auto;padding:8px 12px;font-size:13px;" onchange="loadTryoutAnalytics()"></select>
-              <select id="toSubjectSelect" class="form-control" style="width:auto;padding:8px 12px;font-size:13px;" onchange="loadTryoutAnalytics()"></select>
-            </div>
-          </div>
-          <div id="toAnalyticsBody">
-            <div class="loader-box"><div class="spinner"></div>Memuat grafik analisis Try Out...</div>
-          </div>
         </div>
       </section>
 
@@ -1073,6 +1088,7 @@
       const user = (DASHBOARD_DATA && DASHBOARD_DATA.user) || {};
       const creds = getStoredCreds_();
       const nipa = user.nipa || creds.nipa || '';
+      const pass = creds.password || '';
       const nama = user.name || '';
       const role = user.role || 'GURU';
 
@@ -1088,12 +1104,14 @@
         mode: 'guru',
         role: role,
         nipa: nipa,
+        username: nipa,
+        password: pass,
         nama: nama,
         from: 'kurikulum',
         auto: '1'
       });
 
-      showToast('Membuka ' + (targetApp === 'siaptka' ? 'SIAP TKA' : 'ATSAR') + ' sebagai Guru (NIPA: ' + nipa + ' disalin)...');
+      showToast('Membuka ' + (targetApp === 'siaptka' ? 'SIAP TKA' : 'ATSAR') + ' sebagai Guru (' + (nama || nipa) + ')...');
       window.open(baseUrl + '?' + params.toString(), '_blank', 'noopener');
     }
 
@@ -1262,7 +1280,9 @@
       const isAdmin = Boolean(data.canAdmin);
       document.getElementById('menuAdminBtn').style.display = isAdmin ? 'flex' : 'none';
       document.getElementById('adminMenuDivider').style.display = isAdmin ? 'block' : 'none';
-      document.getElementById('principalCohortCard').style.display = data.canSeePrincipalReport ? 'block' : 'none';
+
+      const canSeeCohort = Boolean(data.canSeePrincipalReport) || isAdmin || /KEPALA|WAKA|KURIKULUM/i.test(roleText);
+      document.getElementById('principalCohortCard').style.display = canSeeCohort ? 'block' : 'none';
 
       const activeEvents = (data.events || []).filter(ev => String(ev.completion_status || '').toUpperCase() !== 'SELESAI');
       const links = data.links || [];
@@ -1517,26 +1537,64 @@
           subSel.innerHTML = data.subjects.map(s => `<option value="${escapeHtml(s.id)}" ${s.id === data.selectedSubject ? 'selected' : ''}>${escapeHtml(s.name)}</option>`).join('');
         }
 
+        // 1. Diagram Baris Horizontal Rata-Rata Per Rombel
         const avgs = data.averages || [];
         let html = `<p style="font-size:13px;color:var(--muted);">Periode: <strong>${escapeHtml(data.testName || '-')}</strong> · Mata Pelajaran: <strong>${escapeHtml(data.subjectName || '-')}</strong></p>`;
-
-        html += `<div class="chart-bars">` + avgs.map(a => {
+        html += `<div class="h-chart-list">` + avgs.map(a => {
           const val = a.average !== null ? Number(a.average) : 0;
-          const heightPct = Math.min(100, Math.max(6, Math.round(val)));
+          const widthPct = Math.min(100, Math.max(4, Math.round(val)));
           return `
-            <div class="bar-col">
-              <div class="bar-score">${a.average !== null ? a.average : '-'}</div>
-              <div class="bar-fill" style="height:${heightPct}%;"></div>
-              <div class="bar-label">${escapeHtml(a.rombel)}</div>
-              <div class="bar-sub">${a.studentCount} siswa</div>
+            <div class="h-bar-row">
+              <div>
+                <div class="h-bar-label">${escapeHtml(a.rombel)}</div>
+                <div class="h-bar-sub">${a.studentCount} siswa</div>
+              </div>
+              <div class="h-bar-track">
+                <div class="h-bar-fill" style="width:${widthPct}%;"></div>
+              </div>
+              <div class="h-bar-val">${a.average !== null ? a.average : '-'}</div>
             </div>
           `;
         }).join('') + `</div>`;
-
         document.getElementById('toAnalyticsBody').innerHTML = html;
 
+        // 2. Laporan Per Rombel (Wali Kelas / Guru)
         const cohort = data.cohortSubjects || [];
+        const userObj = (DASHBOARD_DATA && DASHBOARD_DATA.user) || {};
+        const userClass = String(userObj.homeroomClass || userObj.rombel || userObj.kelas || '').toUpperCase().trim();
+        const allRombels = ['IX-A', 'IX-B', 'IX-C', 'IX-D'];
+        const targetRombels = allRombels.includes(userClass) ? [userClass] : allRombels;
+
+        document.getElementById('rombelReportSub').textContent = targetRombels.length === 1
+          ? 'Rekapitulasi nilai Try Out seluruh mata pelajaran untuk kelas binaan ' + targetRombels[0] + '.'
+          : 'Rekapitulasi nilai Try Out seluruh mata pelajaran per rombel (IX-A s.d. IX-D).';
+
         if (cohort.length) {
+          document.getElementById('rombelSummaryTableWrap').innerHTML = `
+            <table>
+              <thead>
+                <tr>
+                  <th>Mata Pelajaran</th>
+                  ${targetRombels.map(r => `<th>Rombel ${r}</th>`).join('')}
+                </tr>
+              </thead>
+              <tbody>
+                ${cohort.map(c => `
+                  <tr>
+                    <td><strong>${escapeHtml(c.namaMapel)}</strong></td>
+                    ${targetRombels.map(r => `<td><span class="badge badge-run" style="font-size:12.5px;">${c.rombelAvg && c.rombelAvg[r] != null ? c.rombelAvg[r] : '-'}</span></td>`).join('')}
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          `;
+        } else {
+          document.getElementById('rombelSummaryTableWrap').innerHTML = '<p style="color:var(--muted);font-size:13px;">Data rekap per rombel belum tersedia pada periode ini.</p>';
+        }
+
+        // 3. Laporan Satu Angkatan (Kepala Sekolah / Tim Kurikulum)
+        if (cohort.length) {
+          document.getElementById('principalCohortCard').style.display = 'block';
           document.getElementById('cohortSummaryTableWrap').innerHTML = `
             <table>
               <thead>
@@ -1565,6 +1623,8 @@
               </tbody>
             </table>
           `;
+        } else {
+          document.getElementById('cohortSummaryTableWrap').innerHTML = '<p style="color:var(--muted);font-size:13px;">Data ringkasan satu angkatan belum tersedia pada periode ini.</p>';
         }
       }, (err) => {
         document.getElementById('toAnalyticsBody').innerHTML = `<p style="color:var(--danger);">${escapeHtml(err.message)}</p>`;
