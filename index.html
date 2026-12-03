@@ -1464,9 +1464,10 @@
 
       const keyword = String(document.getElementById('steamSearchInput').value || '').trim().toLowerCase();
       const statusFilter = document.getElementById('steamStatusFilter').value;
+      const activeRombel = keyword ? 'ALL' : SELECTED_STEAM_ROMBEL;
 
       const filtered = STEAM_DATA.students.filter(s => {
-        if (SELECTED_STEAM_ROMBEL !== 'ALL' && s.rombel !== SELECTED_STEAM_ROMBEL) return false;
+        if (activeRombel && activeRombel !== 'ALL' && s.rombel !== activeRombel) return false;
         if (statusFilter === 'COMPLETE' && !s.isComplete) return false;
         if (statusFilter === 'INCOMPLETE' && s.isComplete) return false;
         if (keyword && !s.nama.toLowerCase().includes(keyword) && !s.nis.toLowerCase().includes(keyword)) return false;
@@ -1474,39 +1475,61 @@
       });
 
       if (!filtered.length) {
-        container.innerHTML = '<p style="color:var(--muted);font-size:13.5px;padding:16px 0;">Tidak ada siswa yang sesuai dengan filter pencarian.</p>';
+        container.innerHTML = '<p style="color:var(--muted);font-size:13.5px;padding:16px 0;">Tidak ada siswa pada kelas/filter ini.</p>';
         return;
       }
 
-      container.innerHTML = `<div class="steam-student-grid">` + filtered.map(s => `
-        <div class="steam-student-card">
-          <div>
-            <div class="steam-student-top">
-              <div>
-                <div style="font-size:11px;font-weight:800;color:var(--primary);letter-spacing:0.04em;">NIS: ${escapeHtml(s.nis)} · ${escapeHtml(s.rombel)}</div>
-                <div style="font-size:14.5px;font-weight:800;color:var(--text);margin-top:2px;">${escapeHtml(s.nama)}</div>
-              </div>
-              <span class="badge ${s.isComplete ? 'badge-run' : 'badge-wait'}">${s.isComplete ? 'Siap Cetak' : 'Cek Rekap'}</span>
-            </div>
-            <div style="font-size:11.5px;color:var(--muted);margin-top:6px;">
-              Status REKAP: <strong>${escapeHtml(s.rekapStatus)}</strong>
-            </div>
-          </div>
-          <div class="steam-actions">
-            <button type="button" class="btn-outline" onclick="requestSteamPdf('${escapeHtml(s.nis)}', '${escapeHtml(s.nama)}', '${escapeHtml(s.rombel)}', true)">
-              👁️ Pratinjau
-            </button>
-            <button type="button" class="btn-primary" onclick="requestSteamPdf('${escapeHtml(s.nis)}', '${escapeHtml(s.nama)}', '${escapeHtml(s.rombel)}', false)">
-              📥 Unduh PDF
-            </button>
-          </div>
+      container.innerHTML = `
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:48px;">No</th>
+                <th style="width:90px;">NIS</th>
+                <th>Nama Siswa</th>
+                <th style="width:90px;">Kelas</th>
+                <th>Status RAPOT (REKAP)</th>
+                <th style="width:235px;text-align:right;">Aksi Rapor PDF</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${filtered.map((s, idx) => `
+                <tr>
+                  <td>${idx + 1}</td>
+                  <td><strong>${escapeHtml(s.nis)}</strong></td>
+                  <td><div style="font-weight:700;color:var(--text);">${escapeHtml(s.nama)}</div></td>
+                  <td><span class="badge badge-wait">${escapeHtml(s.rombel)}</span></td>
+                  <td>
+                    <span class="badge ${s.isComplete ? 'badge-run' : 'badge-delay'}">${escapeHtml(s.rekapStatus)}</span>
+                  </td>
+                  <td style="text-align:right;white-space:nowrap;">
+                    <button type="button" class="btn-outline" style="padding:6px 11px;font-size:12px;"
+                      onclick="requestSteamPdf('${escapeHtml(s.nis)}', '${escapeHtml(s.nama)}', '${escapeHtml(s.rombel)}', '${escapeHtml(s.spreadsheetId || '')}', true)">
+                      👁️ Pratinjau
+                    </button>
+                    ${s.isComplete
+                      ? `<button type="button" class="btn-primary" style="width:auto;padding:6px 12px;font-size:12px;margin-left:4px;"
+                          onclick="requestSteamPdf('${escapeHtml(s.nis)}', '${escapeHtml(s.nama)}', '${escapeHtml(s.rombel)}', '${escapeHtml(s.spreadsheetId || '')}', false)">
+                          📥 Unduh PDF
+                        </button>`
+                      : `<button type="button" class="btn-outline" disabled style="opacity:0.5;cursor:not-allowed;padding:6px 12px;font-size:12px;margin-left:4px;" title="Lengkapi nilai sikap & aktivitas di spreadsheet terlebih dahulu">
+                          🔒 Belum Lengkap
+                        </button>`
+                    }
+                  </td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
         </div>
-      `).join('') + `</div>`;
+      `;
     }
 
-    function requestSteamPdf(nis, nama, rombel, isPreview) {
-      showToast((isPreview ? 'Menyiapkan pratinjau' : 'Membuat file PDF') + ' Rapor STEAM: ' + nama + '...');
-      callBackend('generateSteamReportPdf', { payload: { nis: nis, nama: nama, rombel: rombel } }, (res) => {
+    function requestSteamPdf(nis, nama, rombel, spreadsheetId, isPreview) {
+      showToast((isPreview ? 'Menyiapkan pratinjau Folio 1 halaman' : 'Membuat PDF Folio 1 halaman') + ': ' + nama + '...');
+      callBackend('generateSteamReportPdf', {
+        payload: { nis: nis, nama: nama, rombel: rombel, spreadsheetId: spreadsheetId }
+      }, (res) => {
         const byteChars = atob(res.base64);
         const byteNums = new Array(byteChars.length);
         for (let i = 0; i < byteChars.length; i++) {
@@ -1516,7 +1539,7 @@
         const blobUrl = URL.createObjectURL(blob);
 
         if (isPreview) {
-          document.getElementById('pdfModalTitle').textContent = 'Pratinjau Rapor STEAM — ' + nama + ' (' + nis + ')';
+          document.getElementById('pdfModalTitle').textContent = 'Pratinjau Rapor STEAM (Folio 1 Hal) — ' + nama + ' (' + nis + ')';
           const dlBtn = document.getElementById('pdfModalDownloadBtn');
           dlBtn.href = blobUrl;
           dlBtn.download = res.fileName;
@@ -1535,7 +1558,7 @@
         alert('Gagal membuat PDF Rapor STEAM: ' + (err.message || err));
       }, 60000);
     }
-
+    
     function closePdfModal() {
       document.getElementById('pdfPreviewModal').classList.remove('open');
       document.getElementById('pdfModalFrame').src = 'about:blank';
