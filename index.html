@@ -221,7 +221,7 @@
     .brand-title h2 { font-size: 14px; font-weight: 800; line-height: 1.2; }
     .brand-title p { font-size: 11px; color: #a7f3d0; font-weight: 500; }
 
-    /* Navigasi Pill 1-Klik di Layar Desktop (Anti-terpotong) */
+    /* Navigasi Pill 1-Klik di Layar Desktop */
     .desktop-nav-pills {
       display: none;
       align-items: center;
@@ -580,48 +580,8 @@
       gap: 8px;
       margin-bottom: 18px;
     }
-    .steam-student-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 14px;
-    }
-    .steam-student-card {
-      background: #f8faf9;
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 16px 18px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-      transition: all 0.2s ease;
-    }
-    .steam-student-card:hover {
-      background: #ffffff;
-      border-color: var(--primary-light);
-      box-shadow: var(--shadow-md);
-      transform: translateY(-2px);
-    }
-    .steam-student-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .steam-actions {
-      display: flex;
-      gap: 8px;
-      margin-top: 4px;
-    }
-    .steam-actions button {
-      flex: 1;
-      padding: 8px 10px;
-      font-size: 12px;
-      border-radius: 11px;
-      justify-content: center;
-    }
 
-    /* Modal Pratinjau PDF */
+    /* Modal Pratinjau PDF & Modal Detail Monitoring */
     .pdf-modal-backdrop {
       position: fixed;
       inset: 0;
@@ -644,11 +604,12 @@
       display: flex;
       flex-direction: column;
       box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+      animation: floatIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .pdf-modal-head {
       background: var(--primary);
       color: #ffffff;
-      padding: 14px 20px;
+      padding: 15px 22px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -659,6 +620,73 @@
       width: 100%;
       border: none;
       background: #e2e8f0;
+    }
+
+    /* Styling Khusus Modal Detail Kelas Monitoring */
+    .mon-detail-box {
+      background: #ffffff;
+      width: 100%;
+      max-width: 780px;
+      max-height: 88vh;
+      border-radius: 24px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+      animation: floatIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .mon-detail-body {
+      padding: 22px 24px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .mon-detail-summary {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+    }
+    .mon-stat-pill {
+      background: #f8faf9;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 16px;
+    }
+    .mon-stat-pill .lbl { font-size: 11px; font-weight: 800; color: var(--muted); text-transform: uppercase; }
+    .mon-stat-pill .val { font-size: 20px; font-weight: 800; color: var(--text); margin-top: 2px; }
+    .mon-group-title {
+      font-size: 13px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .mon-person-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+    .mon-person-row.done {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+    }
+    .mon-person-row.pending {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+    }
+    .mon-row-clickable {
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .mon-row-clickable:hover td {
+      background: #eef7f4 !important;
     }
 
     /* Kartu Unduhan Laporan Drive & Grafik Tren Garis */
@@ -952,7 +980,7 @@
           </div>
         </div>
 
-        <!-- Tombol Kartu Langsung ke SIAP TKA, ATSAR, RAPOR STEAM & RAPOR DISPENDIK -->
+        <!-- Tombol Kartu Langsung ke SIAP TKA, ATSAR & RAPOR DISPENDIK -->
         <div class="sso-grid">
           <button type="button" class="sso-card" onclick="openIntegratedApp('siaptka')">
             <div class="sso-left">
@@ -1051,9 +1079,16 @@
               <select id="monPeriodSelect" class="form-control" onchange="onSelectMonitoringPeriod(false)"></select>
             </div>
             <div class="form-group" style="margin:0;">
+              <label for="monViewMode">TAMPILAN REKAP</label>
+              <select id="monViewMode" class="form-control" onchange="renderMonitoringTable()">
+                <option value="CLASS">Per Kelas / Rombel (Klik baris untuk detail)</option>
+                <option value="TEACHER">Per Guru Mapel / Musyrif Lintas Kelas</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin:0;">
               <label style="display:flex;align-items:center;gap:8px;cursor:pointer;padding:11px 14px;border-radius:14px;background:#f1f5f4;">
                 <input type="checkbox" id="chkIncompleteOnly" onchange="renderMonitoringTable()">
-                <span>Tampilkan yang Belum Lengkap Saja</span>
+                <span>Belum Lengkap Saja</span>
               </label>
             </div>
           </div>
@@ -1288,6 +1323,23 @@
         </div>
       </div>
       <iframe id="pdfModalFrame" class="pdf-modal-frame" title="Pratinjau PDF Rapor STEAM"></iframe>
+    </div>
+  </div>
+
+  <!-- Modal Detail Kelas Monitoring (Guru / Siswa Lengkap & Belum Lengkap) -->
+  <div id="monDetailModal" class="pdf-modal-backdrop" onclick="if(event.target===this) closeMonDetailModal()">
+    <div class="mon-detail-box">
+      <div class="pdf-modal-head">
+        <div>
+          <div style="font-weight:800;font-size:15.5px;" id="monDetailTitle">Detail Kelengkapan Kelas</div>
+          <div style="font-size:11.5px;color:#a7f3d0;margin-top:2px;" id="monDetailSubtitle">Wali Kelas: -</div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <a id="monDetailOpenFileBtn" href="#" target="_blank" rel="noopener" class="btn-outline" style="padding:6px 12px;font-size:12px;text-decoration:none;">📊 Buka Spreadsheet ↗</a>
+          <button type="button" class="drawer-close" onclick="closeMonDetailModal()">✕</button>
+        </div>
+      </div>
+      <div id="monDetailBody" class="mon-detail-body"></div>
     </div>
   </div>
 
@@ -1941,7 +1993,7 @@
       }
       sel.innerHTML = periods.map(p => {
         const id = p.period_id || p.id;
-        const label = p.title || p.period_name || id;
+        const label = p.label || p.title || p.period_name || id;
         return `<option value="${escapeHtml(id)}">${escapeHtml(label)}</option>`;
       }).join('');
       onSelectMonitoringPeriod(forceRefresh);
@@ -1955,18 +2007,18 @@
       if (cached) {
         CURRENT_MON_DATA = cached.data;
         const mins = Math.max(1, Math.round((Date.now() - cached.ts) / 60000));
-        document.getElementById('monCacheStatus').textContent = 'Menampilkan hasil cache instan (' + mins + ' menit lalu). Klik "Pindai Ulang Drive" jika baru ada unggahan file baru.';
+        document.getElementById('monCacheStatus').textContent = 'Menampilkan hasil cache instan (' + mins + ' menit lalu). Klik "Pindai Ulang Drive" jika baru ada pembaruan.';
         renderMonitoringTable();
         return;
       }
 
-      document.getElementById('monCacheStatus').textContent = 'Sedang memindai folder Google Drive (hanya dilakukan 1x per 30 menit)...';
-      document.getElementById('monitoringBody').innerHTML = '<div class="card loader-box"><div class="spinner"></div>Sedang memindai kelengkapan file di Google Drive...<br><span style="font-size:12px;font-weight:400;">Mohon tunggu ±15–30 detik untuk pemindaian pertama.</span></div>';
+      document.getElementById('monCacheStatus').textContent = 'Sedang memindai folder Google Drive...';
+      document.getElementById('monitoringBody').innerHTML = '<div class="card loader-box"><div class="spinner"></div>Sedang memindai kelengkapan file di Google Drive...<br><span style="font-size:12px;font-weight:400;">Mohon tunggu ±10–25 detik untuk pemindaian pertama.</span></div>';
 
       callBackend('getMonitoringData', { periodId: periodId, forceRefresh: Boolean(forceRefresh) }, (data) => {
         setLocalMonCache_('DATA_' + periodId, data);
         CURRENT_MON_DATA = data;
-        document.getElementById('monCacheStatus').textContent = 'Data terbaru berhasil dipindai dan disimpan di cache browser.';
+        document.getElementById('monCacheStatus').textContent = 'Data terbaru berhasil dipindai (' + (data.lastSyncedAt || 'Baru saja') + '). Klik baris kelas untuk melihat rincian.';
         renderMonitoringTable();
       }, (err) => {
         document.getElementById('monitoringBody').innerHTML = `
@@ -1980,68 +2032,265 @@
     function renderMonitoringTable() {
       const data = CURRENT_MON_DATA;
       if (!data) return;
-      const incompleteOnly = document.getElementById('chkIncompleteOnly').checked;
-      const items = (data.items || data.rows || []).filter(r => {
-        if (!incompleteOnly) return true;
-        const pct = Number(r.percentage ?? r.percent ?? 0);
-        return pct < 100 && String(r.status || '').toUpperCase() !== 'LENGKAP';
-      });
 
+      const viewMode = (document.getElementById('monViewMode') && document.getElementById('monViewMode').value) || 'CLASS';
+      const incompleteOnly = document.getElementById('chkIncompleteOnly').checked;
       const summary = data.summary || {};
+      const periodCat = (data.period && data.period.category) || '';
+      const isTeacherUnit = periodCat === 'AKADEMIK' || periodCat === 'RAPOR_ONLINE' || periodCat === 'ADMINISTRASI_SOAL';
+
       let html = `
         <div class="kpi-grid">
           <div class="kpi-card">
-            <div class="kpi-label">Berkas Rombel / Mapel Tuntas</div>
-            <div class="kpi-value">${summary.completeFiles ?? '-'} / ${summary.totalFiles ?? items.length}</div>
-            <div class="kpi-sub">Dokumen terdeteksi di Drive</div>
+            <div class="kpi-label">Berkas Rombel Tuntas</div>
+            <div class="kpi-value">${summary.completeFiles ?? '-'} / ${summary.totalFiles ?? 0}</div>
+            <div class="kpi-sub">Dokumen kelas terdeteksi di Drive</div>
           </div>
           <div class="kpi-card accent">
             <div class="kpi-label">Perlu Tindak Lanjut</div>
-            <div class="kpi-value">${summary.incompleteFiles ?? items.filter(x => Number(x.percentage || 0) < 100).length} Berkas</div>
+            <div class="kpi-value">${summary.incompleteFiles ?? 0} Berkas</div>
             <div class="kpi-sub">Belum mencapai 100%</div>
           </div>
+          <div class="kpi-card">
+            <div class="kpi-label">${isTeacherUnit ? 'Total Pengisian Guru Mapel' : 'Total Capaian Siswa'}</div>
+            <div class="kpi-value">${summary.completeStudents ?? 0} / ${summary.totalStudents ?? 0}</div>
+            <div class="kpi-sub">${isTeacherUnit ? 'Akumulasi guru mapel seluruh kelas' : 'Akumulasi siswa seluruh kelas'}</div>
+          </div>
         </div>
-        <div class="card">
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Rombel / Berkas</th>
-                  <th>Wali Kelas / PJ</th>
-                  <th>Capaian</th>
-                  <th>Progres</th>
-                  <th>Status</th>
-                  <th>Tindakan</th>
-                </tr>
-              </thead>
-              <tbody>
       `;
 
-      if (!items.length) {
-        html += '<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:24px;">Semua berkas pada filter ini sudah lengkap.</td></tr>';
-      } else {
-        items.forEach(r => {
-          const pct = Math.round(Number(r.percentage ?? r.percent ?? 0));
-          const isDone = pct >= 100 || String(r.status || '').toUpperCase() === 'LENGKAP';
-          const fileUrl = r.url || r.fileUrl || '';
-          html += `
-            <tr>
-              <td>
-                <div style="font-weight:700;">${escapeHtml(r.label || r.className || r.title || '-')}</div>
-                <div style="font-size:11.5px;color:var(--muted);">${escapeHtml(r.fileName || '')}</div>
-              </td>
-              <td>${escapeHtml(r.pic || r.teacherName || '-')}</td>
-              <td><strong>${r.filled ?? '-'}</strong> / ${r.total ?? '-'}</td>
-              <td><strong>${pct}%</strong></td>
-              <td><span class="badge ${isDone ? 'badge-run' : 'badge-wait'}">${isDone ? 'LENGKAP' : 'BELUM LENGKAP'}</span></td>
-              <td>${fileUrl ? `<a href="${escapeHtml(fileUrl)}" target="_blank" rel="noopener" class="btn-outline" style="padding:5px 10px;font-size:12px;text-decoration:none;">Buka File ↗</a>` : '-'}</td>
-            </tr>
-          `;
+      if (viewMode === 'TEACHER') {
+        const teachers = (data.teacherSummary || []).filter(t => {
+          if (!incompleteOnly) return true;
+          return t.status !== 'LENGKAP';
         });
+
+        html += `
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>👩‍🏫 Rekap Kelengkapan Per Guru Mapel / Musyrif Lintas Kelas</h3>
+                <p style="font-size:12px;color:var(--muted);margin-top:2px;">Menampilkan progres setiap guru di seluruh kelas yang diampu.</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Nama Guru / Musyrif</th>
+                    <th>Mata Pelajaran / Tugas</th>
+                    <th>Kelas Diampu</th>
+                    <th>Capaian</th>
+                    <th>Status</th>
+                    <th>Tindakan</th>
+                  </tr>
+                </thead>
+                <tbody>
+        `;
+
+        if (!teachers.length) {
+          html += '<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:24px;">Tidak ada data guru pada filter ini.</td></tr>';
+        } else {
+          teachers.forEach(t => {
+            const isDone = t.status === 'LENGKAP';
+            const pendingHint = (!isDone && t.pendingClasses && t.pendingClasses.length)
+              ? `<div style="font-size:11.5px;color:var(--danger);margin-top:3px;">Kurang: ${escapeHtml(t.pendingClasses.join(', '))}</div>`
+              : '';
+            html += `
+              <tr>
+                <td><div style="font-weight:700;">${escapeHtml(t.teacherName)}</div>${pendingHint}</td>
+                <td>${escapeHtml(t.subjects || '-')}</td>
+                <td><span class="badge badge-wait">${escapeHtml(t.classes || '-')}</span></td>
+                <td><strong>${t.completeItems}</strong> / ${t.totalItems}</td>
+                <td><span class="badge ${isDone ? 'badge-run' : 'badge-delay'}">${isDone ? 'LENGKAP' : 'BELUM LENGKAP'}</span></td>
+                <td>${t.primaryUrl ? `<a href="${escapeHtml(t.primaryUrl)}" target="_blank" rel="noopener" class="btn-outline" style="padding:5px 10px;font-size:12px;text-decoration:none;">Buka File ↗</a>` : '-'}</td>
+              </tr>
+            `;
+          });
+        }
+        html += '</tbody></table></div></div>';
+      } else {
+        const allItems = data.items || data.rows || [];
+        const items = allItems.filter(r => {
+          if (!incompleteOnly) return true;
+          const pct = Number(r.percentage ?? r.percent ?? 0);
+          return pct < 100 && String(r.status || '').toUpperCase() !== 'LENGKAP';
+        });
+
+        html += `
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>🏫 Rekap Kelengkapan Per Kelas</h3>
+                <p style="font-size:12px;color:var(--muted);margin-top:2px;">💡 <strong>Klik baris kelas</strong> untuk melihat daftar lengkap ${isTeacherUnit ? 'guru mapel yang sudah & belum mengisi' : 'siswa yang sudah & belum lengkap'}.</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Rombel / Berkas</th>
+                    <th>Wali Kelas / PJ</th>
+                    <th>${isTeacherUnit ? 'Capaian Guru Mapel' : 'Capaian Siswa'}</th>
+                    <th>Progres</th>
+                    <th>Status</th>
+                    <th style="text-align:right;">Aksi &amp; Rincian</th>
+                  </tr>
+                </thead>
+                <tbody>
+        `;
+
+        if (!items.length) {
+          html += '<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:24px;">Semua berkas pada filter ini sudah lengkap.</td></tr>';
+        } else {
+          items.forEach(r => {
+            const pct = Math.round(Number(r.percentage ?? r.percent ?? 0));
+            const isDone = pct >= 100 || String(r.status || '').toUpperCase() === 'LENGKAP';
+            const fileUrl = r.url || r.fileUrl || '';
+            const unitSuffix = (r.unitType === 'GURU' || isTeacherUnit) ? 'Guru' : 'Siswa';
+            const origIdx = allItems.indexOf(r);
+
+            html += `
+              <tr class="mon-row-clickable" onclick="openMonClassDetail(${origIdx})">
+                <td>
+                  <div style="font-weight:800;color:var(--primary);">${escapeHtml(r.className || r.label || r.title || '-')}</div>
+                  <div style="font-size:11.5px;color:var(--muted);">${escapeHtml(r.fileName || '')}</div>
+                </td>
+                <td>${escapeHtml(r.pic || r.homeroomTeacher || '-')}</td>
+                <td><strong>${r.filled ?? '-'}</strong> / ${r.total ?? '-'} <span style="font-size:11.5px;color:var(--muted);">${unitSuffix}</span></td>
+                <td><strong>${pct}%</strong></td>
+                <td><span class="badge ${isDone ? 'badge-run' : 'badge-wait'}">${isDone ? 'LENGKAP' : 'BELUM LENGKAP'}</span></td>
+                <td style="text-align:right;white-space:nowrap;" onclick="event.stopPropagation()">
+                  <button type="button" class="btn-outline" style="padding:5px 11px;font-size:12px;" onclick="openMonClassDetail(${origIdx})">
+                    👁️ Detail (${r.total ?? 0})
+                  </button>
+                  ${fileUrl ? `<a href="${escapeHtml(fileUrl)}" target="_blank" rel="noopener" class="btn-outline" style="padding:5px 10px;font-size:12px;text-decoration:none;margin-left:4px;">File ↗</a>` : ''}
+                </td>
+              </tr>
+            `;
+          });
+        }
+        html += '</tbody></table></div></div>';
       }
 
-      html += '</tbody></table></div></div>';
       document.getElementById('monitoringBody').innerHTML = html;
+    }
+
+    function openMonClassDetail(itemIndex) {
+      if (!CURRENT_MON_DATA) return;
+      const allItems = CURRENT_MON_DATA.items || CURRENT_MON_DATA.rows || [];
+      const item = allItems[itemIndex];
+      if (!item) return;
+
+      const isGuru = item.unitType === 'GURU' ||
+        (CURRENT_MON_DATA.period && ['AKADEMIK', 'RAPOR_ONLINE', 'ADMINISTRASI_SOAL'].includes(CURRENT_MON_DATA.period.category));
+      const unitWord = isGuru ? 'Guru Mata Pelajaran' : 'Siswa';
+
+      document.getElementById('monDetailTitle').textContent =
+        (item.className || item.fileName || 'Detail Kelas') + ' — ' + (item.subjectName || 'Rincian Kelengkapan');
+      document.getElementById('monDetailSubtitle').textContent =
+        'Wali Kelas / PJ: ' + (item.homeroomTeacher || item.pic || '-') + ' · File: ' + (item.fileName || '-');
+
+      const openBtn = document.getElementById('monDetailOpenFileBtn');
+      if (item.url) {
+        openBtn.href = item.url;
+        openBtn.style.display = 'inline-flex';
+      } else {
+        openBtn.style.display = 'none';
+      }
+
+      const detailList = Array.isArray(item.detailList) ? item.detailList : [];
+      const doneItems = detailList.filter(d => d.isComplete);
+      const pendingItems = detailList.filter(d => !d.isComplete);
+
+      const completeStrings = item.completeDetails || [];
+      const incompleteStrings = item.incompleteDetails || [];
+
+      const totalCount = item.total ?? detailList.length;
+      const doneCount = item.filled ?? (doneItems.length || completeStrings.length);
+      const pendingCount = Math.max(0, totalCount - doneCount);
+
+      let bodyHtml = `
+        <div class="mon-detail-summary">
+          <div class="mon-stat-pill">
+            <div class="lbl">Total ${unitWord}</div>
+            <div class="val">${totalCount}</div>
+          </div>
+          <div class="mon-stat-pill" style="background:#f0fdf4;border-color:#bbf7d0;">
+            <div class="lbl" style="color:#166534;">Sudah Lengkap</div>
+            <div class="val" style="color:#166534;">${doneCount} (${item.percentage ?? 0}%)</div>
+          </div>
+          <div class="mon-stat-pill" style="background:${pendingCount > 0 ? '#fef2f2' : '#f8faf9'};border-color:${pendingCount > 0 ? '#fecaca' : 'var(--border)'};">
+            <div class="lbl" style="color:${pendingCount > 0 ? '#991b1b' : 'var(--muted)'};">Belum Lengkap</div>
+            <div class="val" style="color:${pendingCount > 0 ? '#991b1b' : 'var(--text)'};">${pendingCount}</div>
+          </div>
+        </div>
+      `;
+
+      // 1. Bagian Belum Lengkap (Prioritas Tindak Lanjut)
+      if (pendingItems.length > 0 || incompleteStrings.length > 0) {
+        bodyHtml += `
+          <div>
+            <div class="mon-group-title" style="color:#991b1b;">⚠️ Belum Lengkap / Perlu Tindak Lanjut (${pendingItems.length || incompleteStrings.length})</div>
+            ${pendingItems.length > 0
+              ? pendingItems.map(d => `
+                  <div class="mon-person-row pending">
+                    <div>
+                      <div style="font-weight:800;color:#7f1d1d;">${escapeHtml(d.name)}</div>
+                      <div style="font-size:12px;color:#991b1b;">${escapeHtml(d.label || '')}</div>
+                    </div>
+                    <div style="text-align:right;">
+                      <span class="badge badge-delay">${escapeHtml(d.status || 'BELUM LENGKAP')}</span>
+                      <div style="font-size:11.5px;font-weight:700;color:#991b1b;margin-top:3px;">${escapeHtml(d.progress || '')}</div>
+                    </div>
+                  </div>
+                `).join('')
+              : incompleteStrings.map(txt => `
+                  <div class="mon-person-row pending">
+                    <div style="font-weight:700;color:#7f1d1d;">${escapeHtml(txt)}</div>
+                    <span class="badge badge-delay">BELUM LENGKAP</span>
+                  </div>
+                `).join('')
+            }
+          </div>
+        `;
+      }
+
+      // 2. Bagian Sudah Lengkap
+      bodyHtml += `
+        <div>
+          <div class="mon-group-title" style="color:#166534;">✅ Sudah Lengkap (${doneItems.length || completeStrings.length})</div>
+          ${doneItems.length > 0
+            ? doneItems.map(d => `
+                <div class="mon-person-row done">
+                  <div>
+                    <div style="font-weight:800;color:#14532d;">${escapeHtml(d.name)}</div>
+                    <div style="font-size:12px;color:#166534;">${escapeHtml(d.label || '')}</div>
+                  </div>
+                  <div style="text-align:right;">
+                    <span class="badge badge-run">LENGKAP</span>
+                    <div style="font-size:11.5px;font-weight:700;color:#166534;margin-top:3px;">${escapeHtml(d.progress || '')}</div>
+                  </div>
+                </div>
+              `).join('')
+            : (completeStrings.length > 0
+                ? completeStrings.map(txt => `
+                    <div class="mon-person-row done">
+                      <div style="font-weight:700;color:#14532d;">${escapeHtml(txt)}</div>
+                      <span class="badge badge-run">LENGKAP</span>
+                    </div>
+                  `).join('')
+                : '<p style="font-size:13px;color:var(--muted);">Belum ada data yang berstatus lengkap pada kelas ini.</p>')
+          }
+        </div>
+      `;
+
+      document.getElementById('monDetailBody').innerHTML = bodyHtml;
+      document.getElementById('monDetailModal').classList.add('open');
+    }
+
+    function closeMonDetailModal() {
+      document.getElementById('monDetailModal').classList.remove('open');
     }
 
     /* ================= GRAFIK & RINGKASAN TRY OUT IX ================= */
