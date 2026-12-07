@@ -901,15 +901,17 @@
 
         <div id="loginError" class="alert-error"></div>
 
-        <form id="loginForm" onsubmit="handleLogin(event)">
+        <form id="loginForm" autocomplete="off" onsubmit="handleLogin(event)">
           <div class="form-group">
             <label for="inputNipa">Nomor Induk Pegawai Al-Irsyad (NIPA)</label>
-            <input type="text" id="inputNipa" class="form-control" placeholder="Masukkan NIPA Anda" required autocomplete="username">
+            <input type="text" id="inputNipa" name="spelsyad_nipa_field" class="form-control"
+              placeholder="Masukkan NIPA Anda" required autocomplete="off" spellcheck="false">
           </div>
           <div class="form-group">
             <label for="inputPassword">Password Sekolah</label>
             <div class="input-wrap">
-              <input type="password" id="inputPassword" class="form-control" placeholder="••••••••••••" required autocomplete="current-password">
+              <input type="password" id="inputPassword" name="spelsyad_pass_field" class="form-control"
+                placeholder="••••••••••••" required autocomplete="new-password">
               <button type="button" class="toggle-pass" onclick="togglePassVisibility()">Lihat</button>
             </div>
           </div>
@@ -1382,6 +1384,7 @@
     let LAST_TO_DATA = null;
     let SELECTED_ROMBEL_REVIEW = 'ALL';
     let TREND_SERIES_CACHE = null;
+    let AUTH_REQUEST_SEQ = 0;
 
     // State Rapor STEAM
     let STEAM_DATA = null;
@@ -1390,6 +1393,7 @@
     function getStoredCreds_() {
       if (SESSION_CREDS && SESSION_CREDS.nipa) return SESSION_CREDS;
       try {
+        if (sessionStorage.getItem('SPELSYAD_LOGGED_OUT') === '1') return {};
         const raw = sessionStorage.getItem('SPELSYAD_KURIKULUM_AUTH') || localStorage.getItem('SPELSYAD_KURIKULUM_AUTH');
         if (raw) {
           SESSION_CREDS = JSON.parse(raw);
@@ -1402,16 +1406,38 @@
     function saveStoredCreds_(creds) {
       SESSION_CREDS = creds;
       try {
+        sessionStorage.removeItem('SPELSYAD_LOGGED_OUT');
         const json = JSON.stringify(creds);
         sessionStorage.setItem('SPELSYAD_KURIKULUM_AUTH', json);
         localStorage.setItem('SPELSYAD_KURIKULUM_AUTH', json);
       } catch (e) {}
     }
 
+    function clearLoginInputs_() {
+      const nipaInp = document.getElementById('inputNipa');
+      const passInp = document.getElementById('inputPassword');
+      const errBox = document.getElementById('loginError');
+      const btn = document.getElementById('btnLogin');
+      if (nipaInp) nipaInp.value = '';
+      if (passInp) passInp.value = '';
+      if (errBox) errBox.style.display = 'none';
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = 'Masuk ke Portal Kurikulum →';
+      }
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
+      const justLoggedOut = sessionStorage.getItem('SPELSYAD_LOGGED_OUT') === '1';
+      if (justLoggedOut) {
+        clearLoginInputs_();
+        return;
+      }
       const saved = getStoredCreds_();
       if (saved && saved.nipa && saved.password) {
         loadDashboard(false);
+      } else {
+        clearLoginInputs_();
       }
     });
 
@@ -1804,15 +1830,26 @@
       const errBox = document.getElementById('loginError');
       const btn = document.getElementById('btnLogin');
 
+      if (!nipa || !password) {
+        errBox.textContent = 'Silakan lengkapi NIPA dan Password terlebih dahulu.';
+        errBox.style.display = 'block';
+        return;
+      }
+
       errBox.style.display = 'none';
       btn.disabled = true;
       btn.textContent = 'Memverifikasi...';
 
+      const currentSeq = ++AUTH_REQUEST_SEQ;
+      try { sessionStorage.removeItem('SPELSYAD_LOGGED_OUT'); } catch (err) {}
       SESSION_CREDS = { nipa: nipa, password: password };
+
       loadDashboard(false, () => {
+        if (currentSeq !== AUTH_REQUEST_SEQ) return;
         btn.disabled = false;
         btn.textContent = 'Masuk ke Portal Kurikulum →';
       }, (err) => {
+        if (currentSeq !== AUTH_REQUEST_SEQ) return;
         SESSION_CREDS = null;
         btn.disabled = false;
         btn.textContent = 'Masuk ke Portal Kurikulum →';
@@ -1822,6 +1859,7 @@
     }
 
     function handleLogout() {
+      AUTH_REQUEST_SEQ++;
       SESSION_CREDS = null;
       DASHBOARD_DATA = null;
       TO_INITIALIZED = false;
@@ -1831,9 +1869,16 @@
       try {
         sessionStorage.removeItem('SPELSYAD_KURIKULUM_AUTH');
         localStorage.removeItem('SPELSYAD_KURIKULUM_AUTH');
+        sessionStorage.setItem('SPELSYAD_LOGGED_OUT', '1');
       } catch (e) {}
+      clearLoginInputs_();
       document.getElementById('appShell').style.display = 'none';
       document.getElementById('loginScreen').style.display = 'flex';
+      setTimeout(() => {
+        clearLoginInputs_();
+        const nipaInp = document.getElementById('inputNipa');
+        if (nipaInp) nipaInp.focus();
+      }, 50);
     }
 
     function refreshDashboard() {
@@ -1845,7 +1890,9 @@
     }
 
     function loadDashboard(forceRefresh, onDone, onFail) {
+      const reqSeq = AUTH_REQUEST_SEQ;
       callBackend('getDashboardData', { forceRefresh: forceRefresh }, (data) => {
+        if (reqSeq !== AUTH_REQUEST_SEQ || !SESSION_CREDS) return;
         DASHBOARD_DATA = data;
         saveStoredCreds_(SESSION_CREDS);
 
@@ -1855,6 +1902,7 @@
         renderDashboardUI(data);
         if (onDone) onDone();
       }, (err) => {
+        if (reqSeq !== AUTH_REQUEST_SEQ) return;
         if (onFail) onFail(err);
         else showToast(err.message);
       });
@@ -2066,7 +2114,6 @@
 
     function selectMonRombelPill(rombelKey) {
       SELECTED_MON_ROMBEL = rombelKey;
-      // Jika memilih tab satu kelas spesifik, otomatis buka dropdown rincian kelas tersebut
       if (rombelKey !== 'ALL') {
         EXPANDED_MON_CLASSES[rombelKey] = true;
       }
@@ -2114,7 +2161,6 @@
       const keyword = String((document.getElementById('monSearchInput') && document.getElementById('monSearchInput').value) || '').trim().toLowerCase();
       const statusFilter = (document.getElementById('monStatusFilter') && document.getElementById('monStatusFilter').value) || 'ALL';
 
-      // Render Baris Tab Rombel (mirip Rapor STEAM-Q)
       const tabsWrap = document.getElementById('monClassTabsWrap');
       tabsWrap.innerHTML = `
         <button type="button" class="rombel-pill-tab ${SELECTED_MON_ROMBEL === 'ALL' ? 'active' : ''}" onclick="selectMonRombelPill('ALL')">
@@ -2132,7 +2178,6 @@
         }).join('')}
       `;
 
-      // Filter daftar kelas berdasarkan tab, status, dan pencarian kata kunci
       const filteredItems = allItems.filter((it, idx) => {
         const key = it.fileId || ('row_' + idx);
         const pct = Math.round(Number(it.percentage ?? it.percent ?? 0));
@@ -2190,11 +2235,9 @@
         const isGuru = r.unitType === 'GURU' || isTeacherUnit;
         const unitSuffix = isGuru ? 'Guru' : 'Siswa';
 
-        // Jika ada pencarian nama guru/siswa, otomatis buka dropdown kelas yang cocok
         const isExpanded = Boolean(EXPANDED_MON_CLASSES[rowKey]) || Boolean(keyword);
         const detailList = Array.isArray(r.detailList) ? r.detailList : [];
 
-        // Urutkan agar yang BELUM LENGKAP muncul paling atas di dalam dropdown
         const sortedDetails = detailList.slice().sort((a, b) => {
           if (a.isComplete === b.isComplete) return String(a.name || '').localeCompare(String(b.name || ''));
           return a.isComplete ? 1 : -1;
