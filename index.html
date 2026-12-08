@@ -964,6 +964,7 @@
       <nav class="desktop-nav-pills" aria-label="Navigasi Utama">
         <button type="button" class="nav-pill-btn active" data-view="home" onclick="switchView('home', '🏠 Beranda')">Beranda</button>
         <button type="button" class="nav-pill-btn" data-view="monitoring" onclick="switchView('monitoring', '✅ Monitoring Administrasi')">Monitoring</button>
+        <button type="button" class="nav-pill-btn" data-view="asesmen" onclick="switchView('asesmen', '📝 Administrasi Asesmen')">Asesmen</button>
         <button type="button" class="nav-pill-btn" data-view="steam" onclick="switchView('steam', '🧪 Rapor STEAM Qur\'ani')">Rapor STEAM</button>
         <button type="button" class="nav-pill-btn" data-view="tryout" onclick="switchView('tryout', '📊 Ringkasan & Grafik TO IX')">Try Out IX</button>
         <button type="button" class="nav-pill-btn" data-view="docs" onclick="switchView('docs', '📁 Jadwal & Dokumen')">Dokumen</button>
@@ -999,6 +1000,9 @@
         </button>
         <button type="button" class="drawer-item" data-view="monitoring" onclick="switchView('monitoring', '✅ Monitoring Administrasi')">
           <span class="icon">✅</span> Monitoring Administrasi
+        </button>
+        <button type="button" class="drawer-item" data-view="asesmen" onclick="switchView('asesmen', '📝 Administrasi Asesmen')">
+          <span class="icon">📝</span> Administrasi Asesmen
         </button>
         <button type="button" class="drawer-item" data-view="steam" onclick="switchView('steam', '🧪 Rapor STEAM Qur\'ani')">
           <span class="icon">🧪</span> Rapor STEAM Qur'ani
@@ -1164,6 +1168,79 @@
 
           <div id="monitoringBody">
             <div class="loader-box"><div class="spinner"></div>Memuat daftar periode monitoring...</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2B. ADMINISTRASI ASESMEN (MONITORING & UPLOAD DRIVE OTOMATIS) -->
+      <section id="view-asesmen" class="view-section">
+        <div class="kpi-grid" id="asesmenKpiGrid" style="margin-bottom:18px;">
+          <div class="kpi-card">
+            <div class="kpi-label">Total Penugasan Mapel</div>
+            <div class="kpi-value" id="asmKpiTotal">0</div>
+            <div class="kpi-sub">Target perangkat pada periode aktif</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Lengkap 100%</div>
+            <div class="kpi-value" id="asmKpiComplete" style="color:#059669;">0</div>
+            <div class="kpi-sub">Seluruh dokumen wajib terunggah</div>
+          </div>
+          <div class="kpi-card accent">
+            <div class="kpi-label">Sebagian Terunggah</div>
+            <div class="kpi-value" id="asmKpiPartial">0</div>
+            <div class="kpi-sub">Sudah mulai upload, belum tuntas</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Belum Mengunggah</div>
+            <div class="kpi-value" id="asmKpiEmpty" style="color:var(--danger);">0</div>
+            <div class="kpi-sub">0 dokumen masuk di folder Drive</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>📝 Kelengkapan Perangkat Administrasi Asesmen</h3>
+              <p id="asesmenSubtitle" style="font-size:12.5px;color:var(--muted);margin-top:2px;">Memuat konfigurasi tahun pelajaran &amp; tahap asesmen...</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn-outline" onclick="loadAsesmenData()">🔄 Segarkan</button>
+              <button type="button" class="btn-primary" style="width:auto;padding:9px 16px;font-size:13px;" onclick="openAsesmenUploadModal()">
+                ⬆️ Upload Dokumen Asesmen
+              </button>
+            </div>
+          </div>
+
+          <!-- Filter Tahun Pelajaran, Semester & Search -->
+          <div class="filter-bar" style="margin-bottom:14px;">
+            <div class="form-group" style="margin:0;">
+              <label for="asmTapelSelect">TAHUN PELAJARAN</label>
+              <select id="asmTapelSelect" class="form-control" onchange="loadAsesmenData()"></select>
+            </div>
+            <div class="form-group" style="margin:0;">
+              <label for="asmSemesterSelect">SEMESTER</label>
+              <select id="asmSemesterSelect" class="form-control" onchange="loadAsesmenData(true)"></select>
+            </div>
+            <div class="form-group" style="margin:0;">
+              <label for="asmJenjangFilter">FILTER JENJANG</label>
+              <select id="asmJenjangFilter" class="form-control" onchange="renderAsesmenMatrix()">
+                <option value="ALL">Semua Jenjang (VII - IX)</option>
+                <option value="VII">Kelas VII</option>
+                <option value="VIII">Kelas VIII</option>
+                <option value="IX">Kelas IX</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin:0;">
+              <label for="asmSearchInput">CARI GURU / MAPEL</label>
+              <input type="text" id="asmSearchInput" class="form-control" placeholder="Ketik nama guru atau mapel..." oninput="renderAsesmenMatrix()">
+            </div>
+          </div>
+
+          <!-- Tab Tahap Asesmen: SH1 | STS | SH2 | SAS/SAT -->
+          <div id="asmJenisTabs" class="steam-rombel-tabs"></div>
+
+          <div id="asesmenMatrixBody">
+            <div class="loader-box"><div class="spinner"></div>Memuat matriks perangkat asesmen...</div>
           </div>
         </div>
       </section>
@@ -1389,6 +1466,55 @@
     </div>
   </div>
 
+  <!-- Modal Upload Dokumen Administrasi Asesmen -->
+  <div id="asesmenUploadModal" class="pdf-modal-backdrop" onclick="if(event.target===this) closeAsesmenUploadModal()">
+    <div class="pdf-modal-box" style="max-width:540px;height:auto;max-height:92vh;overflow-y:auto;">
+      <div class="pdf-modal-head">
+        <div style="font-weight:800;font-size:14.5px;">⬆️ Upload Perangkat Administrasi Asesmen</div>
+        <button type="button" class="drawer-close" onclick="closeAsesmenUploadModal()" aria-label="Tutup Modal">✕</button>
+      </div>
+
+      <form id="asesmenUploadForm" onsubmit="submitAsesmenUpload(event)" style="padding:22px 24px;">
+        <div id="asmModalPeriodBanner" style="background:var(--primary-soft);color:var(--primary);padding:10px 14px;border-radius:12px;font-size:12.5px;font-weight:700;margin-bottom:16px;">
+          Periode Aktif: -
+        </div>
+
+        <div class="form-group">
+          <label for="asmUploadTargetSelect">GURU, JENJANG &amp; MATA PELAJARAN</label>
+          <select id="asmUploadTargetSelect" class="form-control" required></select>
+        </div>
+
+        <div class="form-group">
+          <label for="asmUploadDocSelect">JENIS DOKUMEN PERANGKAT</label>
+          <select id="asmUploadDocSelect" class="form-control" required>
+            <option value="KISI-KISI">1. Kisi-Kisi Soal</option>
+            <option value="KARTU-SOAL">2. Kartu Soal</option>
+            <option value="NASKAH-SOAL">3. Naskah Soal Ujian</option>
+            <option value="RUBRIK">4. Rubrik Penilaian &amp; Pedoman Penskoran</option>
+            <option value="TELAAH-SOAL">5. Instrumen Telaah Soal</option>
+            <option value="ANALISIS-BUTIR">6. Analisis Butir Soal</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="asmUploadFileInput">PILIH BERKAS (PDF / DOCX / XLSX · MAKS. 15 MB)</label>
+          <input type="file" id="asmUploadFileInput" class="form-control"
+            accept=".pdf,.doc,.docx,.xls,.xlsx" required style="padding:10px;">
+          <div style="font-size:11.5px;color:var(--muted);margin-top:5px;">
+            Nama file otomatis distandarisasi &amp; disimpan ke folder Drive sesuai Tahun Pelajaran, Semester, dan Jenis Asesmen.
+          </div>
+        </div>
+
+        <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:20px;">
+          <button type="button" class="btn-outline" onclick="closeAsesmenUploadModal()">Batal</button>
+          <button type="submit" id="btnSubmitAsesmen" class="btn-primary" style="width:auto;padding:11px 20px;">
+            🚀 Unggah ke Google Drive
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <div id="toastBanner" role="status" aria-live="polite"></div>
 
   <script>
@@ -1506,6 +1632,7 @@
       if (labelText) document.getElementById('activePageBadge').textContent = labelText;
 
       if (viewId === 'monitoring') loadMonitoring(false);
+      if (viewId === 'asesmen') loadAsesmenData();
       if (viewId === 'steam' && !STEAM_DATA) loadSteamStudents(false);
       if (viewId === 'tryout' && !TO_INITIALIZED) {
         TO_INITIALIZED = true;
@@ -2659,6 +2786,253 @@
         showToast('Status seluruh agenda berhasil disinkronkan!');
         refreshDashboard();
       });
+    }
+
+    /* ================= ADMINISTRASI ASESMEN (MONITORING & UPLOAD) ================= */
+    let ASESMEN_DATA = null;
+    let SELECTED_ASM_JENIS = '';
+
+    const ASESMEN_DOC_LABELS = {
+      'KISI-KISI': 'Kisi-Kisi',
+      'KARTU-SOAL': 'Kartu Soal',
+      'NASKAH-SOAL': 'Naskah Soal',
+      'RUBRIK': 'Rubrik',
+      'TELAAH-SOAL': 'Telaah',
+      'ANALISIS-BUTIR': 'Analisis'
+    };
+
+    function loadAsesmenData(resetJenis) {
+      const tapel = document.getElementById('asmTapelSelect').value || '';
+      const semester = document.getElementById('asmSemesterSelect').value || '';
+      const jenis = resetJenis ? '' : (SELECTED_ASM_JENIS || '');
+
+      document.getElementById('asesmenMatrixBody').innerHTML =
+        '<div class="loader-box"><div class="spinner"></div>Memuat data kelengkapan perangkat asesmen...</div>';
+
+      callBackend('getDashboardAsesmenData', { tapel: tapel, semester: semester, jenis: jenis }, (data) => {
+        ASESMEN_DATA = data;
+        const f = data.filters || {};
+        SELECTED_ASM_JENIS = f.activeJenis || '';
+
+        const tapelSel = document.getElementById('asmTapelSelect');
+        tapelSel.innerHTML = (f.listTapel || []).map(t =>
+          `<option value="${escapeHtml(t.kode)}" ${t.kode === f.activeTapel ? 'selected' : ''}>${escapeHtml(t.label)}</option>`
+        ).join('');
+
+        const semSel = document.getElementById('asmSemesterSelect');
+        semSel.innerHTML = (f.listSemester || []).map(s =>
+          `<option value="${escapeHtml(s.kode)}" ${s.kode === f.activeSemester ? 'selected' : ''}>${escapeHtml(s.label)}</option>`
+        ).join('');
+
+        const jenisTabs = document.getElementById('asmJenisTabs');
+        jenisTabs.innerHTML = (f.listJenis || []).map(j => {
+          const active = j.kode === f.activeJenis;
+          return `<button type="button" class="rombel-pill-tab ${active ? 'active' : ''}"
+            onclick="selectAsesmenJenis('${escapeHtml(j.kode)}')">${escapeHtml(j.label)}</button>`;
+        }).join('');
+
+        const activeJenisObj = (f.listJenis || []).find(j => j.kode === f.activeJenis);
+        document.getElementById('asesmenSubtitle').textContent =
+          `Tahun Pelajaran ${f.activeTapel || '-'} · Semester ${f.activeSemester || '-'} · Tahap: ${activeJenisObj ? activeJenisObj.label : f.activeJenis}`;
+
+        renderAsesmenMatrix();
+      }, (err) => {
+        document.getElementById('asesmenMatrixBody').innerHTML = `
+          <div style="text-align:center;padding:24px;">
+            <p style="color:var(--danger);font-weight:700;margin-bottom:10px;">${escapeHtml(err.message)}</p>
+            <button type="button" class="btn-outline" onclick="loadAsesmenData()">🔄 Coba Muat Ulang</button>
+          </div>`;
+      });
+    }
+
+    function selectAsesmenJenis(kodeJenis) {
+      SELECTED_ASM_JENIS = kodeJenis;
+      loadAsesmenData(false);
+    }
+
+    function renderAsesmenMatrix() {
+      if (!ASESMEN_DATA) return;
+      const allRows = ASESMEN_DATA.matrix || [];
+      const jenjangFilter = document.getElementById('asmJenjangFilter').value || 'ALL';
+      const keyword = String(document.getElementById('asmSearchInput').value || '').trim().toLowerCase();
+
+      // Hitung KPI keseluruhan pada periode aktif
+      const total = allRows.length;
+      const complete = allRows.filter(r => r.jumlahAda >= r.totalWajib && r.totalWajib > 0).length;
+      const empty = allRows.filter(r => r.jumlahAda === 0).length;
+      const partial = Math.max(0, total - complete - empty);
+
+      document.getElementById('asmKpiTotal').textContent = total;
+      document.getElementById('asmKpiComplete').textContent = complete;
+      document.getElementById('asmKpiPartial').textContent = partial;
+      document.getElementById('asmKpiEmpty').textContent = empty;
+
+      const filtered = allRows.filter(r => {
+        if (jenjangFilter !== 'ALL' && r.jenjang !== jenjangFilter) return false;
+        if (keyword && !`${r.namaGuru} ${r.mapel} ${r.nipa}`.toLowerCase().includes(keyword)) return false;
+        return true;
+      });
+
+      const bodyEl = document.getElementById('asesmenMatrixBody');
+      if (!filtered.length) {
+        bodyEl.innerHTML = '<p style="color:var(--muted);padding:16px 0;">Tidak ada data penugasan mapel yang sesuai dengan filter.</p>';
+        return;
+      }
+
+      const docCols = ['KISI-KISI', 'KARTU-SOAL', 'NASKAH-SOAL', 'RUBRIK', 'TELAAH-SOAL', 'ANALISIS-BUTIR'];
+
+      bodyEl.innerHTML = `
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:42px;">No</th>
+                <th>Guru &amp; Mata Pelajaran</th>
+                ${docCols.map(c => `<th style="text-align:center;">${ASESMEN_DOC_LABELS[c]}</th>`).join('')}
+                <th style="width:155px;">Progres</th>
+                <th style="width:130px;text-align:right;">Folder Drive</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${filtered.map((r, idx) => {
+                const rowIdx = allRows.indexOf(r);
+                return `
+                  <tr>
+                    <td>${idx + 1}</td>
+                    <td>
+                      <div style="font-weight:800;color:var(--text);">${escapeHtml(r.namaGuru)}</div>
+                      <div style="font-size:12px;color:var(--primary);font-weight:700;">Kelas ${escapeHtml(r.jenjang)} · ${escapeHtml(r.mapel)}</div>
+                    </td>
+                    ${docCols.map(kode => {
+                      const isRequired = (r.wajibList || []).includes(kode);
+                      if (!isRequired) {
+                        return `<td style="text-align:center;color:var(--muted);font-size:11px;">-</td>`;
+                      }
+                      const fileInfo = r.docs && r.docs[kode];
+                      if (fileInfo) {
+                        return `
+                          <td style="text-align:center;">
+                            <a href="${escapeHtml(fileInfo.fileUrl)}" target="_blank" rel="noopener"
+                              title="Buka ${escapeHtml(fileInfo.fileName)}"
+                              style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;background:#dcfce7;color:#166534;font-weight:800;text-decoration:none;">
+                              ✓
+                            </a>
+                          </td>`;
+                      }
+                      return `
+                        <td style="text-align:center;">
+                          <button type="button" title="Klik untuk upload ${ASESMEN_DOC_LABELS[kode]}"
+                            onclick="openAsesmenUploadModal(${rowIdx}, '${kode}')"
+                            style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;background:#fee2e2;color:#991b1b;border:none;font-weight:800;cursor:pointer;">
+                            ✕
+                          </button>
+                        </td>`;
+                    }).join('')}
+                    <td>${renderProgressBarHtml_(r.persen)}</td>
+                    <td style="text-align:right;white-space:nowrap;">
+                      ${r.folderUrl
+                        ? `<a href="${escapeHtml(r.folderUrl)}" target="_blank" rel="noopener" class="btn-outline" style="padding:6px 11px;font-size:12px;text-decoration:none;">📂 Drive ↗</a>`
+                        : `<button type="button" class="btn-outline" style="padding:6px 11px;font-size:12px;" onclick="openAsesmenUploadModal(${rowIdx})">⬆️ Upload</button>`
+                      }
+                    </td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function openAsesmenUploadModal(matrixIndex, defaultDocCode) {
+      if (!ASESMEN_DATA || !ASESMEN_DATA.matrix || !ASESMEN_DATA.matrix.length) {
+        showToast('Daftar penugasan mapel pada tahun pelajaran ini masih kosong.', true);
+        return;
+      }
+
+      const f = ASESMEN_DATA.filters || {};
+      document.getElementById('asmModalPeriodBanner').textContent =
+        `Periode Tujuan: TP ${f.activeTapel} · Semester ${f.activeSemester} · ${f.activeJenis}`;
+
+      const targetSel = document.getElementById('asmUploadTargetSelect');
+      targetSel.innerHTML = ASESMEN_DATA.matrix.map((m, idx) =>
+        `<option value="${idx}">Kelas ${escapeHtml(m.jenjang)} — ${escapeHtml(m.mapel)} (${escapeHtml(m.namaGuru)})</option>`
+      ).join('');
+
+      if (typeof matrixIndex === 'number' && matrixIndex >= 0) {
+        targetSel.value = String(matrixIndex);
+      }
+      if (defaultDocCode) {
+        document.getElementById('asmUploadDocSelect').value = defaultDocCode;
+      }
+
+      document.getElementById('asmUploadFileInput').value = '';
+      document.getElementById('asesmenUploadModal').classList.add('open');
+    }
+
+    function closeAsesmenUploadModal() {
+      document.getElementById('asesmenUploadModal').classList.remove('open');
+    }
+
+    function submitAsesmenUpload(e) {
+      e.preventDefault();
+      if (!ASESMEN_DATA) return;
+
+      const fileInput = document.getElementById('asmUploadFileInput');
+      const file = fileInput.files && fileInput.files[0];
+      if (!file) {
+        showToast('Silakan pilih berkas terlebih dahulu.', true);
+        return;
+      }
+      if (file.size > 15 * 1024 * 1024) {
+        showToast('Ukuran file melebihi batas 15 MB. Silakan kompres file terlebih dahulu.', true);
+        return;
+      }
+
+      const idx = Number(document.getElementById('asmUploadTargetSelect').value);
+      const targetItem = ASESMEN_DATA.matrix[idx];
+      const kodeDokumen = document.getElementById('asmUploadDocSelect').value;
+      const f = ASESMEN_DATA.filters || {};
+
+      const btn = document.getElementById('btnSubmitAsesmen');
+      btn.disabled = true;
+      btn.textContent = 'Mengunggah ke Drive...';
+
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        const base64Data = String(ev.target.result || '').split(',')[1] || '';
+        const payload = {
+          tahunPelajaran: f.activeTapel,
+          semester: f.activeSemester,
+          jenisAsesmen: f.activeJenis,
+          nipa: targetItem.nipa,
+          namaGuru: targetItem.namaGuru,
+          jenjang: targetItem.jenjang,
+          mapel: targetItem.mapel,
+          kodeDokumen: kodeDokumen,
+          originalFileName: file.name,
+          mimeType: file.type || 'application/octet-stream',
+          base64Data: base64Data
+        };
+
+        callBackend('uploadDokumenAsesmen', { payload: payload }, (res) => {
+          btn.disabled = false;
+          btn.textContent = '🚀 Unggah ke Google Drive';
+          closeAsesmenUploadModal();
+          showToast('Berhasil diunggah & dinamai: ' + res.fileName);
+          loadAsesmenData(false);
+        }, (err) => {
+          btn.disabled = false;
+          btn.textContent = '🚀 Unggah ke Google Drive';
+          showToast(err.message || 'Gagal mengunggah dokumen asesmen.', true);
+        }, 65000);
+      };
+      reader.onerror = function() {
+        btn.disabled = false;
+        btn.textContent = '🚀 Unggah ke Google Drive';
+        showToast('Gagal membaca file dari perangkat Anda.', true);
+      };
+      reader.readAsDataURL(file);
     }
 
     function escapeHtml(str) {
