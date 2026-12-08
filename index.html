@@ -1687,6 +1687,7 @@
     }
 
     /* ================= BUKA APLIKASI TERINTEGRASI DENGAN ONE-TIME SSO TOKEN ================= */
+    /* ================= BUKA APLIKASI TERINTEGRASI (AUTO-LOGIN MODE GURU) ================= */
     function openIntegratedApp(targetApp) {
       if (targetApp === 'dispendik') {
         showToast('Membuka Portal Rapor Dispendik Kota Surabaya...');
@@ -1695,19 +1696,42 @@
       }
 
       const appLabel = targetApp === 'siaptka' ? 'SIAP TKA' : 'ATSAR';
-      showToast('Menyiapkan sesi SSO aman untuk ' + appLabel + '...');
+      const fallbackBaseUrl = targetApp === 'siaptka'
+        ? 'https://siaptkaspelsyad.ypas.web.id/'
+        : 'https://atsar-smpalirsyad.ypas.web.id/';
 
+      const nipaGuru = (DASHBOARD_DATA && DASHBOARD_DATA.user && DASHBOARD_DATA.user.nipa)
+        ? String(DASHBOARD_DATA.user.nipa).trim()
+        : 'KURIKULUM';
+
+      showToast('Menyiapkan sesi Mode Guru untuk ' + appLabel + '...');
       const popupTab = window.open('about:blank', '_blank');
 
       callBackend('createSsoToken', { targetApp: targetApp }, (res) => {
-        if (popupTab && !popupTab.closed) {
-          popupTab.location.href = res.redirectUrl;
-        } else {
-          window.open(res.redirectUrl, '_blank', 'noopener');
+        const targetUrl = new URL((res && res.redirectUrl) ? res.redirectUrl : fallbackBaseUrl);
+        targetUrl.searchParams.set('from', 'kurikulum');
+        targetUrl.searchParams.set('role', 'guru');
+        if (targetApp === 'atsar' && !targetUrl.searchParams.get('nipa')) {
+          targetUrl.searchParams.set('nipa', nipaGuru);
         }
-      }, (err) => {
-        if (popupTab && !popupTab.closed) popupTab.close();
-        showToast('Gagal membuat sesi SSO: ' + err.message, true);
+
+        if (popupTab && !popupTab.closed) {
+          popupTab.location.href = targetUrl.toString();
+        } else {
+          window.open(targetUrl.toString(), '_blank', 'noopener');
+        }
+      }, () => {
+        // Fallback langsung memakai parameter ?from=kurikulum&role=guru
+        const directUrl = new URL(fallbackBaseUrl);
+        directUrl.searchParams.set('from', 'kurikulum');
+        directUrl.searchParams.set('role', 'guru');
+        if (targetApp === 'atsar') directUrl.searchParams.set('nipa', nipaGuru);
+
+        if (popupTab && !popupTab.closed) {
+          popupTab.location.href = directUrl.toString();
+        } else {
+          window.open(directUrl.toString(), '_blank', 'noopener');
+        }
       });
     }
 
