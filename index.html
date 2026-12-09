@@ -1281,6 +1281,42 @@
           </div>
         </div>
       </section>
+       
+       <!-- 3B. RAPOR AGAMA: PAI, BAHASA ARAB & PAB (GENERATE & UNDUH PDF PER SISWA) -->
+      <section id="view-agama" class="view-section">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 id="agamaHeaderTitle">🕌 Pembuatan &amp; Unduhan Rapor Agama (PAI, B. Arab &amp; PAB)</h3>
+              <p id="agamaSourceInfo" style="font-size:12.5px;color:var(--muted);margin-top:2px;">Menghubungkan ke folder aktif RAPOR_AGAMA...</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <a id="agamaOpenSheetBtn" href="#" target="_blank" rel="noopener" class="btn-outline" style="text-decoration:none;display:none;">📊 Buka Folder Rapor Agama ↗</a>
+              <button type="button" class="btn-outline" onclick="loadAgamaStudents(true)">🔄 Muat Ulang Data Siswa</button>
+            </div>
+          </div>
+
+          <div class="filter-bar" style="margin-bottom:16px;">
+            <div class="form-group" style="margin:0;">
+              <label for="agamaSearchInput">CARI NAMA SISWA ATAU NISN</label>
+              <input type="text" id="agamaSearchInput" class="form-control" placeholder="Ketik nama siswa atau NISN..." oninput="renderAgamaStudentCards()">
+            </div>
+            <div class="form-group" style="margin:0;">
+              <label for="agamaStatusFilter">STATUS KELENGKAPAN</label>
+              <select id="agamaStatusFilter" class="form-control" onchange="renderAgamaStudentCards()">
+                <option value="ALL">Semua Siswa</option>
+                <option value="COMPLETE">Lengkap (Siap Cetak)</option>
+                <option value="INCOMPLETE">Belum Lengkap</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="agamaRombelTabs" class="steam-rombel-tabs"></div>
+          <div id="agamaStudentsContainer">
+            <div class="loader-box"><div class="spinner"></div>Memuat data siswa dari DKN &amp; Monitoring...</div>
+          </div>
+        </div>
+      </section>
 
       <!-- 4. RINGKASAN & GRAFIK TRY OUT IX -->
       <section id="view-tryout" class="view-section">
@@ -1534,6 +1570,8 @@
     // State Rapor STEAM
     let STEAM_DATA = null;
     let SELECTED_STEAM_ROMBEL = 'ALL';
+    let AGAMA_DATA = null;
+    let SELECTED_AGAMA_ROMBEL = 'ALL';
 
     function getStoredSessionToken_() {
       if (SESSION_TOKEN) return SESSION_TOKEN;
@@ -1634,6 +1672,7 @@
       if (viewId === 'monitoring') loadMonitoring(false);
       if (viewId === 'asesmen') loadAsesmenData();
       if (viewId === 'steam' && !STEAM_DATA) loadSteamStudents(false);
+      if (viewId === 'agama' && !AGAMA_DATA) loadAgamaStudents(false);
       if (viewId === 'tryout' && !TO_INITIALIZED) {
         TO_INITIALIZED = true;
         loadTryoutAnalytics();
@@ -1770,6 +1809,7 @@
       TO_INITIALIZED = false;
       STEAM_DATA = null;
       LAST_TO_DATA = null;
+      AGAMA_DATA = null;
 
       try {
         sessionStorage.removeItem('SPELSYAD_KURIKULUM_TOKEN');
@@ -1792,6 +1832,7 @@
       clearLocalMonCache_();
       TO_INITIALIZED = false;
       STEAM_DATA = null;
+      AGAMA_DATA = null;
       loadDashboard(true);
     }
 
@@ -3043,6 +3084,173 @@
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#39;');
     }
+
+    /* ================= RAPOR AGAMA (PAI, B. ARAB & PAB) ================= */
+    function loadAgamaStudents(forceRefresh) {
+      if (forceRefresh) AGAMA_DATA = null;
+      const container = document.getElementById('agamaStudentsContainer');
+      container.innerHTML = '<div class="loader-box"><div class="spinner"></div>Memuat daftar siswa dari DKN &amp; Monitoring...</div>';
+
+      callBackend('getAgamaStudents', { forceRefresh: Boolean(forceRefresh) }, (data) => {
+        AGAMA_DATA = data;
+        const meta = data.meta || {};
+        document.getElementById('agamaHeaderTitle').textContent = '🕌 ' + (meta.linkTitle || 'Rapor Agama (PAI, B. Arab & PAB)');
+        document.getElementById('agamaSourceInfo').textContent =
+          'Sumber Aktif: ' + (meta.linkTitle || 'RAPOR AGAMA') +
+          ' · Periode/TP: ' + (meta.period || meta.academicYear || '-') +
+          ' (' + (data.students ? data.students.length : 0) + ' siswa)';
+
+        const sheetBtn = document.getElementById('agamaOpenSheetBtn');
+        if (meta.url) {
+          sheetBtn.href = meta.url;
+          sheetBtn.style.display = 'inline-flex';
+        }
+
+        const rombels = data.rombels || [];
+        document.getElementById('agamaRombelTabs').innerHTML = `
+          <button type="button" class="${SELECTED_AGAMA_ROMBEL === 'ALL' ? 'btn-primary' : 'btn-outline'}"
+            style="width:auto;padding:7px 14px;font-size:12.5px;" onclick="selectAgamaRombel('ALL')">
+            Semua Kelas (${data.students.length})
+          </button>
+          ${rombels.map(r => {
+            const cnt = data.students.filter(s => s.rombel === r).length;
+            const active = SELECTED_AGAMA_ROMBEL === r;
+            return `<button type="button" class="${active ? 'btn-primary' : 'btn-outline'}"
+              style="width:auto;padding:7px 14px;font-size:12.5px;" onclick="selectAgamaRombel('${escapeHtml(r)}')">
+              Kelas ${escapeHtml(r)} (${cnt})
+            </button>`;
+          }).join('')}
+        `;
+
+        renderAgamaStudentCards();
+      }, (err) => {
+        container.innerHTML = `
+          <div style="text-align:center;padding:24px;">
+            <p style="color:var(--danger);font-weight:700;margin-bottom:10px;">${escapeHtml(err.message)}</p>
+            <button type="button" class="btn-outline" onclick="loadAgamaStudents(true)">🔄 Coba Muat Ulang</button>
+          </div>`;
+      }, 50000);
+    }
+
+    function selectAgamaRombel(rombel) {
+      SELECTED_AGAMA_ROMBEL = rombel;
+      if (!AGAMA_DATA) return;
+      const rombels = AGAMA_DATA.rombels || [];
+      document.getElementById('agamaRombelTabs').innerHTML = `
+        <button type="button" class="${SELECTED_AGAMA_ROMBEL === 'ALL' ? 'btn-primary' : 'btn-outline'}"
+          style="width:auto;padding:7px 14px;font-size:12.5px;" onclick="selectAgamaRombel('ALL')">
+          Semua Kelas (${AGAMA_DATA.students.length})
+        </button>
+        ${rombels.map(r => {
+          const cnt = AGAMA_DATA.students.filter(s => s.rombel === r).length;
+          const active = SELECTED_AGAMA_ROMBEL === r;
+          return `<button type="button" class="${active ? 'btn-primary' : 'btn-outline'}"
+            style="width:auto;padding:7px 14px;font-size:12.5px;" onclick="selectAgamaRombel('${escapeHtml(r)}')">
+            Kelas ${escapeHtml(r)} (${cnt})
+          </button>`;
+        }).join('')}
+      `;
+      renderAgamaStudentCards();
+    }
+
+    function renderAgamaStudentCards() {
+      const container = document.getElementById('agamaStudentsContainer');
+      if (!AGAMA_DATA || !AGAMA_DATA.students) return;
+
+      const keyword = String(document.getElementById('agamaSearchInput').value || '').trim().toLowerCase();
+      const statusFilter = document.getElementById('agamaStatusFilter').value;
+      const activeRombel = keyword ? 'ALL' : SELECTED_AGAMA_ROMBEL;
+
+      const filtered = AGAMA_DATA.students.filter(s => {
+        if (activeRombel && activeRombel !== 'ALL' && s.rombel !== activeRombel) return false;
+        if (statusFilter === 'COMPLETE' && !s.isComplete) return false;
+        if (statusFilter === 'INCOMPLETE' && s.isComplete) return false;
+        if (keyword && !s.nama.toLowerCase().includes(keyword) && !s.nis.toLowerCase().includes(keyword)) return false;
+        return true;
+      });
+
+      if (!filtered.length) {
+        container.innerHTML = '<p style="color:var(--muted);font-size:13.5px;padding:16px 0;">Tidak ada siswa pada kelas/filter ini.</p>';
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:48px;">Absen</th>
+                <th style="width:110px;">NISN</th>
+                <th>Nama Siswa</th>
+                <th style="width:85px;">Kelas</th>
+                <th style="width:180px;">Status Nilai</th>
+                <th style="width:210px;text-align:right;">Aksi Rapor PDF</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${filtered.map(s => `
+                <tr>
+                  <td>${s.absen}</td>
+                  <td><code style="font-size:12px;">${escapeHtml(s.nis)}</code></td>
+                  <td style="font-weight:700;">${escapeHtml(s.nama)}</td>
+                  <td><span class="badge">${escapeHtml(s.rombel)}</span></td>
+                  <td>
+                    <span class="badge" style="${s.isComplete ? 'background:#dcfce7;color:#166534;' : 'background:#fef3c7;color:#92400e;'}">
+                      ${escapeHtml(s.rekapStatus)}
+                    </span>
+                  </td>
+                  <td style="text-align:right;white-space:nowrap;">
+                    <button type="button" class="btn-outline" style="padding:5px 10px;font-size:12px;margin-right:4px;"
+                      onclick="downloadAgamaPdf(${s.absen}, '${escapeHtml(s.nis)}', '${escapeHtml(s.nama)}', '${escapeHtml(s.rombel)}', '${escapeHtml(s.spreadsheetId)}', true)">
+                      👁️ Pratinjau
+                    </button>
+                    <button type="button" class="btn-primary" style="width:auto;padding:5px 11px;font-size:12px;"
+                      onclick="downloadAgamaPdf(${s.absen}, '${escapeHtml(s.nis)}', '${escapeHtml(s.nama)}', '${escapeHtml(s.rombel)}', '${escapeHtml(s.spreadsheetId)}', false)">
+                      📥 PDF
+                    </button>
+                  </td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function downloadAgamaPdf(absen, nis, nama, rombel, spreadsheetId, isPreview) {
+      showToast((isPreview ? 'Menyiapkan pratinjau' : 'Mengunduh') + ' Rapor Agama ' + nama + '...');
+      callBackend('generateAgamaReportPdf', {
+        payload: { absen: absen, nis: nis, nama: nama, rombel: rombel, spreadsheetId: spreadsheetId }
+      }, (res) => {
+        const byteChars = atob(res.base64);
+        const byteNums = new Array(byteChars.length);
+        for (let i = 0; i < byteChars.length; i++) {
+          byteNums[i] = byteChars.charCodeAt(i);
+        }
+        const blob = new Blob([new Uint8Array(byteNums)], { type: 'application/pdf' });
+        const blobUrl = URL.createObjectURL(blob);
+
+        if (isPreview) {
+          document.getElementById('pdfModalTitle').textContent = 'Pratinjau Rapor Agama (Folio 1 Hal) — ' + nama + ' (' + rombel + ')';
+          const dlBtn = document.getElementById('pdfModalDownloadBtn');
+          dlBtn.href = blobUrl;
+          dlBtn.download = res.fileName;
+          document.getElementById('pdfModalFrame').src = blobUrl;
+          document.getElementById('pdfPreviewModal').classList.add('open');
+        } else {
+          const a = document.createElement('a');
+          a.href = blobUrl;
+          a.download = res.fileName;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          showToast('Berhasil mengunduh ' + res.fileName);
+        }
+      }, (err) => {
+        showToast('Gagal membuat PDF Rapor Agama: ' + (err.message || err), true);
+      }, 60000);
+    }
+
   </script>
 </body>
 </html>
