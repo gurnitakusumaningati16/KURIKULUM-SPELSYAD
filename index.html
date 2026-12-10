@@ -3192,7 +3192,9 @@
               </tr>
             </thead>
             <tbody>
-              ${filtered.map(s => `
+              ${filtered.map(s => {
+                const origIdx = AGAMA_DATA.students.indexOf(s);
+                return `
                 <tr>
                   <td>${s.absen}</td>
                   <td><code style="font-size:12px;">${escapeHtml(s.nis)}</code></td>
@@ -3205,54 +3207,27 @@
                   </td>
                   <td style="text-align:right;white-space:nowrap;">
                     <button type="button" class="btn-outline" style="padding:5px 10px;font-size:12px;margin-right:4px;"
-                      onclick="downloadAgamaPdf(${s.absen}, '${escapeHtml(s.nis)}', '${escapeHtml(s.nama)}', '${escapeHtml(s.rombel)}', '${escapeHtml(s.spreadsheetId)}', true)">
+                      onclick="downloadAgamaPdfByIndex(${origIdx}, true)">
                       👁️ Pratinjau
                     </button>
                     <button type="button" class="btn-primary" style="width:auto;padding:5px 11px;font-size:12px;"
-                      onclick="downloadAgamaPdf(${s.absen}, '${escapeHtml(s.nis)}', '${escapeHtml(s.nama)}', '${escapeHtml(s.rombel)}', '${escapeHtml(s.spreadsheetId)}', false)">
+                      onclick="downloadAgamaPdfByIndex(${origIdx}, false)">
                       📥 PDF
                     </button>
                   </td>
                 </tr>
-              `).join('')}
+              `;
+              }).join('')}
             </tbody>
           </table>
         </div>
       `;
     }
 
-    function downloadAgamaPdf(absen, nis, nama, rombel, spreadsheetId, isPreview) {
-      showToast((isPreview ? 'Menyiapkan pratinjau' : 'Mengunduh') + ' Rapor Agama ' + nama + '...');
-      callBackend('generateAgamaReportPdf', {
-        payload: { absen: absen, nis: nis, nama: nama, rombel: rombel, spreadsheetId: spreadsheetId }
-      }, (res) => {
-        const byteChars = atob(res.base64);
-        const byteNums = new Array(byteChars.length);
-        for (let i = 0; i < byteChars.length; i++) {
-          byteNums[i] = byteChars.charCodeAt(i);
-        }
-        const blob = new Blob([new Uint8Array(byteNums)], { type: 'application/pdf' });
-        const blobUrl = URL.createObjectURL(blob);
-
-        if (isPreview) {
-          document.getElementById('pdfModalTitle').textContent = 'Pratinjau Rapor Agama (Folio 1 Hal) — ' + nama + ' (' + rombel + ')';
-          const dlBtn = document.getElementById('pdfModalDownloadBtn');
-          dlBtn.href = blobUrl;
-          dlBtn.download = res.fileName;
-          document.getElementById('pdfModalFrame').src = blobUrl;
-          document.getElementById('pdfPreviewModal').classList.add('open');
-        } else {
-          const a = document.createElement('a');
-          a.href = blobUrl;
-          a.download = res.fileName;
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-          showToast('Berhasil mengunduh ' + res.fileName);
-        }
-      }, (err) => {
-        showToast('Gagal membuat PDF Rapor Agama: ' + (err.message || err), true);
-      }, 60000);
+    function downloadAgamaPdfByIndex(studentIdx, isPreview) {
+      if (!AGAMA_DATA || !AGAMA_DATA.students || !AGAMA_DATA.students[studentIdx]) return;
+      const s = AGAMA_DATA.students[studentIdx];
+      downloadAgamaPdf(s.absen, s.nis, s.nama, s.rombel, s.spreadsheetId, isPreview);
     }
 
   </script>
