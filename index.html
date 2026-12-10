@@ -2178,6 +2178,45 @@
       requestSteamPdf(s.nis, s.nama, s.rombel, s.spreadsheetId || '', isPreview);
     }
 
+    function requestSteamPdf(nis, nama, rombel, spreadsheetId, isPreview) {
+      showToast((isPreview ? 'Menyiapkan pratinjau' : 'Membuat PDF') + ' Rapor STEAM ' + nama + '...');
+      callBackend('generateSteamReportPdf', {
+        payload: {
+          nis: nis,
+          nama: nama,
+          rombel: rombel,
+          spreadsheetId: spreadsheetId || ''
+        }
+      }, (res) => {
+        const byteChars = atob(res.base64);
+        const byteNums = new Array(byteChars.length);
+        for (let i = 0; i < byteChars.length; i++) {
+          byteNums[i] = byteChars.charCodeAt(i);
+        }
+        const blob = new Blob([new Uint8Array(byteNums)], { type: 'application/pdf' });
+        const blobUrl = URL.createObjectURL(blob);
+
+        if (isPreview) {
+          document.getElementById('pdfModalTitle').textContent = 'Pratinjau Rapor STEAM — ' + nama + ' (' + rombel + ')';
+          const dlBtn = document.getElementById('pdfModalDownloadBtn');
+          dlBtn.href = blobUrl;
+          dlBtn.download = res.fileName;
+          document.getElementById('pdfModalFrame').src = blobUrl;
+          document.getElementById('pdfPreviewModal').classList.add('open');
+        } else {
+          const a = document.createElement('a');
+          a.href = blobUrl;
+          a.download = res.fileName;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          showToast('Berhasil mengunduh ' + res.fileName);
+        }
+      }, (err) => {
+        showToast('Gagal membuat PDF Rapor STEAM: ' + (err.message || err), true);
+      }, 65000);
+    }
+
     function closePdfModal() {
       document.getElementById('pdfPreviewModal').classList.remove('open');
       document.getElementById('pdfModalFrame').src = 'about:blank';
