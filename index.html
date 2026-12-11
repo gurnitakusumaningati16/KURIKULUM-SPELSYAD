@@ -1927,19 +1927,38 @@
         evContainer.innerHTML = '<p style="color:var(--muted);font-size:13.5px;">Tidak ada agenda aktif saat ini.</p>';
       } else {
         evContainer.innerHTML = activeEvents.map((ev, idx) => {
-          const st = String(ev.completion_status || '');
+          const rawStart = String(ev.start_date || '').trim();
+          const rawEnd = String(ev.end_date || '').trim();
+
+          // Parse tanggal ke waktu lokal WIB agar tidak bergeser ke jam 15:00 UTC
+          const startDateObj = parseLocalEventDate_(rawStart, false);
+          const endDateObj = parseLocalEventDate_(rawEnd, true);
+
+          const startStr = startDateObj ? formatDateId_(startDateObj) : '-';
+          const endStr = endDateObj ? formatDateId_(endDateObj) : '-';
+
+          // Tentukan status aktual berdasarkan waktu sekarang (kecuali MANUAL)
+          let st = String(ev.completion_status || 'BELUM_DIMULAI').toUpperCase();
+          const overrideMode = String(ev.manual_override || 'AUTO').toUpperCase();
+          if (overrideMode !== 'MANUAL' && startDateObj && endDateObj) {
+            const nowMs = Date.now();
+            if (nowMs < startDateObj.getTime()) st = 'BELUM_DIMULAI';
+            else if (nowMs <= endDateObj.getTime()) st = 'SEDANG_BERJALAN';
+            else st = 'SELESAI';
+          }
+
           const badgeClass = st === 'SEDANG_BERJALAN' ? 'badge-run' : (st === 'TERTUNDA' ? 'badge-delay' : 'badge-wait');
-          const startStr = String(ev.start_date || '').replace('T', ' ').slice(0, 16);
-          const endStr = String(ev.end_date || '').replace('T', ' ').slice(0, 16);
           return `
             <div class="list-item">
               <div>
                 <div style="font-weight:700;font-size:14px;">${escapeHtml(ev.title || ev.event_name || 'Agenda Kurikulum')}</div>
                 <div style="font-size:12px;color:var(--muted);margin-top:2px;">
-                  📅 ${escapeHtml(startStr || '-')} s.d. ${escapeHtml(endStr || '-')}
+                  📅 ${escapeHtml(startStr)} s.d. ${escapeHtml(endStr)}
                   ${ev.responsible_person ? ' · PJ: ' + escapeHtml(ev.responsible_person) : ''}
                 </div>
-                <div id="ev-cd-${idx}" class="countdown-pill" data-start="${escapeHtml(ev.start_date || '')}" data-end="${escapeHtml(ev.end_date || '')}">⏳ Menghitung waktu...</div>
+                <div id="ev-cd-${idx}" class="countdown-pill"
+                  data-start="${startDateObj ? startDateObj.toISOString() : ''}"
+                  data-end="${endDateObj ? endDateObj.toISOString() : ''}">⏳ Menghitung waktu...</div>
               </div>
               <span class="badge ${badgeClass}">${escapeHtml(st.replace('_', ' '))}</span>
             </div>
@@ -2031,6 +2050,20 @@
       };
       updateAll();
       EV_COUNTDOWN_TIMER = setInterval(updateAll, 1000);
+    }
+    
+    function parseLocalEventDate_(val, isEndOfDay) {
+      if (!val) return null;
+      const d = new Date(val);
+      if (isNaN(d.getTime())) return null;
+      // Jika jam hasil konversi UTC bukan jam spesifik sekolah (misal 15:00/17:00 dari sel tanggal polos), normalkan ke 00:00 atau 23:59 lokal
+      const localDate = new Date(d.getFullYear(), d.getMonth(), d.getDate(), isEndOfDay ? 23 : 0, isEndOfDay ? 59 : 0, isEndOfDay ? 59 : 0);
+      return localDate;
+    }
+
+    function formatDateId_(d) {
+      const pad = n => String(n).padStart(2, '0');
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
     }
 
     /* ================= RAPOR STEAM QUR'ANI ================= */
