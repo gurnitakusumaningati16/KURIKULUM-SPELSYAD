@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
   <title>Portal Kurikulum | SMP Al-Irsyad Surabaya</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1918,8 +1921,23 @@
       const schedules = data.schedules || [];
       const announcements = data.announcements || [];
 
+      // Sembunyikan folder/tautan yang sudah terintegrasi di menu Monitoring & Modul Rapor Khusus
+      const hiddenDocCategories = [
+        'RAPOR_STEAM',
+        'RAPOR_PAI_BAR_PAB',
+        'LAPORAN_ATSAR',
+        'LAPORAN_AKADEMIK',
+        'REKAP_RAPOT_ONLINE',
+        'ADMINISTRASI_SAS'
+      ];
+
+      const displayLinks = links.filter(l => {
+        const cat = String(l.category || '').trim().toUpperCase();
+        return !hiddenDocCategories.includes(cat);
+      });
+
       document.getElementById('kpiEventCount').textContent = activeEvents.length;
-      document.getElementById('kpiLinkCount').textContent = links.length;
+      document.getElementById('kpiLinkCount').textContent = displayLinks.length;
       document.getElementById('kpiScheduleCount').textContent = schedules.length;
 
       const evContainer = document.getElementById('eventsListContainer');
@@ -1986,7 +2004,7 @@
           `).join('')
         : '<p style="color:var(--muted);font-size:13px;margin-bottom:10px;">Tidak ada pengumuman aktif saat ini.</p>';
 
-      document.getElementById('quickLinksContainer').innerHTML = links.slice(0, 5).map(l => `
+      document.getElementById('quickLinksContainer').innerHTML = displayLinks.slice(0, 5).map(l => `
         <div class="list-item">
           <div>
             <div style="font-weight:700;font-size:13.5px;">${escapeHtml(l.title)}</div>
@@ -2009,8 +2027,8 @@
           `).join('')
         : '<p style="color:var(--muted);">Belum ada jadwal aktif.</p>';
 
-      document.getElementById('allLinksGrid').innerHTML = links.length
-        ? links.map(l => `
+      document.getElementById('allLinksGrid').innerHTML = displayLinks.length
+        ? displayLinks.map(l => `
             <div class="doc-card">
               <div>
                 <span class="badge badge-wait">${escapeHtml(l.category)}</span>
@@ -2022,7 +2040,7 @@
           `).join('')
         : '<p style="color:var(--muted);">Belum ada tautan dokumen.</p>';
     }
-
+    
     /* ================= COUNTDOWN AGENDA AKTIF ================= */
     function startEventCountdowns_() {
       if (EV_COUNTDOWN_TIMER) clearInterval(EV_COUNTDOWN_TIMER);
