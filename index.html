@@ -1434,9 +1434,55 @@
       <section id="view-docs" class="view-section">
         <div class="card">
           <div class="card-header">
-            <h3>🗓️ Jadwal Pelajaran &amp; Kalender Aktif</h3>
+            <div>
+              <h3>🗓️ Jadwal Pelajaran Interaktif</h3>
+              <p id="scheduleUpdatedInfo" style="font-size:12px;color:var(--muted);margin-top:2px;">Memuat jadwal dari database kurikulum...</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" id="btnTabJadwalGuru" class="btn-primary" style="width:auto;padding:8px 14px;font-size:12.5px;" onclick="switchScheduleSubTab('guru')">👤 Jadwal Per Guru</button>
+              <button type="button" id="btnTabJadwalFix" class="btn-outline" style="padding:8px 14px;font-size:12.5px;" onclick="switchScheduleSubTab('fix')">🏫 Jadwal Fix (Kelas)</button>
+              <button type="button" class="btn-outline" style="padding:8px 12px;font-size:12.5px;" onclick="loadScheduleView(true)">🔄 Segarkan</button>
+            </div>
           </div>
-          <div id="schedulesGrid" class="link-grid"></div>
+
+          <!-- Sub-Tab 1: Jadwal Per Guru -->
+          <div id="scheduleSubGuru">
+            <div class="filter-bar" style="margin-bottom:14px;">
+              <div class="form-group" style="margin:0;">
+                <label for="selectGuruJadwal">PILIH NAMA GURU</label>
+                <select id="selectGuruJadwal" class="form-control"></select>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th style="width:120px;">Hari</th>
+                    <th style="width:95px;">Jam Ke</th>
+                    <th style="width:120px;">Waktu</th>
+                    <th>Kelas &amp; Mata Pelajaran</th>
+                  </tr>
+                </thead>
+                <tbody id="teacherScheduleBody">
+                  <tr><td colspan="4" style="text-align:center;color:var(--muted);padding:18px;">Memuat jadwal guru...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Sub-Tab 2: Jadwal Fix Semua Kelas -->
+          <div id="scheduleSubFix" style="display:none;">
+            <div id="scheduleDayTabs" class="steam-rombel-tabs" style="margin-bottom:14px;"></div>
+            <div id="fixScheduleTableWrap" class="table-wrap">
+              <p style="color:var(--muted);padding:16px 0;">Pilih hari untuk menampilkan jadwal kelas.</p>
+            </div>
+          </div>
+
+          <!-- Cadangan Kartu Link Spreadsheet Jadwal (opsional di bagian bawah) -->
+          <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border);">
+            <div style="font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;margin-bottom:10px;">Tautan Kalender / Dokumen Jadwal Terkait</div>
+            <div id="schedulesGrid" class="link-grid"></div>
+          </div>
         </div>
 
         <div class="card">
@@ -1685,6 +1731,7 @@
         loadTryoutAnalytics();
       }
       if (viewId === 'admin') loadAdminTab();
+      if (viewId === 'docs' && !SCHEDULE_CACHE_DATA) loadScheduleView(false);
     }
 
     /* ================= KOMUNIKASI BACKEND VIA HTTP POST AMAN ================= */
@@ -3335,6 +3382,135 @@
       }, (err) => {
         showToast('Gagal membuat PDF Rapor Agama: ' + (err.message || err), true);
       }, 60000);
+    }
+    
+    /* ================= JADWAL PELAJARAN INTERAKTIF (PER GURU & FIX) ================= */
+    let SCHEDULE_CACHE_DATA = null;
+    let SELECTED_SCHEDULE_DAY = 'SENIN';
+
+    function switchScheduleSubTab(tab) {
+      const isGuru = tab === 'guru';
+      document.getElementById('scheduleSubGuru').style.display = isGuru ? 'block' : 'none';
+      document.getElementById('scheduleSubFix').style.display = isGuru ? 'none' : 'block';
+
+      const btnGuru = document.getElementById('btnTabJadwalGuru');
+      const btnFix = document.getElementById('btnTabJadwalFix');
+      btnGuru.className = isGuru ? 'btn-primary' : 'btn-outline';
+      btnGuru.style.width = isGuru ? 'auto' : '';
+      btnFix.className = !isGuru ? 'btn-primary' : 'btn-outline';
+      btnFix.style.width = !isGuru ? 'auto' : '';
+    }
+
+    function loadScheduleView(forceRefresh) {
+      if (forceRefresh) SCHEDULE_CACHE_DATA = null;
+      const tbody = document.getElementById('teacherScheduleBody');
+      const infoEl = document.getElementById('scheduleUpdatedInfo');
+      if (tbody) {
+        tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--muted);padding:18px;">⏳ Memuat jadwal pelajaran dari server...</td></tr>';
+      }
+
+      callBackend('getScheduleDashboardData', { forceRefresh: Boolean(forceRefresh) }, (res) => {
+        SCHEDULE_CACHE_DATA = res;
+        if (infoEl) infoEl.textContent = 'Tersinkronisasi: ' + (res.updatedAt || 'Baru saja');
+        renderTeacherScheduleDropdown_();
+        renderScheduleDayTabs_();
+        renderFixScheduleTable_(SELECTED_SCHEDULE_DAY);
+      }, (err) => {
+        if (infoEl) infoEl.textContent = 'Gagal memuat jadwal otomatis.';
+        if (tbody) {
+          tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;color:var(--danger);padding:18px;">${escapeHtml(err.message)}</td></tr>`;
+        }
+      });
+    }
+
+    function renderTeacherScheduleDropdown_() {
+      const select = document.getElementById('selectGuruJadwal');
+      const teachers = (SCHEDULE_CACHE_DATA && SCHEDULE_CACHE_DATA.teachers) || [];
+      if (!teachers.length) {
+        select.innerHTML = '<option value="">Data guru tidak ditemukan</option>';
+        return;
+      }
+      select.innerHTML = teachers
+        .map(t => `<option value="${escapeHtml(t.code)}">${escapeHtml(t.code)} — ${escapeHtml(t.name)} (${escapeHtml(t.mapel || '-')})</option>`)
+        .join('');
+      select.onchange = () => renderSelectedTeacherSchedule_(select.value);
+      renderSelectedTeacherSchedule_(teachers[0].code);
+    }
+
+    function renderSelectedTeacherSchedule_(code) {
+      const tbody = document.getElementById('teacherScheduleBody');
+      const data = (SCHEDULE_CACHE_DATA && SCHEDULE_CACHE_DATA.teacherSchedule && SCHEDULE_CACHE_DATA.teacherSchedule[code]) || {};
+      const days = Object.keys(data);
+      if (!days.length) {
+        tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--muted);padding:18px;">Tidak ada jadwal mengajar terdaftar untuk kode guru ini.</td></tr>';
+        return;
+      }
+      let html = '';
+      days.forEach(day => {
+        data[day].forEach(item => {
+          html += `
+            <tr>
+              <td><strong>${escapeHtml(day)}</strong></td>
+              <td>Jam ${escapeHtml(item.jam)}</td>
+              <td>${escapeHtml(item.waktu || '-')}</td>
+              <td><span class="badge badge-run">${escapeHtml(item.kelas)}</span> · ${escapeHtml(item.mapel || '')}</td>
+            </tr>`;
+        });
+      });
+      tbody.innerHTML = html;
+    }
+
+    function renderScheduleDayTabs_() {
+      const wrap = document.getElementById('scheduleDayTabs');
+      const days = Object.keys((SCHEDULE_CACHE_DATA && SCHEDULE_CACHE_DATA.fixSchedule) || {});
+      if (!days.length) {
+        wrap.innerHTML = '';
+        return;
+      }
+      if (!days.includes(SELECTED_SCHEDULE_DAY)) SELECTED_SCHEDULE_DAY = days[0];
+      wrap.innerHTML = days.map(day => `
+        <button type="button" class="rombel-pill-tab ${SELECTED_SCHEDULE_DAY === day ? 'active' : ''}"
+          onclick="SELECTED_SCHEDULE_DAY='${escapeHtml(day)}';renderScheduleDayTabs_();renderFixScheduleTable_('${escapeHtml(day)}');">
+          ${escapeHtml(day)}
+        </button>
+      `).join('');
+    }
+
+    function renderFixScheduleTable_(day) {
+      const wrap = document.getElementById('fixScheduleTableWrap');
+      const dayData = SCHEDULE_CACHE_DATA && SCHEDULE_CACHE_DATA.fixSchedule && SCHEDULE_CACHE_DATA.fixSchedule[day];
+      const teachersMap = (SCHEDULE_CACHE_DATA && SCHEDULE_CACHE_DATA.teachersMap) || {};
+      if (!dayData || !dayData.rows || !dayData.rows.length) {
+        wrap.innerHTML = '<p style="color:var(--muted);padding:16px 0;">Data jadwal untuk hari ' + escapeHtml(day) + ' belum tersedia.</p>';
+        return;
+      }
+
+      let html = `
+        <table>
+          <thead>
+            <tr>
+              <th style="width:60px;">Jam</th>
+              <th style="width:95px;">Waktu</th>
+              ${dayData.classes.map(c => `<th style="text-align:center;">${escapeHtml(c)}</th>`).join('')}
+            </tr>
+          </thead>
+          <tbody>
+      `;
+
+      dayData.rows.forEach(r => {
+        html += `<tr>
+          <td><strong>${escapeHtml(r.jam || '-')}</strong></td>
+          <td style="font-size:12px;color:var(--muted);">${escapeHtml(r.waktu || '-')}</td>
+          ${r.slots.map(code => {
+            const t = teachersMap[code];
+            const tip = t ? `${t.name} (${t.mapel})` : code;
+            return `<td style="text-align:center;font-weight:700;" title="${escapeHtml(tip)}">${escapeHtml(code || '-')}</td>`;
+          }).join('')}
+        </tr>`;
+      });
+
+      html += '</tbody></table>';
+      wrap.innerHTML = html;
     }
 
   </script>
