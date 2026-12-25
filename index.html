@@ -903,6 +903,224 @@
       .container { padding: 0 !important; max-width: 100% !important; }
       .card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; break-inside: avoid; }
     }
+
+    /* ================= OPTIMASI TAMPILAN MOBILE (HP) ================= */
+    @media (max-width: 640px) {
+      .container {
+        padding: 16px 12px 48px;
+      }
+
+      /* Header & Topbar lebih ringkas */
+      .topbar {
+        padding: 10px 12px;
+        gap: 8px;
+      }
+      .brand-title h2 {
+        font-size: 12.5px;
+      }
+      .user-name-text {
+        display: none; /* Sembunyikan nama panjang di HP, sisakan avatar & tombol Keluar */
+      }
+      .user-pill {
+        padding: 3px 5px;
+        gap: 6px;
+      }
+      .btn-logout {
+        padding: 5px 9px;
+        font-size: 10.5px;
+      }
+
+      /* Hero Banner & Card lebih lega di layar kecil */
+      .hero-banner {
+        padding: 18px 16px;
+        border-radius: 18px;
+        margin-bottom: 16px;
+      }
+      .hero-banner h1 {
+        font-size: 17px;
+      }
+      .hero-banner p {
+        font-size: 12.5px;
+      }
+      .hero-actions {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      .hero-actions .btn-outline {
+        justify-content: center;
+        padding: 8px 10px;
+        font-size: 12px;
+      }
+
+      .card {
+        padding: 16px 14px;
+        border-radius: 16px;
+        margin-bottom: 16px;
+      }
+      .card-header {
+        margin-bottom: 14px;
+        padding-bottom: 10px;
+      }
+      .card-header h3 {
+        font-size: 15px;
+      }
+
+      /* KPI Grid jadi 2 kolom rapi di HP */
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+        margin-bottom: 16px;
+      }
+      .kpi-card {
+        padding: 14px 14px;
+        border-radius: 16px;
+      }
+      .kpi-value {
+        font-size: 22px;
+      }
+      .kpi-label {
+        font-size: 10px;
+      }
+
+      /* Kartu SSO (SIAP TKA, ATSAR, Dispendik) */
+      .sso-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+      .sso-card {
+        padding: 14px 14px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+      .sso-arrow {
+        align-self: flex-end;
+        padding: 6px 12px;
+        font-size: 11.5px;
+      }
+      .sso-logo {
+        width: 44px;
+        height: 44px;
+      }
+
+      /* List Agenda & Pengumuman */
+      .list-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        padding: 12px;
+      }
+
+      /* Filter & Tab Rombel / Hari agar nyaman digeser dengan jari */
+      .filter-bar {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      .steam-rombel-tabs {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 6px;
+        scrollbar-width: none;
+      }
+      .steam-rombel-tabs::-webkit-scrollbar {
+        display: none;
+      }
+      .rombel-pill-tab {
+        white-space: nowrap;
+        flex-shrink: 0;
+        padding: 6px 12px;
+        font-size: 12px;
+      }
+
+      /* Tabel responsif + scroll halus + kolom pertama sticky */
+      .table-wrap {
+        -webkit-overflow-scrolling: touch;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+      }
+      table {
+        font-size: 12px;
+      }
+      th, td {
+        padding: 9px 10px;
+      }
+      #scheduleSubGuru table th:first-child,
+      #scheduleSubGuru table td:first-child,
+      #fixScheduleTableWrap table th:first-child,
+      #fixScheduleTableWrap table td:first-child {
+        position: sticky;
+        left: 0;
+        z-index: 2;
+        box-shadow: 2px 0 6px rgba(0, 0, 0, 0.06);
+      }
+      #scheduleSubGuru table th:first-child {
+        background: #0f2a56;
+      }
+      #scheduleSubGuru table td:first-child,
+      #fixScheduleTableWrap table td:first-child {
+        background: #f8fafc;
+      }
+
+      /* Diagram Bar Try Out agar tidak terpotong */
+      .h-chart-list {
+        padding: 14px 12px;
+      }
+      .h-bar-row {
+        grid-template-columns: 74px 1fr 50px;
+        gap: 8px;
+      }
+      .h-bar-label {
+        font-size: 12px;
+      }
+      .h-bar-val {
+        font-size: 13px;
+      }
+
+      /* Kartu Drive & Link */
+      .drive-report-grid,
+      .link-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .drive-report-card {
+        padding: 16px;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      /* Modal PDF & Modal Upload Asesmen */
+      .pdf-modal-backdrop {
+        padding: 10px;
+      }
+      .pdf-modal-box {
+        height: 92vh;
+        border-radius: 16px;
+      }
+      .pdf-modal-head {
+        padding: 12px 14px;
+        flex-wrap: wrap;
+      }
+
+      /* Login Card */
+      .login-card-header {
+        padding: 24px 18px 20px;
+      }
+      .login-card-body {
+        padding: 20px 18px 22px;
+      }
+
+      /* Toast Notifikasi di tengah bawah */
+      #toastBanner {
+        left: 12px;
+        right: 12px;
+        bottom: 14px;
+        text-align: center;
+      }
+    }
   </style>
 </head>
 <body>
@@ -914,7 +1132,7 @@
         <div class="login-logo-box">
           <img src="logo-spelsyad.png" onerror="this.onerror=null;this.src='logo-spelsyad.jpg';" alt="Logo SMP Al-Irsyad Surabaya">
         </div>
-        <h1>PORTAL KURIKULUM</h1>
+        <h1>DASHBOARD KURIKULUM</h1>
         <p>Integrated Academic &amp; Curriculum System</p>
       </div>
 
@@ -940,7 +1158,7 @@
             </div>
           </div>
           <div class="helper-hint">Gunakan NIPA terdaftar dan password resmi kurikulum sekolah.</div>
-          <button type="submit" id="btnLogin" class="btn-primary">Masuk ke Portal Kurikulum →</button>
+          <button type="submit" id="btnLogin" class="btn-primary">Masuk ke DASHBOARD Kurikulum →</button>
         </form>
       </div>
     </div>
@@ -959,7 +1177,7 @@
         </div>
         <div class="brand-title">
           <h2 id="headerSchoolName">SMP AL-IRSYAD SURABAYA</h2>
-          <p id="headerYear">Portal Kurikulum · TP 2026/2027</p>
+          <p id="headerYear">DASHBOARD Kurikulum · TP 2026/2027</p>
         </div>
       </div>
 
@@ -991,7 +1209,7 @@
         <div class="drawer-brand">
           <img src="logo-spelsyad.png" onerror="this.onerror=null;this.src='logo-spelsyad.jpg';" alt="Logo">
           <div>
-            <div style="font-weight:800;font-size:14px;">Portal Kurikulum</div>
+            <div style="font-weight:800;font-size:14px;">DASHBOARD Kurikulum</div>
             <div style="font-size:11.5px;color:#a7f3d0;" id="drawerRoleLabel">Menu Navigasi</div>
           </div>
         </div>
@@ -1028,10 +1246,10 @@
         <div class="drawer-divider"></div>
         <div style="padding:4px 14px;font-size:10.5px;font-weight:800;color:var(--muted);text-transform:uppercase;">Layanan Terintegrasi</div>
         <button type="button" class="drawer-item" onclick="openIntegratedApp('siaptka')">
-          <span class="icon">🎯</span> Portal SIAP TKA ↗
+          <span class="icon">🎯</span> DASHBOARD SIAP TKA ↗
         </button>
         <button type="button" class="drawer-item" onclick="openIntegratedApp('atsar')">
-          <span class="icon">🌙</span> Portal ATSAR ↗
+          <span class="icon">🌙</span> DASHBOARD ATSAR ↗
         </button>
         <button type="button" class="drawer-item" onclick="openIntegratedApp('dispendik')">
           <span class="icon">🏛️</span> Rapor Dispendik Surabaya ↗
@@ -1081,7 +1299,7 @@
               </div>
               <div>
                 <span class="sso-badge">SSO GURU / MUSYRIF</span>
-                <div class="sso-title">PORTAL ATSAR</div>
+                <div class="sso-title">DASHBOARD ATSAR</div>
                 <div class="sso-desc">Integrated Student Progress System · Karakter &amp; Ibadah</div>
               </div>
             </div>
@@ -1094,7 +1312,7 @@
               <div>
                 <span class="sso-badge">DINAS PENDIDIKAN SURABAYA</span>
                 <div class="sso-title">RAPOR DISPENDIK</div>
-                <div class="sso-desc">Login Langsung Portal E-Rapor Dispendik Kota Surabaya</div>
+                <div class="sso-desc">Login Langsung DASHBOARD E-Rapor Dispendik Kota Surabaya</div>
               </div>
             </div>
             <span class="sso-arrow">Login ↗</span>
@@ -1334,7 +1552,7 @@
                 <img src="logo-spelsyad.png" onerror="this.onerror=null;this.src='logo-spelsyad.jpg';" alt="Logo SIAP TKA">
               </div>
               <div>
-                <span class="sso-badge">PORTAL LENGKAP TRY OUT</span>
+                <span class="sso-badge">DASHBOARD LENGKAP TRY OUT</span>
                 <div class="sso-title">Buka SIAP TKA SPELSYAD untuk Laporan Individual Siswa &amp; Analisis Butir</div>
                 <div class="sso-desc">Akses analisis butir soal, peringkat siswa, dan rapor PDF per individu</div>
               </div>
@@ -1666,7 +1884,7 @@
       if (errBox) errBox.style.display = 'none';
       if (btn) {
         btn.disabled = false;
-        btn.textContent = 'Masuk ke Portal Kurikulum →';
+        btn.textContent = 'Masuk ke DASHBOARD Kurikulum →';
       }
     }
 
@@ -1837,12 +2055,12 @@
         loadDashboard(false, () => {
           if (currentSeq !== AUTH_REQUEST_SEQ) return;
           btn.disabled = false;
-          btn.textContent = 'Masuk ke Portal Kurikulum →';
+          btn.textContent = 'Masuk ke DASHBOARD Kurikulum →';
         }, (err) => {
           if (currentSeq !== AUTH_REQUEST_SEQ) return;
           forceSessionExpired_();
           btn.disabled = false;
-          btn.textContent = 'Masuk ke Portal Kurikulum →';
+          btn.textContent = 'Masuk ke DASHBOARD Kurikulum →';
           errBox.textContent = err.message || 'Gagal memuat dashboard.';
           errBox.style.display = 'block';
         });
@@ -1850,8 +2068,8 @@
         if (currentSeq !== AUTH_REQUEST_SEQ) return;
         SESSION_TOKEN = null;
         btn.disabled = false;
-        btn.textContent = 'Masuk ke Portal Kurikulum →';
-        errBox.textContent = err.message || 'Gagal masuk ke portal.';
+        btn.textContent = 'Masuk ke DASHBOARD Kurikulum →';
+        errBox.textContent = err.message || 'Gagal masuk ke DASHBOARD.';
         errBox.style.display = 'block';
       });
     }
@@ -1918,7 +2136,7 @@
         /* ================= BUKA APLIKASI TERINTEGRASI (LANGSUNG TANPA ABOUT:BLANK) ================= */
     function openIntegratedApp(targetApp) {
       if (targetApp === 'dispendik') {
-        showToast('Membuka Portal Rapor Dispendik Kota Surabaya...');
+        showToast('Membuka DASHBOARD Rapor Dispendik Kota Surabaya...');
         window.open('https://rapordispendik.surabaya.go.id/login', '_blank', 'noopener');
         return;
       }
@@ -1949,7 +2167,7 @@
       const settings = data.settings || {};
 
       document.getElementById('headerSchoolName').textContent = settings.schoolName || 'SMP AL-IRSYAD SURABAYA';
-      document.getElementById('headerYear').textContent = 'Portal Kurikulum · TP ' + (settings.academicYear || '2026/2027');
+      document.getElementById('headerYear').textContent = 'DASHBOARD Kurikulum · TP ' + (settings.academicYear || '2026/2027');
       document.getElementById('userNameDisplay').textContent = user.name || user.nipa;
       document.getElementById('welcomeHeading').textContent = 'Assalamu\'alaikum, ' + (user.name || 'Bapak/Ibu Guru');
       document.getElementById('syncInfoText').textContent = 'Tersinkron pukul ' + (data.syncedAt || '-') + ' WIB';
