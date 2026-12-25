@@ -1445,31 +1445,37 @@
             </div>
           </div>
 
-          <!-- Sub-Tab 1: Jadwal Per Guru -->
+          <!-- Sub-Tab 1: Jadwal Per Guru (Format Matriks seperti Spreadsheet) -->
           <div id="scheduleSubGuru">
-            <div class="filter-bar" style="margin-bottom:14px;">
-              <div class="form-group" style="margin:0;">
-                <label for="selectGuruJadwal">PILIH NAMA GURU</label>
+            <div style="display:flex;flex-wrap:wrap;align-items:end;gap:12px;margin-bottom:14px;">
+              <div class="form-group" style="margin:0;flex:1;min-width:260px;">
+                <label for="selectGuruJadwal">PILIH KODE / NAMA GURU</label>
                 <select id="selectGuruJadwal" class="form-control"></select>
+              </div>
+              <div id="teacherTotalJpBadge" style="background:#ecfdf5;border:1.5px solid #a7f3d0;color:#065f46;font-weight:800;font-size:15px;padding:10px 20px;border-radius:14px;white-space:nowrap;">
+                0 JP
               </div>
             </div>
             <div class="table-wrap">
               <table>
                 <thead>
-                  <tr>
-                    <th style="width:120px;">Hari</th>
-                    <th style="width:95px;">Jam Ke</th>
-                    <th style="width:120px;">Waktu</th>
-                    <th>Kelas &amp; Mata Pelajaran</th>
+                  <tr style="background:#0f2a56;color:#ffffff;">
+                    <th style="background:#0f2a56;color:#ffffff;width:90px;text-align:center;">JAM KE</th>
+                    <th style="background:#0f2a56;color:#ffffff;text-align:center;">SENIN</th>
+                    <th style="background:#0f2a56;color:#ffffff;text-align:center;">SELASA</th>
+                    <th style="background:#0f2a56;color:#ffffff;text-align:center;">RABU</th>
+                    <th style="background:#0f2a56;color:#ffffff;text-align:center;">KAMIS</th>
+                    <th style="background:#0f2a56;color:#ffffff;text-align:center;">JUMAT</th>
+                    <th style="background:#0f2a56;color:#ffffff;text-align:center;">SABTU</th>
                   </tr>
                 </thead>
                 <tbody id="teacherScheduleBody">
-                  <tr><td colspan="4" style="text-align:center;color:var(--muted);padding:18px;">Memuat jadwal guru...</td></tr>
+                  <tr><td colspan="7" style="text-align:center;color:var(--muted);padding:18px;">Memuat jadwal guru...</td></tr>
                 </tbody>
               </table>
             </div>
           </div>
-
+          
           <!-- Sub-Tab 2: Jadwal Fix Semua Kelas -->
           <div id="scheduleSubFix" style="display:none;">
             <div id="scheduleDayTabs" class="steam-rombel-tabs" style="margin-bottom:14px;"></div>
@@ -3439,41 +3445,38 @@
 
     function renderSelectedTeacherSchedule_(code) {
       const tbody = document.getElementById('teacherScheduleBody');
-      const data = (SCHEDULE_CACHE_DATA && SCHEDULE_CACHE_DATA.teacherSchedule && SCHEDULE_CACHE_DATA.teacherSchedule[code]) || {};
-      const days = Object.keys(data);
-      if (!days.length) {
-        tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--muted);padding:18px;">Tidak ada jadwal mengajar terdaftar untuk kode guru ini.</td></tr>';
-        return;
-      }
-      let html = '';
-      days.forEach(day => {
-        data[day].forEach(item => {
-          html += `
-            <tr>
-              <td><strong>${escapeHtml(day)}</strong></td>
-              <td>Jam ${escapeHtml(item.jam)}</td>
-              <td>${escapeHtml(item.waktu || '-')}</td>
-              <td><span class="badge badge-run">${escapeHtml(item.kelas)}</span> · ${escapeHtml(item.mapel || '')}</td>
-            </tr>`;
-        });
-      });
-      tbody.innerHTML = html;
-    }
+      const jpBadge = document.getElementById('teacherTotalJpBadge');
+      const days = (SCHEDULE_CACHE_DATA && SCHEDULE_CACHE_DATA.days) || ['SENIN', 'SELASA', 'RABU', 'KAMIS', 'JUMAT', 'SABTU'];
+      const mat = SCHEDULE_CACHE_DATA && SCHEDULE_CACHE_DATA.teacherMatrix && SCHEDULE_CACHE_DATA.teacherMatrix[code];
 
-    function renderScheduleDayTabs_() {
-      const wrap = document.getElementById('scheduleDayTabs');
-      const days = Object.keys((SCHEDULE_CACHE_DATA && SCHEDULE_CACHE_DATA.fixSchedule) || {});
-      if (!days.length) {
-        wrap.innerHTML = '';
+      if (!mat) {
+        if (jpBadge) jpBadge.textContent = '0 JP';
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:18px;">Tidak ada jadwal mengajar untuk kode guru ini.</td></tr>';
         return;
       }
-      if (!days.includes(SELECTED_SCHEDULE_DAY)) SELECTED_SCHEDULE_DAY = days[0];
-      wrap.innerHTML = days.map(day => `
-        <button type="button" class="rombel-pill-tab ${SELECTED_SCHEDULE_DAY === day ? 'active' : ''}"
-          onclick="SELECTED_SCHEDULE_DAY='${escapeHtml(day)}';renderScheduleDayTabs_();renderFixScheduleTable_('${escapeHtml(day)}');">
-          ${escapeHtml(day)}
-        </button>
-      `).join('');
+
+      if (jpBadge) jpBadge.textContent = (mat.totalJp || 0) + ' JP';
+
+      let html = '';
+      for (let j = 1; j <= 10; j++) {
+        const jamStr = String(j);
+        const rowData = (mat.grid && mat.grid[jamStr]) || {};
+        html += `<tr>
+          <td style="text-align:center;font-weight:800;color:#1d4ed8;background:#f8fafc;">Jam ${j}</td>
+          ${days.map(d => {
+            const val = rowData[d] || '';
+            return `<td style="text-align:center;font-weight:${val ? '700' : '400'};color:${val ? 'var(--text)' : 'var(--muted)'};">${escapeHtml(val)}</td>`;
+          }).join('')}
+        </tr>`;
+      }
+
+      // Baris TOTAL JP di bagian bawah
+      html += `<tr style="background:#eff6ff;font-weight:800;">
+        <td style="text-align:center;color:#0f2a56;">TOTAL JP</td>
+        ${days.map(d => `<td style="text-align:center;color:#0f2a56;">${(mat.perDay && mat.perDay[d]) || 0}</td>`).join('')}
+      </tr>`;
+
+      tbody.innerHTML = html;
     }
 
     function renderFixScheduleTable_(day) {
@@ -3489,8 +3492,9 @@
         <table>
           <thead>
             <tr>
-              <th style="width:60px;">Jam</th>
-              <th style="width:95px;">Waktu</th>
+              <th style="width:52px;text-align:center;">Jam</th>
+              <th style="width:115px;text-align:center;">Waktu</th>
+              <th style="width:56px;text-align:center;">Durasi</th>
               ${dayData.classes.map(c => `<th style="text-align:center;">${escapeHtml(c)}</th>`).join('')}
             </tr>
           </thead>
@@ -3498,14 +3502,23 @@
       `;
 
       dayData.rows.forEach(r => {
+        const firstVal = String(r.slots[0] || '').trim();
+        const othersEmpty = r.slots.slice(1).every(v => !String(v || '').trim());
+        const isMergedActivity = firstVal && othersEmpty && !/^\d/.test(firstVal);
+
         html += `<tr>
-          <td><strong>${escapeHtml(r.jam || '-')}</strong></td>
-          <td style="font-size:12px;color:var(--muted);">${escapeHtml(r.waktu || '-')}</td>
-          ${r.slots.map(code => {
-            const t = teachersMap[code];
-            const tip = t ? `${t.name} (${t.mapel})` : code;
-            return `<td style="text-align:center;font-weight:700;" title="${escapeHtml(tip)}">${escapeHtml(code || '-')}</td>`;
-          }).join('')}
+          <td style="text-align:center;"><strong>${escapeHtml(r.jam || '')}</strong></td>
+          <td style="font-size:12px;color:var(--muted);text-align:center;white-space:nowrap;">${escapeHtml(r.waktu || '-')}</td>
+          <td style="font-size:12px;color:var(--muted);text-align:center;">${escapeHtml(r.durasi || '')}</td>
+          ${isMergedActivity
+            ? `<td colspan="${dayData.classes.length}" style="text-align:center;font-weight:800;background:#dcfce7;color:#166534;">${escapeHtml(firstVal)}</td>`
+            : r.slots.map(code => {
+                const baseMatch = String(code || '').match(/^(\d+)/);
+                const t = baseMatch ? teachersMap[baseMatch[1]] : null;
+                const tip = t ? `${t.name} (${t.mapel})` : code;
+                return `<td style="text-align:center;font-weight:700;" title="${escapeHtml(tip)}">${escapeHtml(code || '')}</td>`;
+              }).join('')
+          }
         </tr>`;
       });
 
