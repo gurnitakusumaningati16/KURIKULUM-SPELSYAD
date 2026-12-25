@@ -3412,7 +3412,7 @@
       const tbody = document.getElementById('teacherScheduleBody');
       const infoEl = document.getElementById('scheduleUpdatedInfo');
       if (tbody) {
-        tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--muted);padding:18px;">⏳ Memuat jadwal pelajaran dari server...</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:18px;">⏳ Memuat jadwal pelajaran dari server...</td></tr>';
       }
 
       callBackend('getScheduleDashboardData', { forceRefresh: Boolean(forceRefresh) }, (res) => {
@@ -3424,7 +3424,7 @@
       }, (err) => {
         if (infoEl) infoEl.textContent = 'Gagal memuat jadwal otomatis.';
         if (tbody) {
-          tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;color:var(--danger);padding:18px;">${escapeHtml(err.message)}</td></tr>`;
+          tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:var(--danger);padding:18px;">${escapeHtml(err.message)}</td></tr>`;
         }
       });
     }
@@ -3524,6 +3524,22 @@
 
       html += '</tbody></table>';
       wrap.innerHTML = html;
+    }
+
+    function renderScheduleDayTabs_() {
+      const wrap = document.getElementById('scheduleDayTabs');
+      const days = Object.keys((SCHEDULE_CACHE_DATA && SCHEDULE_CACHE_DATA.fixSchedule) || {});
+      if (!days.length) {
+        if (wrap) wrap.innerHTML = '';
+        return;
+      }
+      if (!days.includes(SELECTED_SCHEDULE_DAY)) SELECTED_SCHEDULE_DAY = days[0];
+      wrap.innerHTML = days.map(day => `
+        <button type="button" class="rombel-pill-tab ${SELECTED_SCHEDULE_DAY === day ? 'active' : ''}"
+          onclick="SELECTED_SCHEDULE_DAY='${escapeHtml(day)}';renderScheduleDayTabs_();renderFixScheduleTable_('${escapeHtml(day)}');">
+          ${escapeHtml(day)}
+        </button>
+      `).join('');
     }
 
   </script>
